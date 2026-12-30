@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f9f6">
+<title>まなびちょう</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--fg:#1d3541;--muted:#536975;--accent:#087460;--line:#dbe4e3;--mint:#e3f4eb;--red:#be3933}
+body{margin:0;background:#f6f8f6;color:var(--fg);font:16px/1.5 system-ui,"Noto Sans JP",sans-serif;font-weight:600}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(24px,4vw,31px);letter-spacing:.035em}h2{font-size:19px}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:transparent;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;min-height:46px;padding:8px 12px;touch-action:manipulation;user-select:none}
+button:active{transform:translateY(2px);filter:brightness(.95)}button:focus-visible{outline:3px solid #2875de;outline-offset:3px}
+button:disabled{opacity:.48;cursor:default}
+svg{display:block;flex-shrink:0;width:23px;height:23px}
+header{background:white;border-bottom:1px solid var(--line)}
+nav,main,.quiz{width:min(100%,760px);margin:auto}
+nav{padding:10px 20px;display:flex;align-items:center;gap:8px}
+nav button{padding:6px 8px;font-size:15px}
+nav button:first-child{margin-right:auto;padding-left:0}
+.brand{font-weight:850;font-size:clamp(17px,4.7vw,21px);letter-spacing:.035em}
+.brand svg{width:35px;height:35px;background:var(--accent);color:white;border-radius:10px;padding:6px}
+nav button:last-child{border:1px solid var(--line);min-width:44px;min-height:44px}
+main{padding:clamp(30px,6vh,56px) 22px 50px}
+.stack{display:grid;gap:14px;margin-top:24px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.panel,.option,.key,.cell{border:1px solid var(--line);background:#fff;box-shadow:0 3px 0 #213f4710;border-radius:18px}
+.panel{padding:21px}
+.board{width:100%;position:relative;overflow:hidden;background:#087462;color:#fff;isolation:isolate;display:flex;justify-content:flex-start;min-height:clamp(152px,31vw,222px);padding:8% 6%;border-radius:20px;box-shadow:0 5px 0 #075548;font-size:clamp(25px,6.2vw,42px);font-weight:800;letter-spacing:.06em}
+.board .art{position:absolute;right:2%;width:44%;height:90%;z-index:-1}
+.board .arrow{background:#fff;color:var(--accent);border-radius:100%;height:1.18em;width:1.18em;padding:.22em;margin-left:3%}
+.board .count{font:700 .43em system-ui;letter-spacing:0;display:block;text-align:left;color:#d3fff0;margin-bottom:5px}
+.block{margin-top:38px}
+.stats{display:flex;margin-top:15px;padding:25px 0;text-align:center}
+.stats>div{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px}
+.stats>div+div{border-left:1px solid var(--line)}
+.stats svg,.tint{color:var(--accent)}
+.stats b{font-size:clamp(19px,5.7vw,29px);line-height:1.25;font-variant-numeric:tabular-nums}
+small,.sub{font-size:14px;color:var(--muted);font-weight:550}
+.stats small{font-size:clamp(11px,3.4vw,15px)}
+.link{color:var(--accent);font-size:14px}
+.option{justify-content:flex-start;gap:16px;min-height:91px;padding:16px;text-align:left;font-size:20px;font-weight:750}
+.option>svg:last-child{margin-left:auto}
+.option small{display:block;margin-top:3px}
+.badge{height:52px;width:52px;border-radius:14px;color:var(--accent);background:var(--mint);display:grid;place-items:center;flex-shrink:0}
+.badge svg{width:29px;height:29px}
+.blue{background:#e5effe;color:#295eb1}.gold{background:#fff0d0;color:#875300}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.cell{min-height:clamp(72px,12vh,114px);font-size:30px;font-weight:750;gap:3px}
+.cell small{font-size:14px}
+.primary,.secondary{width:100%;min-height:55px;font-size:18px;font-weight:700}
+.primary{color:#fff;background:var(--accent);box-shadow:0 3px 0 #054d42}
+.secondary{border:1px solid #bccdcb;background:#fff}
+.center{text-align:center}
+.quiz{height:100vh;height:100dvh;max-width:560px;padding:10px 17px max(18px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;min-height:410px}
+.quiz .row button{padding:3px 0;min-height:40px}
+.track{height:7px;background:#dce7e3;border-radius:8px;overflow:hidden;flex-shrink:0}
+.track div{height:100%;background:var(--accent)}
+.timer{font:bold clamp(22px,4vh,34px)/1.2 ui-monospace,monospace;letter-spacing:.04em;text-align:center;margin:1vh auto 0;color:#435c65}
+.task{display:flex;align-items:center;justify-content:center;flex:1;min-height:0;flex-direction:column;position:relative}
+.eq{font:bold min(13vw,9vh,72px)/1.25 Arial,sans-serif;display:flex;gap:.18em;align-items:center}
+.answer{display:inline-flex;color:var(--accent);gap:.06em}
+.slot{width:.67em;display:inline-block;text-align:center;border-bottom:.068em solid #90aaa7;line-height:1.18}
+.slot:first-child:empty{border-color:var(--accent)}
+.answer:not(:empty) .slot:not(:empty)+.slot{border-color:var(--accent)}
+.good .eq,.good .answer{color:var(--accent)}.bad .eq,.bad .answer{color:var(--red)}
+.mark{height:1.2em;font:bold min(8vh,63px)/1.2 sans-serif;color:var(--accent)}
+.bad .mark{color:var(--red)}
+.keys{height:49%;max-height:490px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,1fr);gap:clamp(8px,1.4vh,14px);padding-bottom:3px}
+.key{font:bold clamp(26px,5.4vh,43px)/1 Arial,sans-serif;min-height:0;box-shadow:0 4px 0 #cbd8d5;border-radius:15px;padding:0}
+.key:last-child{grid-column:2}.key:active{background:var(--mint);box-shadow:0 1px 0 #cbd8d5}
+.modal{position:fixed;inset:0;display:grid;place-items:center;background:#132f40a3;z-index:2;padding:20px}
+.modal .panel{width:min(100%,380px);text-align:center}
+.result{font:bold clamp(42px,10vw,68px)/1.3 Arial,sans-serif;font-variant-numeric:tabular-nums}
+.wrong{color:var(--red)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pills span{background:#fff0e9;border-radius:8px;padding:7px 12px;font-size:17px}
+.history{padding:12px 0;border-bottom:1px solid var(--line)}
+.history:last-child{border-bottom:0}
+.history button{padding:0 5px;min-height:42px}
+.heat{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;margin:14px auto;max-width:480px;align-items:center;text-align:center}
+.heat button,.heat b{aspect-ratio:1;min-width:0;min-height:0;width:100%;padding:0;font-size:clamp(11px,3.4vw,16px);border-radius:5px;display:grid;place-content:center}
+.heat button{background:#eef2f3;color:#536975}
+.heat .high{background:#bcead7;color:#055241}.heat .mid{background:#ffe9ab;color:#6c4c12}.heat .low{background:#ffd4cb;color:#8f3022}
+.heat .focus{outline:2px solid var(--fg)}
+.choice{min-height:52px;border:1px solid var(--line);background:white;font-weight:bold}
+.choice.on{color:white;background:var(--accent)}
+.note{font-size:14px;padding:10px;text-align:center;background:#fff2cf}
+rt{font-size:.55em}
+@media(max-width:420px){main{padding:30px 16px}nav{padding:8px 14px;gap:3px}nav button{font-size:14px}.panel:not(.stats){padding:16px}.option{gap:12px;font-size:18px}.board{font-size:7vw}.heat{gap:2px}.grid{gap:10px}.cell small{font-size:12px}.block{margin-top:30px}}
+@media(max-height:500px) and (orientation:landscape){.quiz{display:grid;grid-template-columns:44% 1fr;grid-template-rows:auto auto auto 1fr;max-width:900px;min-height:290px}.quiz .keys{grid-area:1/2/5/3;height:100%}.eq{font-size:7vw}.mark{font-size:10vh}.quiz .row{font-size:13px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+'use strict';
+const app=document.querySelector('#app')
+const paths={
+ book:'M12 6Q8 3 2 5V20Q8 18 12 21Q16 18 22 20V5Q16 3 12 6V21',
+ stats:'M4 20V12H7V20ZM11 20V4H14V20ZM18 20V8H21V20Z',
+ settings:'M10 2H14L15 5L17 6L20 5L22 9L20 11V13L22 15L20 19L17 18L15 19L14 22H10L9 19L7 18L4 19L2 15L4 13V11L2 9L4 5L7 6L9 5Z M16 12A4 4 0 1 0 8 12A4 4 0 1 0 16 12',
+ right:'M5 12H19M13 6L19 12L13 18',back:'M19 12H5M11 6L5 12L11 18',
+ time:'M22 12A10 10 0 1 0 2 12A10 10 0 1 0 22 12 M12 6V12L16 14',
+ ok:'M22 12A10 10 0 1 0 2 12A10 10 0 1 0 22 12 M8 12L11 15L17 9',
+ order:'M9 5H21M9 12H21M9 19H21M3 5H4M3 12H4M3 19H4',
+ random:'M3 5H6C11 5 13 19 18 19H22M19 16L22 19L19 22M3 19H6Q8 19 10 15M14 9Q16 5 18 5H22M19 2L22 5L19 8',
+ grid:'M3 3H10V10H3ZM14 3H21V10H14ZM3 14H10V21H3ZM14 14H21V21H14Z',
+ again:'M4 11A8 8 0 1 1 6 18 M4 4V11H11'
+}
+function icon(id,cls=''){return '<svg class="'+cls+'" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="'+paths[id]+'"/></svg>'}
+const art='<svg class="art" aria-hidden="true" viewBox="0 0 220 160" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><g transform="rotate(-10 95 70)"><path d="M28 34Q37 26 45 33Q51 42 36 46Q54 45 48 57Q42 66 28 60 M67 40L85 58M85 40L67 58 M116 57H95L110 32V64 M132 44H149M132 55H149 M165 38L173 32V63 M186 37Q194 27 201 36Q206 44 186 62H204"/></g><g transform="rotate(9 145 110)" stroke="#ffe287"><path d="M103 132H209L103 78Z M119 115V103L144 115Z M132 132V126 M143 132V126 M154 132V124 M165 132V126 M176 132V126"/></g><circle cx="54" cy="109" r="26" stroke="#85dbc7"/><path d="M53 109H79M53 109L34 128" stroke="#85dbc7" stroke-dasharray="4 6"/></svg>'
+const grades={
+ 'さんすう':[2,'算数'],'くく':[2,'九九'],'きろく':[4,'記録'],'がくしゅう':[3,'学習'],'もんだい':[3,'問題'],'じゅんばん':[4,'順番'],'だん':[6,'段'],'もん':[3,'問'],'せいかい':[3,'正解'],'せいかいりつ':[5,'正答率'],'ふくしゅう':[5,'復習'],'きょう':[2,'今日'],'ごうけい':[2,'合計'],'じかん':[2,'時間'],'まちがい':[6,'まちがい'],'かい':[2,'回'],'ねんせい':[1,'年生'],'がくねん':[1,'学年'],'こたえ':[2,'答え'],'えらぶ':[4,'選ぶ']
+}
+const key='manabi.v1.'
+let persistent=true
+function read(name,def){
+ try{return JSON.parse(localStorage.getItem(key+name))??def}catch(e){persistent=false;return def}
+}
+function write(name,data){
+ try{localStorage.setItem(key+name,JSON.stringify(data))}catch(e){persistent=false}
+}
+const pref=read('text',{grade:0,ruby:false})
+function t(k){
+ let s=k,levels=grades[k]||[]
+ for(let i=0;i<levels.length;i+=2)if(pref.grade>=levels[i])s=levels[i+1]
+ return pref.ruby&&s!==k?'<ruby>'+s+'<rt>'+k+'</rt></ruby>':s
+}
+const stats=read('math.kuku',{history:[],totals:{}})
+const digits=Array.from({length:9},(_,i)=>i+1)
+const all=digits.flatMap(a=>digits.map(b=>10*a+b))
+const modes=()=>[t('じゅんばん'),'らんだむ',t('だん')+'を'+t('えらぶ')]
+const parts=id=>[Math.floor(id/10),id%10]
+const product=id=>Math.floor(id/10)*(id%10)
+const expr=id=>parts(id).join(' × ')
+function shuffle(items){
+ for(let i=items.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]]}
+ return items
+}
+const pad=n=>String(n).padStart(2,'0')
+function time(ms,full=true){
+ const cs=Math.floor(ms/10)
+ return pad(Math.floor(cs/6000))+':'+pad(Math.floor(cs/100)%60)+(full?'.'+pad(cs%100):'')
+}
+function percent(n,total){return total?Number((100*n/total).toFixed(1))+'%':'—'}
+function sameDay(a,b){return new Date(a).toDateString()===new Date(b).toDateString()}
+function action(id,html,cls='secondary',label=''){
+ return '<button type="button" data-do="'+id+'" class="'+cls+'"'+(label?' aria-label="'+label+'"':'')+'>'+html+'</button>'
+}
+function shell(content,back=''){
+ const first=back?action(back,icon('back')+'もどる',''):action('home',icon('book')+'まなびちょう','brand')
+ app.innerHTML='<header><nav>'+first+action('history',icon('stats')+t('きろく'),'')+action('prefs',icon('settings'),'','せってい')+'</nav></header>'+(!persistent?'<div class="note">この たんまつには きろくを のこせません</div>':'')+'<main>'+content+'</main>'
+ scrollTo(0,0)
+}
+function board(id,title,subtitle=''){
+ return action(id,'<span>'+(subtitle?'<span class="count">'+subtitle+'</span>':'')+title+'</span>'+icon('right','arrow')+art,'board')
+}
+function figures(items){
+ return '<div class="panel stats">'+items.map(([ic,k,v])=>'<div>'+icon(ic,'tint')+'<small>'+k+'</small><b>'+v+'</b></div>').join('')+'</div>'
+}
+function today(){
+ const entries=stats.history.filter(r=>sameDay(r.when,Date.now()))
+ let total=0,correct=0,ms=0
+ for(const r of entries){total+=r.ids.length;correct+=r.ids.length-r.miss.length;ms+=r.ms}
+ return '<section class="block"><div class="row"><h2>'+t('きょう')+'の '+t('きろく')+'</h2>'+action('history','くわしく'+icon('right'),'link')+'</div>'+figures([['book',t('もんだい'),total],['ok',t('せいかいりつ'),percent(correct,total)],['time',t('じかん'),time(ms,false)]])+'</section>'
+}
+function menuOption(id,ic,title,desc,color=''){
+ return action(id,'<span class="badge '+color+'">'+icon(ic)+'</span><span>'+title+'<small>'+desc+'</small></span>'+icon('right'),'option')
+}
+function heading(txt,content){return '<h1>'+txt+'</h1><div class="stack">'+content+'</div>'}
+function choose(row=0){
+ const name=row?row+'の'+t('だん'):'9 × 9（'+t('くく')+'）'
+ shell(heading(name,menuOption('start:'+row+':0','order',modes()[0],(row||1)+' × 1 から　'+(row?9:81)+t('もん'))+
+ menuOption('start:'+row+':1','random',modes()[1],'ばらばらに　'+(row?9:81)+t('もん'),'blue')+
+ (row?'':menuOption('rows','grid',modes()[2],'1 〜 9 の'+t('だん')+'から　9'+t('もん'),'gold'))),row?'rows':'math')
+}
+function preferences(){
+ const list=[0,...digits.slice(0,6)].map(i=>action('grade:'+i,i?i+t('ねんせい'):'ひらがな','choice'+(pref.grade===i?' on':''))).join('')
+ shell(heading('せってい','<h2>もじの よみかた</h2><div class="grid">'+list+'</div><p class="sub">えらんだ '+t('がくねん')+'までの かんじを つかいます。</p>'+
+ (pref.grade?action('ruby','ふりがな　'+(pref.ruby?'あり':'なし'),'choice'+(pref.ruby?' on':'')):'')+action('home','おわる','primary')),'home')
+}
+let round=null,report=null,timeout,ticker,paused=false,screen='home',selected=0,limit=12
+const el=id=>document.getElementById(id)
+function start(row,random,review=null){
+ const ids=review?review.slice():all.filter(n=>!row||Math.floor(n/10)===row)
+ if(random)shuffle(ids)
+ round={ids,row,random,review:!!review,index:0,miss:[],typed:'',elapsed:0,phase:'answer'}
+ screen='practice'
+ app.innerHTML='<section class="quiz"><div class="row">'+action('pause',icon('back')+'もどる','')+'<span id="progress"></span></div><div class="track"><div id="bar"></div></div><div class="timer" id="clock">00:00.00</div><div id="task" class="task" aria-live="polite"></div><div class="keys">'+[...digits,0].map(n=>action('digit:'+n,n,'key')).join('')+'</div></section>'
+ scrollTo(0,0)
+ question()
+ ticker=setInterval(tick,39)
+}
+function tick(){
+ if(round&&!paused&&round.phase==='answer')el('clock').textContent=time(round.elapsed+performance.now()-round.since)
+}
+function question(){
+ const r=round
+ r.phase='answer';r.typed=''
+ r.id=r.ids[r.index];r.expected=String(product(r.id))
+ el('progress').innerHTML=(r.review?t('ふくしゅう')+'　':'')+(r.index+1)+' / '+r.ids.length
+ el('bar').style.width=(100*r.index/r.ids.length)+'%'
+ el('task').className='task'
+ el('task').innerHTML='<div class="eq">'+expr(r.id)+' = <span class="answer">'+Array.from(r.expected,()=>'<span class="slot"></span>').join('')+'</span></div><div class="mark"></div>'
+ r.since=performance.now()
+}
+function input(digit){
+ const r=round
+ if(!r||paused||r.phase!=='answer')return
+ r.typed+=digit
+ const good=r.expected.startsWith(r.typed)
+ if(good&&r.typed.length<r.expected.length){
+  el('task').querySelector('.slot').textContent=digit
+  return
+ }
+ r.elapsed+=performance.now()-r.since
+ r.phase='feedback'
+ if(!good)r.miss.push(r.id)
+ el('clock').textContent=time(r.elapsed)
+ el('task').className='task '+(good?'good':'bad')
+ el('task').querySelector('.answer').textContent=r.expected
+ el('task').querySelector('.mark').textContent=good?'◎':'✕'
+ el('bar').style.width=(100*(r.index+1)/r.ids.length)+'%'
+ feedback(good?200:800)
+}
+function feedback(ms){
+ round.until=performance.now()+ms
+ timeout=setTimeout(()=>{
+  if(!round||paused)return
+  if(++round.index===round.ids.length)finish()
+  else question()
+ },ms)
+}
+function pause(){
+ if(!round||paused)return
+ paused=true
+ clearTimeout(timeout)
+ if(round.phase==='answer')round.elapsed+=performance.now()-round.since
+ else round.left=Math.max(0,round.until-performance.now())
+ app.querySelector('.quiz').setAttribute('inert','')
+ app.insertAdjacentHTML('beforeend','<div class="modal" role="dialog" aria-modal="true"><div class="panel"><h2>ひとやすみ</h2><div class="stack">'+action('resume','つづける','primary')+action('quit','やめて もどる')+'</div></div></div>')
+}
+function resume(){
+ if(!paused||!round)return
+ app.querySelector('.modal').remove();app.querySelector('.quiz').removeAttribute('inert')
+ paused=false
+ if(round.phase==='answer')round.since=performance.now()
+ else feedback(round.left)
+}
+function clean(){
+ clearTimeout(timeout);clearInterval(ticker);paused=false;round=null
+}
+function finish(){
+ const {ids,row,random,review,miss,elapsed}=round
+ report={ids,row,random,review,miss,ms:Math.floor(elapsed),when:Date.now()}
+ clean()
+ for(const id of ids){
+  const entry=stats.totals[id]||(stats.totals[id]=[0,0])
+  entry[1]++
+  if(!miss.includes(id))entry[0]++
+ }
+ stats.history.unshift(report)
+ stats.history.length=Math.min(stats.history.length,500)
+ write('math.kuku',stats)
+ show('result')
+}
+function resultName(r){
+ return (r.review?t('ふくしゅう')+' ・ ':'')+(r.row?r.row+'の'+t('だん')+' ・ ':'')+modes()[r.random]
+}
+function result(){
+ const r=report,wrong=r.miss.length,correct=r.ids.length-wrong
+ const wrongList=wrong?'<section class="panel"><h2>まちがえた '+t('もんだい')+'</h2><div class="pills">'+r.miss.map(n=>'<span>'+expr(n)+' = '+product(n)+'</span>').join('')+'</div></section>':''
+ shell(heading('けっか','<div class="panel center"><p class="sub">'+resultName(r)+'</p><div class="result">'+time(r.ms)+'</div><p>'+t('せいかいりつ')+'　<b class="tint">'+percent(correct,r.ids.length)+'</b></p><div class="row" style="margin:14px auto 0;max-width:270px"><b class="tint">◎ '+correct+' '+t('もん')+'</b><b class="wrong">✕ '+wrong+' '+t('もん')+'</b></div></div>'+
+ (wrong?action('retry','まちがえた '+wrong+t('もん')+' をやる','primary'):'')+action('again',icon('again')+'もういちど',wrong?'secondary':'primary')+action('kuku','もどる')+wrongList),'kuku')
+}
+function dateText(ms){
+ const d=new Date(ms)
+ return (d.getMonth()+1)+'/'+d.getDate()+' '+pad(d.getHours())+':'+pad(d.getMinutes())
+}
+function detail(id){
+ const [ok,n]=stats.totals[id]||[0,0]
+ return '<b>'+expr(id)+' = '+product(id)+'</b>　'+(n?t('せいかい')+' '+ok+' / '+n+'　'+percent(ok,n):'まだです')
+}
+function historyScreen(){
+ const totals=stats.totals
+ const errors=all.filter(id=>totals[id]&&totals[id][0]<totals[id][1]).sort((a,b)=>totals[a][0]/totals[a][1]-totals[b][0]/totals[b][1])
+ if(!selected)selected=errors[0]||all.find(id=>totals[id])||11
+ let table='<b>×</b>'+digits.map(n=>'<b>'+n+'</b>').join('')
+ for(const id of all){
+  const [a,b]=parts(id)
+  if(b===1)table+='<b>'+a+'</b>'
+  const [ok,n]=totals[id]||[0,0]
+  const cls=n===0?'':ok===n?'high':ok/n>=.7?'mid':'low'
+  table+=action('pick:'+id,n?Math.round(100*ok/n):'–',cls+(selected===id?' focus':''),expr(id)+' '+percent(ok,n))
+ }
+ const rows=stats.history.slice(0,limit).map((r,i)=>'<div class="row history"><div><small>'+dateText(r.when)+'</small><div>'+resultName(r)+'</div><small>'+time(r.ms)+'　'+(r.ids.length-r.miss.length)+' / '+r.ids.length+'</small></div>'+action('past:'+i,percent(r.ids.length-r.miss.length,r.ids.length)+icon('right'),'link')+'</div>').join('')
+ shell(heading(t('がくしゅう')+'の '+t('きろく'),'<div class="panel"><h2>'+t('くく')+'の '+t('せいかいりつ')+'（%）</h2><p class="sub">すうじを おすと くわしく みられます</p><div class="heat">'+table+'</div><div class="center" id="detail">'+detail(selected)+'</div></div>'+
+ '<div class="panel"><h2>いままでの '+t('きろく')+'</h2>'+(rows||'<p class="sub">まだ きろくが ありません</p>')+(limit<stats.history.length?action('more','もっと みる'):'')+'</div><p class="sub">この たんまつに ほぞんします。'+t('ふくしゅう')+'も ふくみます。</p>'),'home')
+}
+function show(name){
+ screen=name
+ if(name==='home')shell(heading('なにを べんきょうする？',board('math',t('さんすう')))+today())
+ if(name==='math')shell(heading(t('さんすう'),board('kuku','9 × 9',t('くく'))),'home')
+ if(name==='kuku')choose()
+ if(name==='rows')shell(heading(t('だん')+'を'+t('えらぶ'),'<div class="grid">'+digits.map(i=>action('row:'+i,i+'<small>の'+t('だん')+'</small>','cell')).join('')+'</div>'),'kuku')
+ if(name==='result')result()
+ if(name==='history'){selected=0;limit=12;historyScreen()}
+ if(name==='prefs')preferences()
+}
+function dispatch(value){
+ const [name,a,b]=value.split(':')
+ if(name==='digit')return input(a)
+ if(name==='pause')return pause()
+ if(name==='resume')return resume()
+ if(name==='quit'){clean();return show('kuku')}
+ if(round)return
+ if(name==='start')return start(+a,+b)
+ if(name==='row'){screen='row';return choose(+a)}
+ if(name==='again')return start(report.row,report.random,report.review?report.ids:null)
+ if(name==='retry')return start(report.row,report.random,report.miss)
+ if(name==='past'){report=stats.history[+a];return show('result')}
+ if(name==='pick'){
+  selected=+a
+  const old=app.querySelector('.focus')
+  if(old)old.classList.remove('focus')
+  app.querySelector('[data-do="'+value+'"]').classList.add('focus')
+  el('detail').innerHTML=detail(selected)
+  return
+ }
+ if(name==='more'){const y=scrollY;limit+=12;historyScreen();scrollTo(0,y);return}
+ if(name==='grade'||name==='ruby'){
+  if(name==='grade')pref.grade=+a
+  else pref.ruby=!pref.ruby
+  write('text',pref);return preferences()
+ }
+ show(name)
+}
+app.addEventListener('click',e=>{
+ const button=e.target.closest('button[data-do]')
+ if(button)dispatch(button.dataset.do)
+})
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()})
+show('home')
+if('serviceWorker' in navigator&&location.protocol!=='file:'){
+ navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(()=>{})
+}
+</script>
+</body></html>
