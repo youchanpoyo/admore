@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f7f9f6">
-<meta name="app-build" content="5">
+<meta name="app-build" content="6">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./icon-192.png">
@@ -100,9 +100,17 @@ small,.sub{font-size:14px;color:var(--muted);font-weight:550}
 .wrong{color:var(--red)}
 .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .pills span{background:#fff0e9;border-radius:8px;padding:7px 12px;font-size:17px}
-.history{padding:12px 0;border-bottom:1px solid var(--line)}
+.reasons{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.center .reasons{justify-content:center}
+.reasons span{padding:3px 7px;border-radius:7px;font-size:13px;font-weight:700}
+.mistake,.mistake .pills span{background:#fff0e9;color:#ac3328}
+.expired,.expired .pills span{background:#e5effe;color:#2657a3}
+.unknown,.unknown .pills span{background:#eef2f3;color:#435c65}
+.panel.mistake,.panel.expired,.panel.unknown{background:white}
+.history{padding:14px 0;width:100%;border-bottom:1px solid var(--line);border-radius:0;display:block;text-align:left}
 .history:last-child{border-bottom:0}
-.history button{padding:0 5px;min-height:42px}
+.history .score{display:flex;align-items:center;gap:4px;color:var(--accent)}
+.history .name{display:block;margin:3px 0;word-break:keep-all;font-size:15px}
 .heat{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;margin:14px auto;max-width:480px;align-items:center;text-align:center}
 .heat button,.heat b{aspect-ratio:1;min-width:0;min-height:0;width:100%;padding:0;font-size:clamp(11px,3.4vw,16px);border-radius:5px;display:grid;place-content:center}
 .heat button{background:#eef2f3;color:#536975}
@@ -173,6 +181,20 @@ function t(k){
  return pref.ruby&&s!==k?'<ruby>'+s+'<rt>'+k+'</rt></ruby>':s
 }
 const stats=read('math.kuku',{history:[],totals:{}})
+// Keep lifetime counts separate from the rolling 500-result history.
+// Old tests had no timer. Old practice reports cannot distinguish the reason.
+function countReasons(r){
+ if(!r.test&&!r.timedOut)return
+ for(const id of r.miss){
+  const counts=stats.reasons[id]||(stats.reasons[id]={mistake:0,expired:0})
+  if(r.timedOut?.includes(id))counts.expired++
+  else counts.mistake++
+ }
+}
+if(!stats.reasons){
+ stats.reasons={}
+ stats.history.forEach(countReasons)
+}
 const digits=Array.from({length:9},(_,i)=>i+1)
 const all=digits.flatMap(a=>digits.map(b=>10*a+b))
 const modes=()=>[t('じゅんばん'),'らんだむ',t('だん')+'を'+t('えらぶ')]
@@ -219,7 +241,7 @@ function choose(row=0){
  currentRow=row
  const name=row?row+'の'+t('だん'):'9 × 9（'+t('くく')+'）'
  shell(heading(name,selector()+menuOption('start:'+row+':0','order',modes()[0],(row||1)+' × 1 から　'+(row?9:81)+t('もん'))+
- menuOption('start:'+row+':1','random',modes()[1],'ばらばらに　'+(row?9:81)+t('もん'),'blue')+
+ menuOption('start:'+row+':1','random',modes()[1],(row?9:81)+t('もん')+'　ぜんぶ 1かいずつ','blue')+
  (row?'':menuOption('rows','grid',modes()[2],'1 〜 9 の'+t('だん')+'から　9'+t('もん'),'gold'))),row?'rows':'math')
 }
 // Feedback durations use tenths of a second. The question limit uses whole seconds, 0 means unlimited.
@@ -307,9 +329,10 @@ let round=null,report=null,timeout,ticker,paused=false,screen='home',selected=0,
 const el=id=>document.getElementById(id)
 function start(row,random,review=null,test=exam){
  exam=test
- const ids=review?review.slice():all.filter(n=>!row||Math.floor(n/10)===row)
+ // Shuffle a fresh copy of the entire selected set, never sample with replacement.
+ const ids=review?[...new Set(review)]:all.filter(n=>!row||Math.floor(n/10)===row)
  if(random)shuffle(ids)
- round={ids,row,random,test,review:!!review,index:0,miss:[],typed:'',elapsed:0,phase:'answer',limitMs:test?0:delay.limit*1000}
+ round={ids,row,random,test,review:!!review,index:0,miss:[],timedOut:[],typed:'',elapsed:0,phase:'answer',limitMs:test?0:delay.limit*1000}
  screen='practice'
  const keys=[...digits,0].map(n=>action('digit:'+n,n,'key'))
  if(test){
@@ -339,7 +362,7 @@ function tick(){
    el('remaining').textContent=left?'あと '+left+' びょう':'じかんぎれ'
    el('remaining').classList.toggle('low',left<=3)
   }
-  if(!left)return grade(false,r.deadline)
+  if(!left)return grade(false,r.deadline,true)
  }
  el('clock').textContent=time(elapsed)
 }
@@ -397,12 +420,13 @@ function input(digit){
  }
  grade(good,elapsed)
 }
-function grade(good,elapsed){
+function grade(good,elapsed,timedOut=false){
  const r=round
  r.elapsed=elapsed
  r.phase='feedback'
  playMark(good)
  if(!good)r.miss.push(r.id)
+ if(timedOut)r.timedOut.push(r.id)
  el('clock').textContent=time(r.elapsed)
  el('task').className='task '+(good?'good':'bad')
  el('task').querySelector('.answer').textContent=r.expected
@@ -447,13 +471,14 @@ function clean(){
 }
 function finish(){
  const {ids,row,random,review,miss,elapsed}=round
- report={ids,row,random,review,test:round.test,miss,ms:Math.floor(elapsed),when:Date.now()}
+ report={ids,row,random,review,test:round.test,miss,timedOut:round.timedOut,ms:Math.floor(elapsed),when:Date.now()}
  clean()
  for(const id of ids){
   const entry=stats.totals[id]||(stats.totals[id]=[0,0])
   entry[1]++
   if(!miss.includes(id))entry[0]++
  }
+ countReasons(report)
  stats.history.unshift(report)
  stats.history.length=Math.min(stats.history.length,500)
  write('math.kuku',stats)
@@ -462,11 +487,29 @@ function finish(){
 function resultName(r){
  return formatName(r.test)+' ・ '+(r.review?t('ふくしゅう')+' ・ ':'')+(r.row?r.row+'の'+t('だん')+' ・ ':'')+modes()[r.random]
 }
+function reasonGroups(r){
+ if(!r.test&&!r.timedOut)return {unknown:r.miss}
+ const expired=r.timedOut||[]
+ return {mistake:r.miss.filter(id=>!expired.includes(id)),expired}
+}
+const reasonLabels={mistake:'まちがい',expired:'じかんぎれ',unknown:'うちわけなし'}
+function reasonBadges(groups,unit='もん'){
+ const tags=Object.entries(groups).map(([key,value])=>{
+  const count=Array.isArray(value)?value.length:value
+  return count?'<span class="'+key+'">'+reasonLabels[key]+' '+count+t(unit)+'</span>':''
+ }).join('')
+ return tags?'<span class="reasons">'+tags+'</span>':''
+}
 function result(){
  const r=report,wrong=r.miss.length,correct=r.ids.length-wrong
- const wrongList=wrong?'<section class="panel"><h2>まちがえた '+t('もんだい')+'</h2><div class="pills">'+r.miss.map(n=>'<span>'+expr(n)+(r.test?'':' = '+product(n))+'</span>').join('')+'</div></section>':''
- shell(heading('けっか','<div class="panel center"><p class="sub">'+resultName(r)+'</p><div class="result">'+time(r.ms)+'</div><p>'+t('せいかいりつ')+'　<b class="tint">'+percent(correct,r.ids.length)+'</b></p><div class="row" style="margin:14px auto 0;max-width:270px"><b class="tint">◎ '+correct+' '+t('もん')+'</b><b class="wrong">✕ '+wrong+' '+t('もん')+'</b></div></div>'+
- (wrong?action('retry','まちがえた '+wrong+t('もん')+' をやる','primary'):'')+action('again',icon('again')+'もういちど',wrong?'secondary':'primary')+action('kuku','もどる')+wrongList),'kuku')
+ const groups=reasonGroups(r)
+ const wrongList=Object.entries(groups).map(([key,ids])=>{
+  if(!ids.length)return ''
+  const items=ids.map(n=>'<span>'+expr(n)+(r.test?'':' = '+product(n))+'</span>').join('')
+  return '<section class="panel '+key+'"><h2>'+reasonLabels[key]+'　'+ids.length+t('もん')+'</h2><div class="pills">'+items+'</div></section>'
+ }).join('')
+ shell(heading('けっか','<div class="panel center"><p class="sub">'+resultName(r)+'</p><div class="result">'+time(r.ms)+'</div><p>'+t('せいかいりつ')+'　<b class="tint">'+percent(correct,r.ids.length)+'</b></p><div class="row" style="margin:14px auto 0;max-width:270px"><b class="tint">◎ '+correct+' '+t('もん')+'</b><b class="wrong">✕ '+wrong+' '+t('もん')+'</b></div>'+reasonBadges(groups)+'</div>'+
+ (wrong?action('retry','ばつの '+wrong+t('もん')+' をやる','primary'):'')+action('again',icon('again')+'もういちど',wrong?'secondary':'primary')+action('kuku','もどる')+wrongList),'kuku')
 }
 function dateText(ms){
  const d=new Date(ms)
@@ -474,7 +517,9 @@ function dateText(ms){
 }
 function detail(id){
  const [ok,n]=stats.totals[id]||[0,0]
- return '<b>'+expr(id)+' = '+product(id)+'</b>　'+(n?t('せいかい')+' '+ok+' / '+n+'　'+percent(ok,n):'まだです')
+ const {mistake=0,expired=0}=stats.reasons[id]||{}
+ const badges=reasonBadges({mistake,expired,unknown:n-ok-mistake-expired},'かい')
+ return '<b>'+expr(id)+' = '+product(id)+'</b>　'+(n?t('せいかい')+' '+ok+' / '+n+'　'+percent(ok,n):'まだです')+badges
 }
 function historyScreen(){
  const totals=stats.totals
@@ -488,7 +533,12 @@ function historyScreen(){
   const cls=n===0?'':ok===n?'high':ok/n>=.7?'mid':'low'
   table+=action('pick:'+id,n?Math.round(100*ok/n):'–',cls+(selected===id?' focus':''),expr(id)+' '+percent(ok,n))
  }
- const rows=stats.history.slice(0,limit).map((r,i)=>'<div class="row history"><div><small>'+dateText(r.when)+'</small><div>'+resultName(r)+'</div><small>'+time(r.ms)+'　'+(r.ids.length-r.miss.length)+' / '+r.ids.length+'</small></div>'+action('past:'+i,percent(r.ids.length-r.miss.length,r.ids.length)+icon('right'),'link')+'</div>').join('')
+ const rows=stats.history.slice(0,limit).map((r,i)=>{
+  const correct=r.ids.length-r.miss.length
+  const header='<span class="row"><small>'+dateText(r.when)+'</small><b class="score">'+percent(correct,r.ids.length)+icon('right')+'</b></span>'
+  const info='<span class="name">'+resultName(r)+'</span><small>'+time(r.ms)+'　'+correct+' / '+r.ids.length+'</small>'
+  return action('past:'+i,header+info+reasonBadges(reasonGroups(r)),'history')
+ }).join('')
  shell(heading(t('がくしゅう')+'の '+t('きろく'),'<div class="panel"><h2>'+t('くく')+'の '+t('せいかいりつ')+'（%）</h2><p class="sub">すうじを おすと くわしく みられます</p><div class="heat">'+table+'</div><div class="center" id="detail">'+detail(selected)+'</div></div>'+
  '<div class="panel"><h2>いままでの '+t('きろく')+'</h2>'+(rows||'<p class="sub">まだ きろくが ありません</p>')+(limit<stats.history.length?action('more','もっと みる'):'')+'</div><p class="sub">この たんまつに ほぞんします。'+t('ふくしゅう')+'も ふくみます。</p>'),'home')
 }

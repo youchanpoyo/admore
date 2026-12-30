@@ -1,5 +1,5 @@
 // Bump this integer together with the app-build meta tag on each release.
-const build=5
+const build=6
 const prefix='manabi:'+self.registration.scope
 const cacheName=prefix+'-'+build
 const url=name=>new URL(name,self.registration.scope).href
