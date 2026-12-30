@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f7f9f6">
-<meta name="app-build" content="8">
+<meta name="app-build" content="9">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./icon-192.png">
@@ -18,11 +18,17 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:transparent
 button:active{transform:translateY(2px);filter:brightness(.95)}button:focus-visible{outline:3px solid #2875de;outline-offset:3px}
 button:disabled{opacity:.48;cursor:default}
 svg{display:block;flex-shrink:0;width:23px;height:23px}
-header{background:white;border-bottom:1px solid var(--line)}
+header{background:white;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}
 nav,main,.quiz{width:min(100%,760px);margin:auto}
 nav{padding:10px 20px;display:flex;align-items:center;gap:8px}
 nav button{padding:6px 8px;font-size:15px}
 nav button:first-child{margin-right:auto;padding-left:0}
+nav .homeLink{color:var(--accent)}
+nav .homeLink,nav .backLink{white-space:nowrap;min-width:44px}
+@media(max-width:340px){
+ nav .homeLink span{display:none}
+ nav .homeLink,.backLink{padding-inline:4px}
+}
 .brand{font-weight:850;font-size:clamp(17px,4.7vw,21px);letter-spacing:.035em}
 .brand svg{width:35px;height:35px;background:var(--accent);color:white;border-radius:10px;padding:6px}
 nav button:last-child{border:1px solid var(--line);min-width:44px;min-height:44px}
@@ -275,6 +281,7 @@ main[data-page="result"] .primary,main[data-page="result"] .secondary{min-height
 const app=document.querySelector('#app')
 const paths={
  download:'M12 3V15M7 10L12 15L17 10M4 15V20H20V15',
+ home:'M3 10L12 2L21 10V21H15V14H9V21H3Z',
  book:'M12 6Q8 3 2 5V20Q8 18 12 21Q16 18 22 20V5Q16 3 12 6V21',
  stats:'M4 20V12H7V20ZM11 20V4H14V20ZM18 20V8H21V20Z',
  settings:'M10 2H14L15 5L17 6L20 5L22 9L20 11V13L22 15L20 19L17 18L15 19L14 22H10L9 19L7 18L4 19L2 15L4 13V11L2 9L4 5L7 6L9 5Z M16 12A4 4 0 1 0 8 12A4 4 0 1 0 16 12',
@@ -340,12 +347,14 @@ function sameDay(a,b){return new Date(a).toDateString()===new Date(b).toDateStri
 function action(id,html,cls='secondary',label=''){
  return '<button type="button" data-do="'+id+'" class="'+cls+'"'+(label?' aria-label="'+label+'"':'')+'>'+html+'</button>'
 }
-function shell(content,back=''){
+function shell(content){
+ const back=screen!=='home'
  const compact=['kuku','clockSetup','math','result','weak'].includes(screen)
  const localSettings=screen==='kuku'||screen==='weak'
  const gear=action(localSettings?'clockSetup':'prefs',icon('settings'),'',localSettings?'くくの せってい':'せってい')
- const first=back?action(back,icon('back')+'もどる',''):action('home',icon('book')+'まなびちょう','brand')
- app.innerHTML='<header><nav>'+first+action('history',icon('stats')+t('きろく'),'') +gear+'</nav></header>'+(!persistent?'<div class="note">この たんまつには きろくを のこせません</div>':'')+'<main class="'+(compact?'compactPage':'')+'" data-page="'+screen+'">'+content+'</main>'
+ const first=back?action('back',icon('back')+'もどる','backLink')+
+  action('home',icon('home')+'<span>ほーむ</span>','homeLink','ほーむ'):action('home',icon('book')+'まなびちょう','brand')
+ app.innerHTML='<header><nav>'+first+action('history',icon('stats')+t('きろく'),'')+gear+'</nav></header>'+(!persistent?'<div class="note">この たんまつには きろくを のこせません</div>':'')+'<main class="'+(compact?'compactPage':'')+'" data-page="'+screen+'">'+content+'</main>'
  scrollTo(0,0)
 }
 function board(id,title,subtitle=''){
@@ -374,7 +383,7 @@ function choose(){
  const orders=tabs('order',modes(),order,'もんだいの じゅんばん')
  const full=action('row:0','ぜんぶ　81'+t('もん'),'primary')
  const hint=exam?paceText():kukuClock.limit?'1もん '+kukuClock.limit+'びょう':'せいげんなし'
- shell('<div class="kukuTitle"><h1>9 × 9（'+t('くく')+'）</h1><small>'+hint+'</small></div><div class="stack kukuMenu">'+selector(false)+orders+full+'<div class="grid">'+rows+'</div>'+weakLink(weakIds().length)+'</div>','math')
+ shell('<div class="kukuTitle"><h1>9 × 9（'+t('くく')+'）</h1><small>'+hint+'</small></div><div class="stack kukuMenu">'+selector(false)+orders+full+'<div class="grid">'+rows+'</div>'+weakLink(weakIds().length)+'</div>')
 }
 // Keep all timing and feedback preferences specific to multiplication.
 function loadKukuClock(){
@@ -462,7 +471,7 @@ function preferences(){
  const sample=pref.grade===0?'さんすうの もんだい':(pref.ruby?'<ruby>子<rt>こ</rt></ruby>':'子')+'どもの '+t('さんすう')
  shell(heading('もじの よみかた','<div class="reading" role="group" aria-label="がくねん">'+list+'</div>'+
   '<h2>ふりがな</h2><div class="reading ruby" role="group" aria-label="ふりがな">'+ruby+'</div>'+
-  '<div class="panel readingSample" aria-live="polite"><span>'+sample+'</span></div>'+action('home','おわる','primary')),'home')
+  '<div class="panel readingSample" aria-live="polite"><span>'+sample+'</span></div>'+action('back','おわる','primary')))
 }
 let exam=false
 function formatName(test){return test?'てすと':'れんしゅう'}
@@ -472,7 +481,7 @@ function selector(hint=true){
 }
 let round=null,report=null,timeout,ticker,paused=false,screen='home',selected=0,limit=12
 const el=id=>document.getElementById(id)
-let clockBack='kuku'
+
 function testLimit(count){
  return kukuClock.timed?Math.round(kukuClock.total*1000*count/81):0
 }
@@ -496,7 +505,7 @@ function showClockSetup(){
   '<output for="minutes seconds" class="clockPreview" id="limitPreview"></output></section>'
  const marks='<section class="panel marks"><h2>まるばつを だす '+t('じかん')+'</h2><p class="sub">れんしゅう のときだけ</p>'+durationControl('circle','まる')+durationControl('cross','ばつ')+
   '<div class="row sound"><b>まるばつの おと</b><button data-do="sound" role="switch" aria-label="まるばつの おと" aria-checked="'+kukuClock.sound+'">'+soundLabel()+'</button></div></section>'
- shell('<div class="clockSetup"><h1>'+t('くく')+'の せってい</h1>'+practice+test+marks+action(clockBack,'おわる','primary')+'</div>',clockBack)
+ shell('<div class="clockSetup"><h1>'+t('くく')+'の せってい</h1>'+practice+test+marks+action('back','おわる','primary')+'</div>')
  refreshClockSetup()
 }
 function refreshClockSetup(){
@@ -505,7 +514,7 @@ function refreshClockSetup(){
  el('seconds').value=total%60
  el('minutes').disabled=el('seconds').disabled=!timed
  app.querySelector('.sum').classList.toggle('disabled',!timed)
- const count=clockBack==='weak'?weakIds().length:9
+ const count=trail[trail.length-1]?.screen==='weak'?weakIds().length:9
  const sample=count&&count!==9?'<small>にがて '+count+'もん　'+budgetText(testLimit(count))+'</small>':''
  el('limitPreview').innerHTML=timed?'<span>めやす　'+paceText()+'</span><small>9もんで '+budgetText(testLimit(9))+'</small>'+sample:'じかんぎれは ありません'
 }
@@ -739,7 +748,7 @@ function result(){
   return '<section class="panel '+key+'"><h2>'+reasonLabels[key]+'　'+ids.length+t('もん')+'</h2><div class="pills">'+items+'</div></section>'
  }).join('')
  shell(heading('けっか','<div class="panel center"><p class="sub">'+resultName(r)+'</p><div class="result">'+time(r.ms)+'</div><p>'+t('せいかいりつ')+'　<b class="tint">'+percent(correct,r.ids.length)+'</b></p><div class="row" style="margin:14px auto 0;max-width:270px"><b class="tint">◎ '+correct+' '+t('もん')+'</b><b class="wrong">✕ '+wrong+' '+t('もん')+'</b></div>'+reasonBadges(groups)+'</div>'+
- (wrong?action('retry','ばつの '+wrong+t('もん')+' をやる','primary'):'')+action('again',icon('again')+'もういちど',wrong?'secondary':'primary')+action('kuku','もどる')+wrongList),'kuku')
+ (wrong?action('retry','ばつの '+wrong+t('もん')+' をやる','primary'):'')+action('again',icon('again')+'もういちど',wrong?'secondary':'primary')+action('back','もどる')+wrongList))
  if(!wrong)app.querySelector('main h1').outerHTML=hanamaru()
 }
 function dateText(ms){
@@ -759,12 +768,12 @@ function weakName(random){return random?'にがて ・ らんだむ':'にがて�
 function weakLink(count){
  return action('weak',icon('again')+'にがてな '+t('もんだい')+'<small>'+count+t('もん')+'</small>'+icon('right'),'secondary weakLink')
 }
-let weakBack='kuku'
+
 function weakness(){
  const ids=weakIds()
  const title='にがてな '+t('もんだい')
  if(!ids.length){
-  shell(heading(title,'<div class="panel">まだ ばつの ついた '+t('もんだい')+'は ありません。</div>'+action('kuku','くくを やる','primary')),weakBack)
+  shell(heading(title,'<div class="panel">まだ ばつの ついた '+t('もんだい')+'は ありません。</div>'+action('kuku','くくを やる','primary')))
   return
  }
  const list=ids.map(id=>{
@@ -775,7 +784,7 @@ function weakness(){
  shell(heading(title,selector()+
   menuOption('weakStart:0','order',weakName(0),ids.length+t('もん')+'　'+t('せいかいりつ')+'が ひくいじゅん')+
   menuOption('weakStart:1','random','らんだむ',ids.length+t('もん')+'　ぜんぶ 1かいずつ','blue')+
-  '<section class="panel weakList"><h2>'+ids.length+t('もん')+'の うちわけ</h2>'+desc+list+'</section>'),weakBack)
+  '<section class="panel weakList"><h2>'+ids.length+t('もん')+'の うちわけ</h2>'+desc+list+'</section>'))
 }
 function attemptBadges(id){
  const [ok,n]=stats.totals[id]||[0,0]
@@ -806,7 +815,7 @@ function historyScreen(){
   return action('past:'+i,header+info+reasonBadges(reasonGroups(r)),'history')
  }).join('')
  shell(heading(t('がくしゅう')+'の '+t('きろく'),weakLink(errors.length)+'<div class="panel"><h2>'+t('くく')+'の '+t('せいかいりつ')+'（%）</h2><p class="sub">すうじを おすと くわしく みられます</p><div class="heat">'+table+'</div><div class="center" id="detail">'+detail(selected)+'</div></div>'+
- '<div class="panel"><h2>いままでの '+t('きろく')+'</h2>'+(rows||'<p class="sub">まだ きろくが ありません</p>')+(limit<stats.history.length?action('more','もっと みる'):'')+'</div><p class="sub">この たんまつに ほぞんします。'+t('ふくしゅう')+'も ふくみます。</p>'),'home')
+ '<div class="panel"><h2>いままでの '+t('きろく')+'</h2>'+(rows||'<p class="sub">まだ きろくが ありません</p>')+(limit<stats.history.length?action('more','もっと みる'):'')+'</div><p class="sub">この たんまつに ほぞんします。'+t('ふくしゅう')+'も ふくみます。</p>'))
 }
 let installEvent=null,installed=false,upgrade=false
 const build=Number(document.querySelector('meta[name="app-build"]').content)
@@ -832,20 +841,45 @@ async function install(){
    return
   }catch(e){}
  }
- screen='install'
- shell(heading('ほーむがめんに ついか','<div class="panel"><h2>Android の Chrome</h2><p style="margin-top:1em">① みぎうえの「︙」を おす</p><p style="margin-top:1em">② 「ホーム画面に追加」か「アプリをインストール」を おす</p><p style="margin-top:1em">③ 「インストール」か「追加」を おす</p></div>'+action('home','もどる','primary')),'home')
+ navigate('install')
+}
+function installHelp(){
+ shell(heading('ほーむがめんに ついか','<div class="panel"><h2>Android の Chrome</h2><p style="margin-top:1em">① みぎうえの「︙」を おす</p><p style="margin-top:1em">② 「ホーム画面に追加」か「アプリをインストール」を おす</p><p style="margin-top:1em">③ 「インストール」か「追加」を おす</p></div>'+action('back','もどる','primary')))
+}
+// Store navigation context, never a running exercise or a copy of the DOM.
+const trail=[]
+function remember(){
+ trail.push({screen,scroll:scrollY,selected,limit,report:screen==='result'?report:null,exam,order})
+}
+function navigate(name,detail){
+ if(name==='home'){trail.length=0;return show('home')}
+ if(name===screen)return
+ remember()
+ if(name==='history'){selected=0;limit=12}
+ if(name==='result')report=detail
+ show(name)
+}
+function goBack(){
+ const previous=trail.pop()
+ if(!previous)return show('home')
+ selected=previous.selected
+ limit=previous.limit
+ exam=previous.exam
+ order=previous.order
+ if(previous.report)report=previous.report
+ show(previous.screen)
+ scrollTo(0,previous.scroll)
 }
 function show(name){
  if(name==='home'&&upgrade&&!round){location.reload();return}
- if(name==='weak'&&(screen==='history'||screen==='kuku'))weakBack=screen
- if(name==='clockSetup')clockBack=screen
  screen=name
+ if(name==='install')installHelp()
  if(name==='weak')weakness()
  if(name==='home')shell(heading('なにを べんきょうする？',board('math',t('さんすう')))+today()+addHome())
- if(name==='math')shell(heading(t('さんすう'),board('kuku','9 × 9',t('くく'))),'home')
+ if(name==='math')shell(heading(t('さんすう'),board('kuku','9 × 9',t('くく'))))
  if(name==='kuku')choose()
  if(name==='result')result()
- if(name==='history'){selected=0;limit=12;historyScreen()}
+ if(name==='history')historyScreen()
  if(name==='prefs')preferences()
  if(name==='clockSetup')showClockSetup()
 }
@@ -855,8 +889,9 @@ function dispatch(value){
  if(name==='erase'||name==='next')return manual(name)
  if(name==='pause')return pause()
  if(name==='resume')return resume()
- if(name==='quit'){clean();return show('kuku')}
+ if(name==='quit'){clean();return goBack()}
  if(round)return
+ if(name==='back')return goBack()
  if(name==='install')return install()
  if(name==='format'){
   exam=!!Number(a)
@@ -869,12 +904,13 @@ function dispatch(value){
   saveClock()
   return showClockSetup()
  }
+ if(name==='weakStart'||name==='row')remember()
  if(name==='weakStart')return start(0,+a,weakIds(),exam,true)
  if(name==='order'){order=+a;return choose()}
  if(name==='row')return start(+a,order)
  if(name==='again')return start(report.row,report.random,report.review?report.ids:null,!!report.test,!!report.weak)
  if(name==='retry')return start(report.row,report.random,report.miss,!!report.test)
- if(name==='past'){report=stats.history[+a];return show('result')}
+ if(name==='past')return navigate('result',stats.history[+a])
  if(name==='pick'){
   selected=+a
   const old=app.querySelector('.focus')
@@ -899,7 +935,7 @@ function dispatch(value){
   else pref.ruby=!!Number(a)
   write('text',pref);return preferences()
  }
- show(name)
+ navigate(name)
 }
 app.addEventListener('click',e=>{
  const button=e.target.closest('button[data-do]')
