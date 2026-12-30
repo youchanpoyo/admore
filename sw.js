@@ -1,5 +1,5 @@
 const prefix='manabi:'+self.registration.scope
-const cacheName=prefix+'-1'
+const cacheName=prefix+'-2'
 const entry=new URL('study.html',self.registration.scope).href
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(cacheName)

@@ -90,6 +90,25 @@ small,.sub{font-size:14px;color:var(--muted);font-weight:550}
 rt{font-size:.55em}
 @media(max-width:420px){main{padding:30px 16px}nav{padding:8px 14px;gap:3px}nav button{font-size:14px}.panel:not(.stats){padding:16px}.option{gap:12px;font-size:18px}.board{font-size:7vw}.heat{gap:2px}.grid{gap:10px}.cell small{font-size:12px}.block{margin-top:30px}}
 @media(max-height:500px) and (orientation:landscape){.quiz{display:grid;grid-template-columns:44% 1fr;grid-template-rows:auto auto auto 1fr;max-width:900px;min-height:290px}.quiz .keys{grid-area:1/2/5/3;height:100%}.eq{font-size:7vw}.mark{font-size:10vh}.quiz .row{font-size:13px}}
+
+.switch{display:flex;gap:4px;background:#e1ebe6;padding:4px;border-radius:15px}
+.switch button{flex:1;font-size:17px;font-weight:750;min-height:44px;color:#425c56}
+.switch [aria-pressed="true"]{background:#087460;color:white;box-shadow:0 1px 3px #2b555535}
+.switch [data-do="format:1"][aria-pressed="true"]{background:#2657a3}
+.how{font-size:14px;text-align:center;color:var(--muted);margin:-4px 0 3px}
+.exam .answer{color:#2657a3}
+.exam .slot{width:1.38em;min-height:1.18em;border-color:#2657a3}
+.exam .track div,.key.next{background:#2657a3}
+.key.next{color:white;box-shadow:0 4px 0 #163a76;gap:4px}
+.key.next svg{width:28px;height:28px}
+.key.erase,.key.next{font-family:inherit;font-weight:700;font-size:clamp(15px,4vw,21px)}
+.key.erase{background:#e3ebee;color:#294752;box-shadow:0 4px 0 #b9cacf}
+.exam .key:last-child{grid-column:auto}
+.exam .key:disabled{opacity:.55;transform:none}
+.exam .task{padding-bottom:1vh}
+.exam .row span{font-size:15px}
+.exam .timer{color:#2657a3}
+@media(max-width:360px),(max-height:430px){.key.next svg{width:22px}.key.next{gap:1px}.exam .row span{font-size:13px}}
 </style>
 </head>
 <body>
@@ -112,7 +131,7 @@ const paths={
 function icon(id,cls=''){return '<svg class="'+cls+'" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="'+paths[id]+'"/></svg>'}
 const art='<svg class="art" aria-hidden="true" viewBox="0 0 220 160" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><g transform="rotate(-10 95 70)"><path d="M28 34Q37 26 45 33Q51 42 36 46Q54 45 48 57Q42 66 28 60 M67 40L85 58M85 40L67 58 M116 57H95L110 32V64 M132 44H149M132 55H149 M165 38L173 32V63 M186 37Q194 27 201 36Q206 44 186 62H204"/></g><g transform="rotate(9 145 110)" stroke="#ffe287"><path d="M103 132H209L103 78Z M119 115V103L144 115Z M132 132V126 M143 132V126 M154 132V124 M165 132V126 M176 132V126"/></g><circle cx="54" cy="109" r="26" stroke="#85dbc7"/><path d="M53 109H79M53 109L34 128" stroke="#85dbc7" stroke-dasharray="4 6"/></svg>'
 const grades={
- 'さんすう':[2,'算数'],'くく':[2,'九九'],'きろく':[4,'記録'],'がくしゅう':[3,'学習'],'もんだい':[3,'問題'],'じゅんばん':[4,'順番'],'だん':[6,'段'],'もん':[3,'問'],'せいかい':[3,'正解'],'せいかいりつ':[5,'正答率'],'ふくしゅう':[5,'復習'],'きょう':[2,'今日'],'ごうけい':[2,'合計'],'じかん':[2,'時間'],'まちがい':[6,'まちがい'],'かい':[2,'回'],'ねんせい':[1,'年生'],'がくねん':[1,'学年'],'こたえ':[2,'答え'],'えらぶ':[4,'選ぶ']
+ 'さんすう':[2,'算数'],'くく':[2,'九九'],'きろく':[4,'記録'],'がくしゅう':[3,'学習'],'もんだい':[3,'問題'],'じゅんばん':[4,'順番'],'だん':[6,'段'],'もん':[3,'問'],'せいかい':[5,'正解'],'せいかいりつ':[5,'正答率'],'ふくしゅう':[5,'復習'],'きょう':[2,'今日'],'ごうけい':[2,'合計'],'じかん':[2,'時間'],'まちがい':[6,'まちがい'],'かい':[2,'回'],'ねんせい':[1,'年生'],'がくねん':[1,'学年'],'こたえ':[2,'答え'],'えらぶ':[4,'選ぶ']
 }
 const key='manabi.v1.'
 let persistent=true
@@ -170,9 +189,11 @@ function menuOption(id,ic,title,desc,color=''){
  return action(id,'<span class="badge '+color+'">'+icon(ic)+'</span><span>'+title+'<small>'+desc+'</small></span>'+icon('right'),'option')
 }
 function heading(txt,content){return '<h1>'+txt+'</h1><div class="stack">'+content+'</div>'}
+let currentRow=0
 function choose(row=0){
+ currentRow=row
  const name=row?row+'の'+t('だん'):'9 × 9（'+t('くく')+'）'
- shell(heading(name,menuOption('start:'+row+':0','order',modes()[0],(row||1)+' × 1 から　'+(row?9:81)+t('もん'))+
+ shell(heading(name,selector()+menuOption('start:'+row+':0','order',modes()[0],(row||1)+' × 1 から　'+(row?9:81)+t('もん'))+
  menuOption('start:'+row+':1','random',modes()[1],'ばらばらに　'+(row?9:81)+t('もん'),'blue')+
  (row?'':menuOption('rows','grid',modes()[2],'1 〜 9 の'+t('だん')+'から　9'+t('もん'),'gold'))),row?'rows':'math')
 }
@@ -181,34 +202,78 @@ function preferences(){
  shell(heading('せってい','<h2>もじの よみかた</h2><div class="grid">'+list+'</div><p class="sub">えらんだ '+t('がくねん')+'までの かんじを つかいます。</p>'+
  (pref.grade?action('ruby','ふりがな　'+(pref.ruby?'あり':'なし'),'choice'+(pref.ruby?' on':'')):'')+action('home','おわる','primary')),'home')
 }
+let exam=false
+function formatName(test){return test?'てすと':'れんしゅう'}
+function selector(){
+ return '<div class="switch" role="group" aria-label="こたえかた">'+[false,true].map(test=>
+  '<button aria-pressed="'+(exam===test)+'" data-do="format:'+Number(test)+'">'+formatName(test)+'</button>').join('')+
+  '</div><p class="how">'+(exam?'→ で つぎへ。さいごに まるつけ':'すぐに まるつけ。じどうで つぎへ')+'</p>'
+}
 let round=null,report=null,timeout,ticker,paused=false,screen='home',selected=0,limit=12
 const el=id=>document.getElementById(id)
-function start(row,random,review=null){
+function start(row,random,review=null,test=exam){
+ exam=test
  const ids=review?review.slice():all.filter(n=>!row||Math.floor(n/10)===row)
  if(random)shuffle(ids)
- round={ids,row,random,review:!!review,index:0,miss:[],typed:'',elapsed:0,phase:'answer'}
+ round={ids,row,random,test,review:!!review,index:0,miss:[],typed:'',elapsed:0,phase:'answer'}
  screen='practice'
- app.innerHTML='<section class="quiz"><div class="row">'+action('pause',icon('back')+'もどる','')+'<span id="progress"></span></div><div class="track"><div id="bar"></div></div><div class="timer" id="clock">00:00.00</div><div id="task" class="task" aria-live="polite"></div><div class="keys">'+[...digits,0].map(n=>action('digit:'+n,n,'key')).join('')+'</div></section>'
+ const keys=[...digits,0].map(n=>action('digit:'+n,n,'key'))
+ if(test){
+  keys.splice(9,0,action('erase','けす','key erase','ひとつ けす'))
+  keys.push(action('next','つぎ'+icon('right'),'key next','つぎへ'))
+ }
+ app.innerHTML='<section class="quiz'+(test?' exam':'')+'"><div class="row">'+action('pause',icon('back')+'もどる','')+'<span id="progress"></span></div><div class="track"><div id="bar"></div></div><div class="timer" id="clock">00:00.00</div><div id="task" class="task" aria-live="polite"></div><div class="keys">'+keys.join('')+'</div></section>'
  scrollTo(0,0)
+ round.began=performance.now()
+ round.wall=Date.now()
  question()
  ticker=setInterval(tick,39)
 }
+function measured(r){
+ return r.test?Math.max(performance.now()-r.began,Date.now()-r.wall):r.elapsed+performance.now()-r.since
+}
 function tick(){
- if(round&&!paused&&round.phase==='answer')el('clock').textContent=time(round.elapsed+performance.now()-round.since)
+ if(round&&(!paused||round.test)&&round.phase==='answer')el('clock').textContent=time(measured(round))
 }
 function question(){
  const r=round
  r.phase='answer';r.typed=''
  r.id=r.ids[r.index];r.expected=String(product(r.id))
- el('progress').innerHTML=(r.review?t('ふくしゅう')+'　':'')+(r.index+1)+' / '+r.ids.length
+ el('progress').innerHTML=(r.test?'てすと　':'')+(r.review?t('ふくしゅう')+'　':'')+(r.index+1)+' / '+r.ids.length
  el('bar').style.width=(100*r.index/r.ids.length)+'%'
  el('task').className='task'
- el('task').innerHTML='<div class="eq">'+expr(r.id)+' = <span class="answer">'+Array.from(r.expected,()=>'<span class="slot"></span>').join('')+'</span></div><div class="mark"></div>'
+ el('task').innerHTML='<div class="eq">'+expr(r.id)+' = <span class="answer">'+Array.from(r.test?'_':r.expected,()=>'<span class="slot"></span>').join('')+'</span></div><div class="mark"></div>'
  r.since=performance.now()
+ if(r.test)updateEntry()
+}
+// A fixed-size field keeps the number of digits in the solution hidden.
+function updateEntry(){
+ const typed=round.typed
+ el('task').querySelector('.slot').textContent=typed
+ app.querySelector('.erase').disabled=app.querySelector('.next').disabled=!typed
+}
+function manual(action){
+ const r=round
+ if(!r||paused||!r.test||!r.typed)return
+ if(action==='erase'){
+  r.typed=r.typed.slice(0,-1)
+  updateEntry()
+  return
+ }
+ if(Number(r.typed)!==Number(r.expected))r.miss.push(r.id)
+ if(++r.index===r.ids.length){
+  r.elapsed=measured(r)
+  finish()
+ }else question()
 }
 function input(digit){
  const r=round
  if(!r||paused||r.phase!=='answer')return
+ if(r.test){
+  if(r.typed.length<2)r.typed+=digit
+  updateEntry()
+  return
+ }
  r.typed+=digit
  const good=r.expected.startsWith(r.typed)
  if(good&&r.typed.length<r.expected.length){
@@ -237,10 +302,10 @@ function pause(){
  if(!round||paused)return
  paused=true
  clearTimeout(timeout)
- if(round.phase==='answer')round.elapsed+=performance.now()-round.since
- else round.left=Math.max(0,round.until-performance.now())
+ if(round.phase==='answer'&&!round.test)round.elapsed+=performance.now()-round.since
+ else if(!round.test)round.left=Math.max(0,round.until-performance.now())
  app.querySelector('.quiz').setAttribute('inert','')
- app.insertAdjacentHTML('beforeend','<div class="modal" role="dialog" aria-modal="true"><div class="panel"><h2>ひとやすみ</h2><div class="stack">'+action('resume','つづける','primary')+action('quit','やめて もどる')+'</div></div></div>')
+ app.insertAdjacentHTML('beforeend','<div class="modal" role="dialog" aria-modal="true"><div class="panel"><h2>'+(round.test?'じかんは すすんでいます':'ひとやすみ')+'</h2><div class="stack">'+action('resume','つづける','primary')+action('quit','やめて もどる')+'</div></div></div>')
 }
 function resume(){
  if(!paused||!round)return
@@ -254,7 +319,7 @@ function clean(){
 }
 function finish(){
  const {ids,row,random,review,miss,elapsed}=round
- report={ids,row,random,review,miss,ms:Math.floor(elapsed),when:Date.now()}
+ report={ids,row,random,review,test:round.test,miss,ms:Math.floor(elapsed),when:Date.now()}
  clean()
  for(const id of ids){
   const entry=stats.totals[id]||(stats.totals[id]=[0,0])
@@ -267,11 +332,11 @@ function finish(){
  show('result')
 }
 function resultName(r){
- return (r.review?t('ふくしゅう')+' ・ ':'')+(r.row?r.row+'の'+t('だん')+' ・ ':'')+modes()[r.random]
+ return formatName(r.test)+' ・ '+(r.review?t('ふくしゅう')+' ・ ':'')+(r.row?r.row+'の'+t('だん')+' ・ ':'')+modes()[r.random]
 }
 function result(){
  const r=report,wrong=r.miss.length,correct=r.ids.length-wrong
- const wrongList=wrong?'<section class="panel"><h2>まちがえた '+t('もんだい')+'</h2><div class="pills">'+r.miss.map(n=>'<span>'+expr(n)+' = '+product(n)+'</span>').join('')+'</div></section>':''
+ const wrongList=wrong?'<section class="panel"><h2>まちがえた '+t('もんだい')+'</h2><div class="pills">'+r.miss.map(n=>'<span>'+expr(n)+(r.test?'':' = '+product(n))+'</span>').join('')+'</div></section>':''
  shell(heading('けっか','<div class="panel center"><p class="sub">'+resultName(r)+'</p><div class="result">'+time(r.ms)+'</div><p>'+t('せいかいりつ')+'　<b class="tint">'+percent(correct,r.ids.length)+'</b></p><div class="row" style="margin:14px auto 0;max-width:270px"><b class="tint">◎ '+correct+' '+t('もん')+'</b><b class="wrong">✕ '+wrong+' '+t('もん')+'</b></div></div>'+
  (wrong?action('retry','まちがえた '+wrong+t('もん')+' をやる','primary'):'')+action('again',icon('again')+'もういちど',wrong?'secondary':'primary')+action('kuku','もどる')+wrongList),'kuku')
 }
@@ -304,7 +369,7 @@ function show(name){
  if(name==='home')shell(heading('なにを べんきょうする？',board('math',t('さんすう')))+today())
  if(name==='math')shell(heading(t('さんすう'),board('kuku','9 × 9',t('くく'))),'home')
  if(name==='kuku')choose()
- if(name==='rows')shell(heading(t('だん')+'を'+t('えらぶ'),'<div class="grid">'+digits.map(i=>action('row:'+i,i+'<small>の'+t('だん')+'</small>','cell')).join('')+'</div>'),'kuku')
+ if(name==='rows')shell(heading(t('だん')+'を'+t('えらぶ'),selector()+'<div class="grid">'+digits.map(i=>action('row:'+i,i+'<small>の'+t('だん')+'</small>','cell')).join('')+'</div>'),'kuku')
  if(name==='result')result()
  if(name==='history'){selected=0;limit=12;historyScreen()}
  if(name==='prefs')preferences()
@@ -312,14 +377,21 @@ function show(name){
 function dispatch(value){
  const [name,a,b]=value.split(':')
  if(name==='digit')return input(a)
+ if(name==='erase'||name==='next')return manual(name)
  if(name==='pause')return pause()
  if(name==='resume')return resume()
  if(name==='quit'){clean();return show('kuku')}
  if(round)return
+ if(name==='format'){
+  exam=!!Number(a)
+  if(screen==='rows')show('rows')
+  else choose(currentRow)
+  return
+ }
  if(name==='start')return start(+a,+b)
  if(name==='row'){screen='row';return choose(+a)}
- if(name==='again')return start(report.row,report.random,report.review?report.ids:null)
- if(name==='retry')return start(report.row,report.random,report.miss)
+ if(name==='again')return start(report.row,report.random,report.review?report.ids:null,!!report.test)
+ if(name==='retry')return start(report.row,report.random,report.miss,!!report.test)
  if(name==='past'){report=stats.history[+a];return show('result')}
  if(name==='pick'){
   selected=+a
