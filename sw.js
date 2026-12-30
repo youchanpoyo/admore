@@ -1,28 +1,38 @@
+// Bump this integer together with the app-build meta tag on each release.
+const build=3
 const prefix='manabi:'+self.registration.scope
-const cacheName=prefix+'-2'
-const entry=new URL('study.html',self.registration.scope).href
+const cacheName=prefix+'-'+build
+const url=name=>new URL(name,self.registration.scope).href
+const entry=url('study.html')
+const files=['manifest.webmanifest','icon-192.png','icon-512.png'].map(url)
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(cacheName)
- await cache.add(new Request(entry,{cache:'reload'}))
- await self.skipWaiting()
+ try{
+  const page=await fetch(entry+'?build='+build,{cache:'no-store'})
+  if(!page.ok||!(await page.clone().text()).includes('<meta name="app-build" content="'+build+'">'))throw Error('Incomplete release')
+  await cache.addAll(files.map(x=>new Request(x,{cache:'reload'})))
+  await cache.put(entry,page)
+  await self.skipWaiting()
+ }catch(error){
+  await caches.delete(cacheName)
+  throw error
+ }
 })()))
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
  for(const k of await caches.keys())if(k.startsWith(prefix)&&k!==cacheName)await caches.delete(k)
  await clients.claim()
 })()))
+self.addEventListener('message',event=>{
+ if(event.data==='manabi-version')event.source.postMessage({app:'manabi',build})
+})
 self.addEventListener('fetch',event=>{
- const r=event.request,url=new URL(r.url)
- if(r.method!=='GET'||r.mode!=='navigate')return
- url.hash='';url.search=''
- if(![entry,self.registration.scope,new URL('index.html',entry).href].includes(url.href))return
+ const r=event.request,u=new URL(r.url)
+ if(r.method!=='GET')return
+ u.search='';u.hash=''
+ const page=r.mode==='navigate'&&[entry,self.registration.scope,url('index.html')].includes(u.href)
+ if(!page&&!files.includes(u.href))return
  event.respondWith((async()=>{
-  const cache=await caches.open(cacheName)
-  const update=fetch(entry,{cache:'no-cache'}).then(async res=>{
-   if(!res.ok)throw Error('offline')
-   await cache.put(entry,res.clone()).catch(()=>{})
-   return res
-  })
-  const saved=await cache.match(entry)
-  return saved?Promise.race([update.catch(()=>saved),new Promise(done=>setTimeout(()=>done(saved),1800))]):update
+  const cached=await caches.match(page?entry:u.href,{cacheName})
+  return cached||fetch(r)
  })())
 })

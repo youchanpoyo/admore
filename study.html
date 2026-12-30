@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f7f9f6">
+<meta name="app-build" content="3">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
 <title>まなびちょう</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -117,6 +121,7 @@ rt{font-size:.55em}
 'use strict';
 const app=document.querySelector('#app')
 const paths={
+ download:'M12 3V15M7 10L12 15L17 10M4 15V20H20V15',
  book:'M12 6Q8 3 2 5V20Q8 18 12 21Q16 18 22 20V5Q16 3 12 6V21',
  stats:'M4 20V12H7V20ZM11 20V4H14V20ZM18 20V8H21V20Z',
  settings:'M10 2H14L15 5L17 6L20 5L22 9L20 11V13L22 15L20 19L17 18L15 19L14 22H10L9 19L7 18L4 19L2 15L4 13V11L2 9L4 5L7 6L9 5Z M16 12A4 4 0 1 0 8 12A4 4 0 1 0 16 12',
@@ -364,9 +369,37 @@ function historyScreen(){
  shell(heading(t('がくしゅう')+'の '+t('きろく'),'<div class="panel"><h2>'+t('くく')+'の '+t('せいかいりつ')+'（%）</h2><p class="sub">すうじを おすと くわしく みられます</p><div class="heat">'+table+'</div><div class="center" id="detail">'+detail(selected)+'</div></div>'+
  '<div class="panel"><h2>いままでの '+t('きろく')+'</h2>'+(rows||'<p class="sub">まだ きろくが ありません</p>')+(limit<stats.history.length?action('more','もっと みる'):'')+'</div><p class="sub">この たんまつに ほぞんします。'+t('ふくしゅう')+'も ふくみます。</p>'),'home')
 }
+let installEvent=null,installed=false,upgrade=false
+const build=Number(document.querySelector('meta[name="app-build"]').content)
+const standalone=()=>installed||matchMedia('(display-mode: standalone)').matches||navigator.standalone
+window.addEventListener('beforeinstallprompt',event=>{
+ event.preventDefault()
+ installEvent=event
+})
+window.addEventListener('appinstalled',()=>{
+ installed=true;installEvent=null
+ if(screen==='home')show('home')
+})
+function addHome(){
+ if(standalone()||location.protocol==='file:')return ''
+ return '<div style="display:flex;justify-content:center;margin-top:25px">'+action('install',icon('download')+'ほーむがめんに ついか','link')+'</div>'
+}
+async function install(){
+ if(installEvent){
+  try{
+   const event=installEvent;installEvent=null
+   await event.prompt()
+   await event.userChoice
+   return
+  }catch(e){}
+ }
+ screen='install'
+ shell(heading('ほーむがめんに ついか','<div class="panel"><h2>Android の Chrome</h2><p style="margin-top:1em">① みぎうえの「︙」を おす</p><p style="margin-top:1em">② 「ホーム画面に追加」か「アプリをインストール」を おす</p><p style="margin-top:1em">③ 「インストール」か「追加」を おす</p></div>'+action('home','もどる','primary')),'home')
+}
 function show(name){
+ if(name==='home'&&upgrade&&!round){location.reload();return}
  screen=name
- if(name==='home')shell(heading('なにを べんきょうする？',board('math',t('さんすう')))+today())
+ if(name==='home')shell(heading('なにを べんきょうする？',board('math',t('さんすう')))+today()+addHome())
  if(name==='math')shell(heading(t('さんすう'),board('kuku','9 × 9',t('くく'))),'home')
  if(name==='kuku')choose()
  if(name==='rows')shell(heading(t('だん')+'を'+t('えらぶ'),selector()+'<div class="grid">'+digits.map(i=>action('row:'+i,i+'<small>の'+t('だん')+'</small>','cell')).join('')+'</div>'),'kuku')
@@ -382,6 +415,7 @@ function dispatch(value){
  if(name==='resume')return resume()
  if(name==='quit'){clean();return show('kuku')}
  if(round)return
+ if(name==='install')return install()
  if(name==='format'){
   exam=!!Number(a)
   if(screen==='rows')show('rows')
@@ -416,7 +450,31 @@ app.addEventListener('click',e=>{
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()})
 show('home')
 if('serviceWorker' in navigator&&location.protocol!=='file:'){
- navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(()=>{})
+ const service=navigator.serviceWorker
+ let registration,checking=false
+ function ask(){if(service.controller)service.controller.postMessage('manabi-version')}
+ async function check(){
+  if(document.hidden||checking||!registration||!navigator.onLine)return
+  checking=true
+  try{await registration.update()}catch(e){}finally{checking=false}
+  ask()
+ }
+ service.addEventListener('controllerchange',ask)
+ service.addEventListener('message',e=>{
+  if(e.source===service.controller&&e.data?.app==='manabi'&&e.data.build>build){
+   upgrade=true
+   if(screen==='home'&&!document.hidden&&!round)location.reload()
+  }
+ })
+ service.register('./sw.js',{updateViaCache:'none'}).then(reg=>{
+  registration=reg;ask()
+  setInterval(check,60000)
+  window.addEventListener('online',check)
+  window.addEventListener('pageshow',check)
+  document.addEventListener('visibilitychange',()=>{
+   if(!document.hidden){ask();check()}
+  })
+ }).catch(()=>{})
 }
 </script>
 </body></html>
