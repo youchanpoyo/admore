@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f7f9f6">
-<meta name="app-build" content="4">
+<meta name="app-build" content="5">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./icon-192.png">
@@ -63,6 +63,9 @@ small,.sub{font-size:14px;color:var(--muted);font-weight:550}
 .track{height:7px;background:#dce7e3;border-radius:8px;overflow:hidden;flex-shrink:0}
 .track div{height:100%;background:var(--accent)}
 .timer{font:bold clamp(22px,4vh,34px)/1.2 ui-monospace,monospace;letter-spacing:.04em;text-align:center;margin:1vh auto 0;color:#435c65}
+.timed{display:flex;align-items:center;justify-content:space-between;margin-inline:0;font-size:clamp(18px,5.7vw,28px)}
+#remaining{font:700 clamp(14px,4.4vw,18px)/1.4 system-ui;color:var(--accent);background:var(--mint);padding:4px 10px;border-radius:10px}
+#remaining.low{color:var(--red);background:#ffebe7}
 .task{display:flex;align-items:center;justify-content:center;flex:1;min-height:0;flex-direction:column;position:relative}
 .eq{font:bold min(13vw,9vh,72px)/1.25 Arial,sans-serif;display:flex;gap:.18em;align-items:center}
 .answer{display:inline-flex;color:var(--accent);gap:.06em}
@@ -219,8 +222,8 @@ function choose(row=0){
  menuOption('start:'+row+':1','random',modes()[1],'ばらばらに　'+(row?9:81)+t('もん'),'blue')+
  (row?'':menuOption('rows','grid',modes()[2],'1 〜 9 の'+t('だん')+'から　9'+t('もん'),'gold'))),row?'rows':'math')
 }
-// Tenths of a second keep slider steps and timer delays exact.
-const delay={circle:6,cross:12,sound:true,...read('feedback',{})}
+// Feedback durations use tenths of a second. The question limit uses whole seconds, 0 means unlimited.
+const delay={circle:6,cross:12,sound:true,limit:10,...read('feedback',{})}
 let audio=null,sounding=[]
 function stopSound(){
  for(const tone of sounding)tone.stop()
@@ -258,14 +261,20 @@ function playMark(good){
   }
  }catch(e){/* Keep grading available on devices without audio. */}
 }
-function seconds(n){return (n/10).toFixed(1)+' びょう'}
+function durationText(id,n){
+ if(id==='limit')return n?n+' びょう':'なし'
+ return (n/10).toFixed(1)+' びょう'
+}
 function durationControl(id,title){
+ const min=id==='limit'?0:1
+ const label=durationText(id,delay[id])
  const mark=id==='circle'?'<circle cx="12" cy="12" r="9"/>':'<path d="M5 5L19 19M5 19L19 5"/>'
+ const symbol=id==='limit'?'':'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round">'+mark+'</svg>'
  return `<div class="duration">
-  <div class="row"><label for="${id}"><b><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round">${mark}</svg>${title}</b></label>
-   <output id="${id}Time" for="${id}">${seconds(delay[id])}</output></div>
-  <input id="${id}" type="range" min="1" max="30" step="1" value="${delay[id]}" aria-valuetext="${seconds(delay[id])}">
-  <div class="row"><small>0.1 びょう</small><small>3.0 びょう</small></div>
+  <div class="row"><label for="${id}"><b>${symbol}${title}</b></label>
+   <output id="${id}Time" for="${id}">${label}</output></div>
+  <input id="${id}" type="range" min="${min}" max="30" step="1" value="${delay[id]}" aria-valuetext="${label}">
+  <div class="row"><small>${durationText(id,min)}</small><small>${durationText(id,30)}</small></div>
  </div>`
 }
 app.addEventListener('input',event=>{
@@ -273,7 +282,7 @@ app.addEventListener('input',event=>{
  if(slider.type!=='range')return
  const id=slider.id
  delay[id]=slider.valueAsNumber
- const label=seconds(delay[id])
+ const label=durationText(id,delay[id])
  el(id+'Time').value=label
  slider.setAttribute('aria-valuetext',label)
  write('feedback',delay)
@@ -281,7 +290,8 @@ app.addEventListener('input',event=>{
 function soundLabel(){return delay.sound?'おん':'おふ'}
 function preferences(){
  const list=[0,...digits.slice(0,6)].map(i=>action('grade:'+i,i?i+t('ねんせい'):'ひらがな','choice'+(pref.grade===i?' on':''))).join('')
- const timing='<section class="panel"><h2>まるばつを だす '+t('じかん')+'</h2><p class="sub">れんしゅう のときだけ</p>'+durationControl('circle','まる')+durationControl('cross','ばつ')+
+ const timing='<section class="panel"><h2>れんしゅうの じかんぎれ</h2><p class="sub">じかんぎれで ばつになり、'+t('こたえ')+'が でます。</p>'+durationControl('limit','1'+t('もん')+'の じかん')+'</section>'+
+ '<section class="panel"><h2>まるばつを だす '+t('じかん')+'</h2><p class="sub">れんしゅう のときだけ</p>'+durationControl('circle','まる')+durationControl('cross','ばつ')+
  '<div class="row sound"><b>まるばつの おと</b><button data-do="sound" role="switch" aria-label="まるばつの おと" aria-checked="'+delay.sound+'">'+soundLabel()+'</button></div></section>'
  shell(heading('せってい',timing+'<h2>もじの よみかた</h2><div class="grid">'+list+'</div><p class="sub">えらんだ '+t('がくねん')+'までの かんじを つかいます。</p>'+
  (pref.grade?action('ruby','ふりがな　'+(pref.ruby?'あり':'なし'),'choice'+(pref.ruby?' on':'')):'')+action('home','おわる','primary')),'home')
@@ -299,14 +309,16 @@ function start(row,random,review=null,test=exam){
  exam=test
  const ids=review?review.slice():all.filter(n=>!row||Math.floor(n/10)===row)
  if(random)shuffle(ids)
- round={ids,row,random,test,review:!!review,index:0,miss:[],typed:'',elapsed:0,phase:'answer'}
+ round={ids,row,random,test,review:!!review,index:0,miss:[],typed:'',elapsed:0,phase:'answer',limitMs:test?0:delay.limit*1000}
  screen='practice'
  const keys=[...digits,0].map(n=>action('digit:'+n,n,'key'))
  if(test){
   keys.splice(9,0,action('erase','けす','key erase','ひとつ けす'))
   keys.push(action('next','つぎ'+icon('right'),'key next','つぎへ'))
  }
- app.innerHTML='<section class="quiz'+(test?' exam':'')+'"><div class="upper"><div class="row">'+action('pause',icon('back')+'もどる','')+'<span id="progress"></span></div><div class="track"><div id="bar"></div></div><div class="timer" id="clock">00:00.00</div><div id="task" class="task" aria-live="polite"></div></div><div class="keys">'+keys.join('')+'</div></section>'
+ const timer=round.limitMs?'<div class="timer timed"><span id="clock"></span><span id="remaining"></span></div>':'<div class="timer" id="clock">00:00.00</div>'
+ if(round.limitMs)prepareSound()
+ app.innerHTML='<section class="quiz'+(test?' exam':'')+'"><div class="upper"><div class="row">'+action('pause',icon('back')+'もどる','')+'<span id="progress"></span></div><div class="track"><div id="bar"></div></div>'+timer+'<div id="task" class="task" aria-live="polite"></div></div><div class="keys">'+keys.join('')+'</div></section>'
  scrollTo(0,0)
  round.began=performance.now()
  round.wall=Date.now()
@@ -317,7 +329,19 @@ function measured(r){
  return r.test?Math.max(performance.now()-r.began,Date.now()-r.wall):r.elapsed+performance.now()-r.since
 }
 function tick(){
- if(round&&(!paused||round.test)&&round.phase==='answer')el('clock').textContent=time(measured(round))
+ const r=round
+ if(!r||(paused&&!r.test)||r.phase!=='answer')return
+ const elapsed=measured(r)
+ if(r.limitMs){
+  const left=Math.max(0,Math.ceil((r.deadline-elapsed)/1000))
+  if(left!==r.remaining){
+   r.remaining=left
+   el('remaining').textContent=left?'あと '+left+' びょう':'じかんぎれ'
+   el('remaining').classList.toggle('low',left<=3)
+  }
+  if(!left)return grade(false,r.deadline)
+ }
+ el('clock').textContent=time(elapsed)
 }
 function question(){
  const r=round
@@ -328,6 +352,10 @@ function question(){
  el('task').className='task'
  el('task').innerHTML='<div class="eq">'+expr(r.id)+' = <span class="answer">'+Array.from(r.test?'_':r.expected,()=>'<span class="slot"></span>').join('')+'</span></div><div class="mark"></div>'
  r.since=performance.now()
+ // Use active practice time so pauses and feedback never consume the next question's limit.
+ r.deadline=r.elapsed+r.limitMs
+ r.remaining=null
+ tick()
  if(r.test)updateEntry()
 }
 // A fixed-size field keeps the number of digits in the solution hidden.
@@ -358,6 +386,8 @@ function input(digit){
   updateEntry()
   return
  }
+ const elapsed=measured(r)
+ if(r.limitMs&&elapsed>=r.deadline)return tick()
  prepareSound()
  r.typed+=digit
  const good=r.expected.startsWith(r.typed)
@@ -365,7 +395,11 @@ function input(digit){
   el('task').querySelector('.slot').textContent=digit
   return
  }
- r.elapsed+=performance.now()-r.since
+ grade(good,elapsed)
+}
+function grade(good,elapsed){
+ const r=round
+ r.elapsed=elapsed
  r.phase='feedback'
  playMark(good)
  if(!good)r.miss.push(r.id)
@@ -392,6 +426,7 @@ function feedback(ms){
 }
 function pause(){
  if(!round||paused)return
+ if(round.limitMs)tick()
  paused=true
  stopSound()
  clearTimeout(timeout)
