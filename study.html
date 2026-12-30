@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f7f9f6">
-<meta name="app-build" content="3">
+<meta name="app-build" content="4">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./icon-192.png">
@@ -58,6 +58,7 @@ small,.sub{font-size:14px;color:var(--muted);font-weight:550}
 .secondary{border:1px solid #bccdcb;background:#fff}
 .center{text-align:center}
 .quiz{height:100vh;height:100dvh;max-width:560px;padding:10px 17px max(18px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;min-height:410px}
+.upper{position:relative;display:flex;flex-direction:column;flex:1;min-height:0;gap:8px}
 .quiz .row button{padding:3px 0;min-height:40px}
 .track{height:7px;background:#dce7e3;border-radius:8px;overflow:hidden;flex-shrink:0}
 .track div{height:100%;background:var(--accent)}
@@ -68,7 +69,23 @@ small,.sub{font-size:14px;color:var(--muted);font-weight:550}
 .slot{width:.67em;display:inline-block;text-align:center;border-bottom:.068em solid #90aaa7;line-height:1.18}
 .slot:first-child:empty{border-color:var(--accent)}
 .answer:not(:empty) .slot:not(:empty)+.slot{border-color:var(--accent)}
-.good .eq,.good .answer{color:var(--accent)}.bad .eq,.bad .answer{color:var(--red)}
+.good{position:static}
+.good .eq{visibility:hidden}
+.good .mark{position:absolute;inset:0;height:auto;pointer-events:none;background:#f6f8f6}
+.good .mark svg{width:100%;height:100%}
+.upper .row{position:relative;z-index:1}
+.duration{display:block;padding-top:14px}
+.duration+.duration{border-top:1px solid var(--line);margin-top:12px}
+.sound{border-top:1px solid var(--line);margin-top:14px;padding-top:13px}
+.sound button{background:#e6ecec;min-width:88px;border-radius:24px}
+.sound button::before{content:"";width:24px;height:24px;border-radius:50%;background:white;box-shadow:0 1px 3px #1d354132}
+.sound button[aria-checked="true"]{background:var(--accent);color:white;flex-direction:row-reverse}
+.duration output{font-variant-numeric:tabular-nums;color:var(--accent);background:var(--mint);padding:3px 11px;border-radius:9px}
+.duration b{display:flex;align-items:center;gap:10px}
+.duration svg{color:#ed302e;width:26px;height:26px}
+.duration input{width:100%;height:42px;display:block;margin:0;accent-color:var(--accent);cursor:pointer}
+.duration small{font-size:12px}
+.bad .eq,.bad .answer{color:var(--red)}
 .mark{height:1.2em;font:bold min(8vh,63px)/1.2 sans-serif;color:var(--accent)}
 .bad .mark{color:var(--red)}
 .keys{height:49%;max-height:490px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,1fr);gap:clamp(8px,1.4vh,14px);padding-bottom:3px}
@@ -93,7 +110,7 @@ small,.sub{font-size:14px;color:var(--muted);font-weight:550}
 .note{font-size:14px;padding:10px;text-align:center;background:#fff2cf}
 rt{font-size:.55em}
 @media(max-width:420px){main{padding:30px 16px}nav{padding:8px 14px;gap:3px}nav button{font-size:14px}.panel:not(.stats){padding:16px}.option{gap:12px;font-size:18px}.board{font-size:7vw}.heat{gap:2px}.grid{gap:10px}.cell small{font-size:12px}.block{margin-top:30px}}
-@media(max-height:500px) and (orientation:landscape){.quiz{display:grid;grid-template-columns:44% 1fr;grid-template-rows:auto auto auto 1fr;max-width:900px;min-height:290px}.quiz .keys{grid-area:1/2/5/3;height:100%}.eq{font-size:7vw}.mark{font-size:10vh}.quiz .row{font-size:13px}}
+@media(max-height:500px) and (orientation:landscape){.quiz{display:grid;grid-template-columns:44% 1fr;grid-template-rows:1fr;max-width:900px;min-height:290px}.quiz .keys{grid-area:1/2/2/3;height:100%}.eq{font-size:7vw}.mark{font-size:10vh}.quiz .row{font-size:13px}}
 
 .switch{display:flex;gap:4px;background:#e1ebe6;padding:4px;border-radius:15px}
 .switch button{flex:1;font-size:17px;font-weight:750;min-height:44px;color:#425c56}
@@ -202,9 +219,71 @@ function choose(row=0){
  menuOption('start:'+row+':1','random',modes()[1],'ばらばらに　'+(row?9:81)+t('もん'),'blue')+
  (row?'':menuOption('rows','grid',modes()[2],'1 〜 9 の'+t('だん')+'から　9'+t('もん'),'gold'))),row?'rows':'math')
 }
+// Tenths of a second keep slider steps and timer delays exact.
+const delay={circle:6,cross:12,sound:true,...read('feedback',{})}
+let audio=null,sounding=[]
+function stopSound(){
+ for(const tone of sounding)tone.stop()
+ sounding=[]
+}
+function prepareSound(){
+ if(!delay.sound)return
+ try{
+  const Audio=window.AudioContext||window.webkitAudioContext
+  if(!Audio)return
+  if(!audio||audio.state==='closed')audio=new Audio()
+  if(audio.state!=='running')audio.resume().catch(()=>{})
+ }catch(e){audio=null}
+}
+function playMark(good){
+ if(!delay.sound||!audio)return
+ try{
+  stopSound()
+  const now=audio.currentTime
+  const notes=good?[[878,0,.17],[659,.145,.36]]:[[153,0,.148],[143,.19,.19]]
+  for(const [pitch,offset,duration] of notes){
+   const osc=audio.createOscillator(),gain=audio.createGain()
+   const start=now+offset,end=start+duration
+   osc.type=good?'sine':'square'
+   osc.frequency.setValueAtTime(pitch,start)
+   if(!good)osc.frequency.linearRampToValueAtTime(pitch*.89,end)
+   const peak=good?.16:.055
+   gain.gain.setValueAtTime(0,start)
+   gain.gain.linearRampToValueAtTime(peak,start+.008)
+   gain.gain.setValueAtTime(peak,good?start+.055:end-.025)
+   gain.gain.exponentialRampToValueAtTime(.0001,end)
+   osc.connect(gain);gain.connect(audio.destination)
+   osc.start(start);osc.stop(end+.01)
+   sounding.push(osc)
+  }
+ }catch(e){/* Keep grading available on devices without audio. */}
+}
+function seconds(n){return (n/10).toFixed(1)+' びょう'}
+function durationControl(id,title){
+ const mark=id==='circle'?'<circle cx="12" cy="12" r="9"/>':'<path d="M5 5L19 19M5 19L19 5"/>'
+ return `<div class="duration">
+  <div class="row"><label for="${id}"><b><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round">${mark}</svg>${title}</b></label>
+   <output id="${id}Time" for="${id}">${seconds(delay[id])}</output></div>
+  <input id="${id}" type="range" min="1" max="30" step="1" value="${delay[id]}" aria-valuetext="${seconds(delay[id])}">
+  <div class="row"><small>0.1 びょう</small><small>3.0 びょう</small></div>
+ </div>`
+}
+app.addEventListener('input',event=>{
+ const slider=event.target
+ if(slider.type!=='range')return
+ const id=slider.id
+ delay[id]=slider.valueAsNumber
+ const label=seconds(delay[id])
+ el(id+'Time').value=label
+ slider.setAttribute('aria-valuetext',label)
+ write('feedback',delay)
+})
+function soundLabel(){return delay.sound?'おん':'おふ'}
 function preferences(){
  const list=[0,...digits.slice(0,6)].map(i=>action('grade:'+i,i?i+t('ねんせい'):'ひらがな','choice'+(pref.grade===i?' on':''))).join('')
- shell(heading('せってい','<h2>もじの よみかた</h2><div class="grid">'+list+'</div><p class="sub">えらんだ '+t('がくねん')+'までの かんじを つかいます。</p>'+
+ const timing='<section class="panel"><h2>まるばつを だす '+t('じかん')+'</h2><p class="sub">れんしゅう のときだけ</p>'+durationControl('circle','まる')+durationControl('cross','ばつ')+
+ '<div class="row sound"><b>まるばつの おと</b><button data-do="sound" role="switch" aria-label="まるばつの おと" aria-checked="'+delay.sound+'">'+soundLabel()+'</button></div></section>'
+ shell(heading('せってい',timing+'<h2>もじの よみかた</h2><div class="grid">'+list+'</div><p class="sub">えらんだ '+t('がくねん')+'までの かんじを つかいます。</p>'+
  (pref.grade?action('ruby','ふりがな　'+(pref.ruby?'あり':'なし'),'choice'+(pref.ruby?' on':'')):'')+action('home','おわる','primary')),'home')
 }
 let exam=false
@@ -227,7 +306,7 @@ function start(row,random,review=null,test=exam){
   keys.splice(9,0,action('erase','けす','key erase','ひとつ けす'))
   keys.push(action('next','つぎ'+icon('right'),'key next','つぎへ'))
  }
- app.innerHTML='<section class="quiz'+(test?' exam':'')+'"><div class="row">'+action('pause',icon('back')+'もどる','')+'<span id="progress"></span></div><div class="track"><div id="bar"></div></div><div class="timer" id="clock">00:00.00</div><div id="task" class="task" aria-live="polite"></div><div class="keys">'+keys.join('')+'</div></section>'
+ app.innerHTML='<section class="quiz'+(test?' exam':'')+'"><div class="upper"><div class="row">'+action('pause',icon('back')+'もどる','')+'<span id="progress"></span></div><div class="track"><div id="bar"></div></div><div class="timer" id="clock">00:00.00</div><div id="task" class="task" aria-live="polite"></div></div><div class="keys">'+keys.join('')+'</div></section>'
  scrollTo(0,0)
  round.began=performance.now()
  round.wall=Date.now()
@@ -279,6 +358,7 @@ function input(digit){
   updateEntry()
   return
  }
+ prepareSound()
  r.typed+=digit
  const good=r.expected.startsWith(r.typed)
  if(good&&r.typed.length<r.expected.length){
@@ -287,13 +367,20 @@ function input(digit){
  }
  r.elapsed+=performance.now()-r.since
  r.phase='feedback'
+ playMark(good)
  if(!good)r.miss.push(r.id)
  el('clock').textContent=time(r.elapsed)
  el('task').className='task '+(good?'good':'bad')
  el('task').querySelector('.answer').textContent=r.expected
- el('task').querySelector('.mark').textContent=good?'◎':'✕'
+ const mark=el('task').querySelector('.mark')
+ if(good){
+  mark.innerHTML=`<svg viewBox="0 0 300 300" role="img" aria-label="まる　${expr(r.id)} = ${r.expected}">
+   <circle cx="150" cy="150" r="131" stroke="#ef302c" stroke-width="28" fill="none"/>
+   <text x="150" y="164" text-anchor="middle" fill="#1d3541" font-family="Arial,sans-serif" font-size="40" font-weight="700">${expr(r.id)} = ${r.expected}</text>
+  </svg>`
+ }else mark.textContent='✕'
  el('bar').style.width=(100*(r.index+1)/r.ids.length)+'%'
- feedback(good?200:800)
+ feedback(100*(good?delay.circle:delay.cross))
 }
 function feedback(ms){
  round.until=performance.now()+ms
@@ -306,6 +393,7 @@ function feedback(ms){
 function pause(){
  if(!round||paused)return
  paused=true
+ stopSound()
  clearTimeout(timeout)
  if(round.phase==='answer'&&!round.test)round.elapsed+=performance.now()-round.since
  else if(!round.test)round.left=Math.max(0,round.until-performance.now())
@@ -436,6 +524,16 @@ function dispatch(value){
   return
  }
  if(name==='more'){const y=scrollY;limit+=12;historyScreen();scrollTo(0,y);return}
+ if(name==='sound'){
+  delay.sound=!delay.sound
+  write('feedback',delay)
+  const control=app.querySelector('[data-do="sound"]')
+  control.setAttribute('aria-checked',delay.sound)
+  control.textContent=soundLabel()
+  if(delay.sound){prepareSound();playMark(true)}
+  else stopSound()
+  return
+ }
  if(name==='grade'||name==='ruby'){
   if(name==='grade')pref.grade=+a
   else pref.ruby=!pref.ruby
