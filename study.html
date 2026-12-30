@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f7f9f6">
-<meta name="app-build" content="7">
+<meta name="app-build" content="8">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./icon-192.png">
@@ -142,23 +142,32 @@ rt{font-size:.55em}
 .exam .timer{color:#2657a3}
 @media(max-width:360px),(max-height:430px){.key.next svg{width:22px}.key.next{gap:1px}.exam .row span{font-size:13px}}
 .clockSetup{display:grid;gap:clamp(8px,1.8vh,16px);margin-top:0}
-.clockSetup .switch{background:#e5edf7;gap:2px}
-.clockSetup .switch button{padding:5px 2px;font-size:clamp(14px,4.3vw,17px);white-space:nowrap}
-.clockSetup .switch [aria-pressed=true],.clockSetup:not(.practiceSetup) .primary{background:#2657a3;color:white}
-.clockSetup:not(.practiceSetup) .primary{box-shadow:0 3px 0 #183f78}
-.clockSetup .primary:disabled{opacity:.45}
+.clockSetup .duration{padding-top:2px}
+.clockSetup .duration+.duration{padding-top:10px;margin-top:0}
+.clockSetup .switch [aria-pressed=true]{background:#2657a3;color:white}
+.clockSetup .sum.disabled{opacity:.48}
+.clockSetup .sum label{white-space:nowrap}
+.clockSetup .clockPreview{display:grid;gap:2px;background:#eaf2ff;color:#194a92;text-align:center;font-size:15px;line-height:1.55;font-weight:750;padding:8px;border-radius:10px;font-variant-numeric:tabular-nums}
+.clockSetup .clockPreview small{color:#295388;font-weight:600}
+.clockSetup .sound{margin:0;padding-top:8px}
+.kukuTitle{display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap}
+.kukuTitle small{font-size:clamp(12px,3.65vw,15px);font-variant-numeric:tabular-nums}
+.reading{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.reading button{min-height:50px;font-size:clamp(15px,4vw,18px);gap:4px;padding:6px 2px}
+.reading button:first-child{grid-column:1/-1}
+.reading.ruby{grid-template-columns:repeat(2,minmax(0,1fr))}
+.reading.ruby button:first-child{grid-column:auto}
+.reading button[aria-pressed=true]{color:white;background:var(--accent);border-color:var(--accent)}
+.reading svg{height:18px;width:18px;stroke-width:3}
+.readingSample{text-align:center;font-size:22px;min-height:68px;display:grid;place-items:center;padding:10px}
+@media(max-width:360px){.reading{gap:6px}.reading svg{width:15px}.reading button{font-size:14px}}
 .clockSetup select{min-height:46px;border:1px solid #99b1ce;border-radius:9px;padding:6px;background:white;color:#194a92;font:bold 19px system-ui;font-variant-numeric:tabular-nums}
 .clockSetup .panel{display:grid;gap:10px;padding:14px}
 .clockSetup .sub{font-size:13px;line-height:1.6}
 .clockSetup .sum{display:flex;align-items:center;justify-content:center;gap:6px}
 .clockSetup .sum select{min-width:63px}
-.clockSetup hr{margin:0;border:0;border-top:1px solid var(--line)}
-.clockSetup output{display:block;text-align:center;font-weight:700;color:#194a92;background:#eaf2ff;border-radius:10px;padding:6px}
-.clockSetup output.invalid{color:var(--red);background:#ffebe7}
 .exam #remaining:not(.low){background:#e5effe;color:#2657a3}
 .clockSetup .row{flex-wrap:wrap;gap:5px}
-.clockSetup .row span{margin-left:auto;white-space:nowrap}
-.clockSetup .row select{max-width:42vw}
 .weakLink{min-height:68px;background:#fff5e3;color:#733f0c;gap:10px;font-size:17px;font-weight:750}
 .weakLink small{color:inherit;margin-left:auto;white-space:nowrap}
 .weakList .row{padding:10px 0;flex-wrap:wrap}
@@ -166,7 +175,6 @@ rt{font-size:.55em}
 .weakList .reasons{margin:0}
 .stack,.clockSetup{grid-template-columns:minmax(0,1fr)}
 .stack>*,.row>*,.option>span:not(.badge){min-width:0}
-.option small,.weakLink,.sub,.how,.history .name,.duration label,.clockSetup output{word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty}
 .duration .row,.sound,.clockSetup .sum{flex-wrap:wrap}
 .duration output,.sound button,.reasons span{white-space:nowrap}
 .result{font-size:clamp(30px,11vw,64px)}
@@ -230,14 +238,12 @@ main[data-page="result"] .primary,main[data-page="result"] .secondary{min-height
  .clockSetup .sum select{min-width:54px}
  .clockSetup select{font-size:16px;padding:4px}
  .clockSetup .row{font-size:14px}
- .clockSetup output{font-size:14px;padding:4px}
  .weakLink,.kukuMenu .weakLink{min-height:42px}
  .kukuMenu .cell{font-size:22px;padding:4px 1px}
  .kukuMenu .grid{gap:7px;margin-top:0}
 
  .perfect svg{width:min(22vh,108px)}
  .result{font-size:32px}
- .practiceSetup .duration{padding-top:5px}
 }
 @media(max-height:510px){
  main.compactPage{padding-block:4px}
@@ -247,7 +253,6 @@ main[data-page="result"] .primary,main[data-page="result"] .secondary{min-height
  .kukuMenu .switch button{padding-block:3px}
  .clockSetup,.clockSetup .panel{gap:4px}
  .clockSetup .sub{line-height:1.28}
- .clockSetup hr{display:none}
  .clockSetup .primary{min-height:42px;padding-block:4px}
  .clockSetup select{min-height:36px}
 }
@@ -255,11 +260,10 @@ main[data-page="result"] .primary,main[data-page="result"] .secondary{min-height
  main.compactPage .kukuMenu{grid-template-columns:1fr 1.1fr;gap:7px 12px}
  .kukuMenu .grid{grid-area:1/2/5/3}
  .kukuMenu .weakLink{padding:4px 7px;gap:4px;font-size:15px}
- .clockSetup{grid-template-columns:1fr 1.12fr;gap:7px 12px;align-items:center}
- .clockSetup .panel{grid-area:1/2/5/3;align-self:stretch;align-content:center}
+ .clockSetup{grid-template-columns:1fr 1.12fr;gap:7px 12px;align-items:start}
+ .clockSetup>h1,.clockSetup>.primary,.clockSetup>.marks{grid-column:1/-1}
  .clockSetup .switch button{font-size:13px}
  .clockSetup .row{font-size:13px}
- .clockSetup .row select{font-size:14px}
  .clockSetup .panel .sub{font-size:12px}
 }
 </style>
@@ -338,8 +342,10 @@ function action(id,html,cls='secondary',label=''){
 }
 function shell(content,back=''){
  const compact=['kuku','clockSetup','math','result','weak'].includes(screen)
+ const localSettings=screen==='kuku'||screen==='weak'
+ const gear=action(localSettings?'clockSetup':'prefs',icon('settings'),'',localSettings?'くくの せってい':'せってい')
  const first=back?action(back,icon('back')+'もどる',''):action('home',icon('book')+'まなびちょう','brand')
- app.innerHTML='<header><nav>'+first+action('history',icon('stats')+t('きろく'),'')+action('prefs',icon('settings'),'','せってい')+'</nav></header>'+(!persistent?'<div class="note">この たんまつには きろくを のこせません</div>':'')+'<main class="'+(compact?'compactPage':'')+'" data-page="'+screen+'">'+content+'</main>'
+ app.innerHTML='<header><nav>'+first+action('history',icon('stats')+t('きろく'),'') +gear+'</nav></header>'+(!persistent?'<div class="note">この たんまつには きろくを のこせません</div>':'')+'<main class="'+(compact?'compactPage':'')+'" data-page="'+screen+'">'+content+'</main>'
  scrollTo(0,0)
 }
 function board(id,title,subtitle=''){
@@ -367,17 +373,29 @@ function choose(){
  const rows=digits.map(i=>action('row:'+i,i+'<small>の'+t('だん')+'</small>','cell')).join('')
  const orders=tabs('order',modes(),order,'もんだいの じゅんばん')
  const full=action('row:0','ぜんぶ　81'+t('もん'),'primary')
- shell('<h1>9 × 9（'+t('くく')+'）</h1><div class="stack kukuMenu">'+selector(false)+orders+full+'<div class="grid">'+rows+'</div>'+weakLink(weakIds().length)+'</div>','math')
+ const hint=exam?paceText():kukuClock.limit?'1もん '+kukuClock.limit+'びょう':'せいげんなし'
+ shell('<div class="kukuTitle"><h1>9 × 9（'+t('くく')+'）</h1><small>'+hint+'</small></div><div class="stack kukuMenu">'+selector(false)+orders+full+'<div class="grid">'+rows+'</div>'+weakLink(weakIds().length)+'</div>','math')
 }
-// Feedback durations use tenths of a second. The question limit uses whole seconds, 0 means unlimited.
-const delay={circle:6,cross:12,sound:true,limit:10,...read('feedback',{})}
+// Keep all timing and feedback preferences specific to multiplication.
+function loadKukuClock(){
+ const saved=read('math.kuku.clock',null)
+ if(saved)return saved
+ const old=read('examClock',{})
+ const {limit=10,circle=6,cross=12,sound=true}=read('feedback',{})
+ // Convert the old pace or fixed duration to the equivalent 81-question budget.
+ const seconds=old.mode==='each'?81*old.each:old.fixed?.count?
+  Math.round(81*old.fixed.seconds/old.fixed.count):81*(old.pace||5)
+ return {limit,circle,cross,sound,total:Math.max(1,Math.min(5999,seconds)),timed:old.mode==='each'||old.mode==='total'}
+}
+const kukuClock=loadKukuClock()
+function saveClock(){write('math.kuku.clock',kukuClock)}
 let audio=null,sounding=[]
 function stopSound(){
  for(const tone of sounding)tone.stop()
  sounding=[]
 }
 function prepareSound(){
- if(!delay.sound)return
+ if(!kukuClock.sound)return
  try{
   const Audio=window.AudioContext||window.webkitAudioContext
   if(!Audio)return
@@ -386,7 +404,7 @@ function prepareSound(){
  }catch(e){audio=null}
 }
 function playMark(good){
- if(!delay.sound||!audio)return
+ if(!kukuClock.sound||!audio)return
  try{
   stopSound()
   const now=audio.currentTime
@@ -414,13 +432,13 @@ function durationText(id,n){
 }
 function durationControl(id,title){
  const min=id==='limit'?0:1
- const label=durationText(id,delay[id])
+ const label=durationText(id,kukuClock[id])
  const mark=id==='circle'?'<circle cx="12" cy="12" r="9"/>':'<path d="M5 5L19 19M5 19L19 5"/>'
  const symbol=id==='limit'?'':'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round">'+mark+'</svg>'
  return `<div class="duration">
   <div class="row"><label for="${id}"><b>${symbol}${title}</b></label>
    <output id="${id}Time" for="${id}">${label}</output></div>
-  <input id="${id}" type="range" min="${min}" max="30" step="1" value="${delay[id]}" aria-valuetext="${label}">
+  <input id="${id}" type="range" min="${min}" max="30" step="1" value="${kukuClock[id]}" aria-valuetext="${label}">
   <div class="row"><small>${durationText(id,min)}</small><small>${durationText(id,30)}</small></div>
  </div>`
 }
@@ -428,20 +446,23 @@ app.addEventListener('input',event=>{
  const slider=event.target
  if(slider.type!=='range')return
  const id=slider.id
- delay[id]=slider.valueAsNumber
- const label=durationText(id,delay[id])
+ kukuClock[id]=slider.valueAsNumber
+ const label=durationText(id,kukuClock[id])
  el(id+'Time').value=label
  slider.setAttribute('aria-valuetext',label)
- write('feedback',delay)
+ saveClock()
 })
-function soundLabel(){return delay.sound?'おん':'おふ'}
+function soundLabel(){return kukuClock.sound?'おん':'おふ'}
+function readingChoice(id,label,on){
+ return '<button class="choice" data-do="'+id+'" aria-pressed="'+on+'">'+(on?icon('ok'):'')+label+'</button>'
+}
 function preferences(){
- const list=[0,...digits.slice(0,6)].map(i=>action('grade:'+i,i?i+t('ねんせい'):'ひらがな','choice'+(pref.grade===i?' on':''))).join('')
- const timing='<section class="panel"><h2>れんしゅうの じかんぎれ</h2><p class="sub">じかんぎれで ばつになり、'+t('こたえ')+'が でます。</p>'+durationControl('limit','1'+t('もん')+'の じかん')+'</section>'+
- '<section class="panel"><h2>まるばつを だす '+t('じかん')+'</h2><p class="sub">れんしゅう のときだけ</p>'+durationControl('circle','まる')+durationControl('cross','ばつ')+
- '<div class="row sound"><b>まるばつの おと</b><button data-do="sound" role="switch" aria-label="まるばつの おと" aria-checked="'+delay.sound+'">'+soundLabel()+'</button></div></section>'
- shell(heading('せってい',timing+'<h2>もじの よみかた</h2><div class="grid">'+list+'</div><p class="sub">えらんだ '+t('がくねん')+'までの かんじを つかいます。</p>'+
- (pref.grade?action('ruby','ふりがな　'+(pref.ruby?'あり':'なし'),'choice'+(pref.ruby?' on':'')):'')+action('home','おわる','primary')),'home')
+ const list=[0,...digits.slice(0,6)].map(i=>readingChoice('grade:'+i,i?i+'ねんせい':'ひらがな',pref.grade===i)).join('')
+ const ruby=[false,true].map(on=>readingChoice('ruby:'+Number(on),on?'あり':'なし',pref.ruby===on)).join('')
+ const sample=pref.grade===0?'さんすうの もんだい':(pref.ruby?'<ruby>子<rt>こ</rt></ruby>':'子')+'どもの '+t('さんすう')
+ shell(heading('もじの よみかた','<div class="reading" role="group" aria-label="がくねん">'+list+'</div>'+
+  '<h2>ふりがな</h2><div class="reading ruby" role="group" aria-label="ふりがな">'+ruby+'</div>'+
+  '<div class="panel readingSample" aria-live="polite"><span>'+sample+'</span></div>'+action('home','おわる','primary')),'home')
 }
 let exam=false
 function formatName(test){return test?'てすと':'れんしゅう'}
@@ -451,95 +472,57 @@ function selector(hint=true){
 }
 let round=null,report=null,timeout,ticker,paused=false,screen='home',selected=0,limit=12
 const el=id=>document.getElementById(id)
-// Choose a timer after selecting the question set. Practice has its own settings.
-let pending=null
-const examSettings={mode:'none',each:5,pace:5,...read('examClock',{})}
-function plan(row,random,review=null,test=exam,weak=false){
- exam=test
- const count=review?review.length:row?9:81
- const {mode,each,pace,fixed}=examSettings
- const total=fixed?.count===count?fixed.seconds:count*pace
- pending={row,random,review,count,mode,each,pace,total,weak,test,back:screen==='result'?'result':weak?'weak':'kuku'}
- screen='clockSetup'
- showClockSetup()
+let clockBack='kuku'
+function testLimit(count){
+ return kukuClock.timed?Math.round(kukuClock.total*1000*count/81):0
 }
-function selectTime(id,label,max,min=0){
- const options=Array.from({length:max-min+1},(_,n)=>'<option value="'+(n+min)+'">'+(n+min)+'</option>')
- return '<select id="'+id+'" aria-label="'+label+'">'+options.join('')+'</select>'
+function paceText(){
+ if(!kukuClock.timed)return 'せいげんなし'
+ return '1もん '+(kukuClock.total%81?'やく ':'')+Number((kukuClock.total/81).toFixed(2))+'びょう'
+}
+function budgetText(ms){
+ if(ms%1000===0)return time(ms,false)
+ return time(Math.round(ms/10)*10)
+}
+function selectTime(id,label,max){
+ const options=Array.from({length:max+1},(_,n)=>'<option value="'+n+'">'+n+'</option>')
+ return '<label><select id="'+id+'" aria-label="'+label+'">'+options.join('')+'</select> '+label+'</label>'
 }
 function showClockSetup(){
- const {row,random,review,count,mode,back}=pending
- const title=pending.weak?weakName(random)+'　'+count+t('もん'):(review?t('ふくしゅう')+' ・ ':'')+(row?row+'の'+t('だん')+' ・ ':'')+modes()[random]+'　'+count+t('もん')
- if(!pending.test){
-  const body=durationControl('limit','1'+t('もん')+' あたり')+'<p class="sub">じかんぎれで ばつになり、'+t('こたえ')+'が でます。</p>'
-  shell('<div class="clockSetup practiceSetup"><div><h1>れんしゅうの '+t('じかん')+'</h1><p class="sub">'+title+'</p></div><div class="panel">'+body+'</div>'+action('begin','スタート！','primary')+'</div>',back)
-  return
- }
- const tabs=[['none','なし'],['total','ぜんぶで'],['each','1'+t('もん')+'ずつ']].map(([key,text])=>
-  '<button data-do="clock:'+key+'" aria-pressed="'+(mode===key)+'">'+text+'</button>').join('')
- let body='<b>じかんせいげん なし</b><p class="sub">じかんを はかります。じかんぎれは ありません。</p>'
- if(mode!=='none'){
-  const total=mode==='total'
-  body='<div class="row"><label for="pace"><b>1'+t('もん')+' あたり</b></label><span>'+selectTime('pace','1もん あたりの びょうすう',60,1)+' びょう</span></div>'
-  if(total)body+='<hr><b>ぜんぶの '+t('じかん')+'</b><div class="sum">'+selectTime('minutes','ふん',99)+' ふん '+selectTime('seconds','びょう',59)+' びょう</div>'
-  body+='<output id="limitPreview"></output><p class="sub">'+(total?'じかんの つかいかたは じゆうです。じかんが きたら、てすとは おわります。':'じかんが きたら、じどうで つぎの '+t('もんだい')+'に すすみます。')+'</p>'
- }
- shell('<div class="clockSetup"><div><h1>てすとの '+t('じかん')+'</h1><p class="sub">'+title+'</p></div><div class="switch" role="group" aria-label="じかんせいげん">'+tabs+'</div><div class="panel">'+body+'</div>'+action('begin','スタート！','primary')+'<p class="sub center">「つぎ →」で '+t('こたえ')+'を きめます。</p></div>',back)
- if(mode!=='none')refreshClockSetup()
+ const practice='<section class="panel"><h2>れんしゅう</h2>'+durationControl('limit','1'+t('もん')+' あたり')+'</section>'
+ const test='<section class="panel"><h2>てすと　81'+t('もん')+'の '+t('じかん')+'</h2>'+
+  tabs('timed',['せいげんなし','せいげんあり'],Number(kukuClock.timed),'てすとの じかんせいげん')+
+  '<div class="sum">'+selectTime('minutes','ふん',99)+selectTime('seconds','びょう',59)+'</div>'+
+  '<output for="minutes seconds" class="clockPreview" id="limitPreview"></output></section>'
+ const marks='<section class="panel marks"><h2>まるばつを だす '+t('じかん')+'</h2><p class="sub">れんしゅう のときだけ</p>'+durationControl('circle','まる')+durationControl('cross','ばつ')+
+  '<div class="row sound"><b>まるばつの おと</b><button data-do="sound" role="switch" aria-label="まるばつの おと" aria-checked="'+kukuClock.sound+'">'+soundLabel()+'</button></div></section>'
+ shell('<div class="clockSetup"><h1>'+t('くく')+'の せってい</h1>'+practice+test+marks+action(clockBack,'おわる','primary')+'</div>',clockBack)
+ refreshClockSetup()
 }
 function refreshClockSetup(){
- const {count,mode,total,each}=pending
- const preview=el('limitPreview'),pace=el('pace')
- if(mode==='each'){
-  pace.value=each
-  preview.value='1もんごとに '+each+' びょう'
-  return
- }
+ const {total,timed}=kukuClock
  el('minutes').value=Math.floor(total/60)
  el('seconds').value=total%60
- const average=total/count
- const exact=Number.isInteger(average)&&average>=1&&average<=60
- if(pace.options[0].value==='')pace.remove(0)
- if(!exact){
-  const estimate=new Option(total?'やく '+Number(average.toFixed(2)):'—','')
-  estimate.disabled=true
-  pace.add(estimate,0)
- }
- pace.value=exact?average:''
- preview.value=total?count+'もんで '+time(total*1000,false):'1びょう いじょうに してね'
- preview.classList.toggle('invalid',!total)
- app.querySelector('[data-do="begin"]').disabled=!total
+ el('minutes').disabled=el('seconds').disabled=!timed
+ app.querySelector('.sum').classList.toggle('disabled',!timed)
+ const count=clockBack==='weak'?weakIds().length:9
+ const sample=count&&count!==9?'<small>にがて '+count+'もん　'+budgetText(testLimit(count))+'</small>':''
+ el('limitPreview').innerHTML=timed?'<span>めやす　'+paceText()+'</span><small>9もんで '+budgetText(testLimit(9))+'</small>'+sample:'じかんぎれは ありません'
 }
 app.addEventListener('change',event=>{
- if(screen!=='clockSetup'||!pending.test)return
- const id=event.target.id
- if(id==='pace'){
-  if(pending.mode==='each')pending.each=+el(id).value
-  else{pending.pace=+el(id).value;pending.total=pending.count*pending.pace}
- }else if(id==='minutes'||id==='seconds'){
-  pending.total=60*Number(el('minutes').value)+Number(el('seconds').value)
- }else return
+ if(screen!=='clockSetup'||!['minutes','seconds'].includes(event.target.id))return
+ const total=60*Number(el('minutes').value)+Number(el('seconds').value)
+ kukuClock.total=Math.max(1,total)
+ saveClock()
  refreshClockSetup()
 })
-function beginRound(){
- const {row,random,review,mode,each,pace,total,count,weak}=pending
- if(!pending.test){
-  pending=null
-  return start(row,random,review,false,{weak})
- }
- if(mode==='total'&&!total)return
- Object.assign(examSettings,{mode,each,pace})
- if(mode==='total')examSettings.fixed=total===count*pace?null:{count,seconds:total}
- write('examClock',examSettings)
- pending=null
- start(row,random,review,true,{mode,weak,seconds:mode==='total'?total:mode==='each'?each:0})
-}
-function start(row,random,review=null,test=exam,{mode='none',seconds=0,weak=false}={}){
+function start(row,random,review=null,test=exam,weak=false){
  exam=test
  // Shuffle a fresh copy of the entire selected set, never sample with replacement.
  const ids=review?[...new Set(review)]:all.filter(n=>!row||Math.floor(n/10)===row)
  if(random)shuffle(ids)
- round={ids,row,random,test,weak,review:!!review,index:0,miss:[],timedOut:[],typed:'',elapsed:0,phase:'answer',mode,limitMs:(test?seconds:delay.limit)*1000}
+ const limitMs=test?testLimit(ids.length):kukuClock.limit*1000
+ round={ids,row,random,test,weak,review:!!review,index:0,miss:[],timedOut:[],typed:'',elapsed:0,phase:'answer',mode:test&&limitMs?'total':'none',limitMs}
  screen='practice'
  const keys=[...digits,0].map(n=>action('digit:'+n,n,'key'))
  if(test){
@@ -561,17 +544,11 @@ function measured(r){
 // Keep the test clock running while the app is hidden or the quit dialog is open.
 function expireTest(r,elapsed){
  if(!r.limitMs||elapsed<r.deadline)return false
- do{
-  r.miss.push(r.ids[r.index])
-  r.timedOut.push(r.ids[r.index])
-  if(++r.index===r.ids.length){
-   r.elapsed=r.deadline
-   finish()
-   return true
-  }
-  if(r.mode==='each')r.deadline+=r.limitMs
- }while(elapsed>=r.deadline)
- question()
+ const unanswered=r.ids.slice(r.index)
+ r.miss.push(...unanswered)
+ r.timedOut.push(...unanswered)
+ r.elapsed=r.deadline
+ finish()
  return true
 }
 function tick(){
@@ -625,10 +602,7 @@ function manual(action){
  if(++r.index===r.ids.length){
   r.elapsed=elapsed
   finish()
- }else{
-  if(r.mode==='each')r.deadline=elapsed+r.limitMs
-  question()
- }
+ }else question()
 }
 function input(digit){
  const r=round
@@ -668,7 +642,7 @@ function grade(good,elapsed,timedOut=false){
   </svg>`
  }else mark.textContent='✕'
  el('bar').style.width=(100*(r.index+1)/r.ids.length)+'%'
- feedback(100*(good?delay.circle:delay.cross))
+ feedback(100*(good?kukuClock.circle:kukuClock.cross))
 }
 function feedback(ms){
  round.until=performance.now()+ms
@@ -719,7 +693,7 @@ function finish(){
  if(!miss.length)celebrate()
 }
 function resultName(r){
- const clock=!r.test?'':r.mode==='total'?' ・ ぜんぶで '+time(r.limitMs,false):r.mode==='each'?' ・ 1もん '+r.limitMs/1000+'びょう':' ・ せいげんなし'
+ const clock=!r.test?'':r.mode==='total'?' ・ ぜんぶで '+budgetText(r.limitMs):r.mode==='each'?' ・ 1もん '+r.limitMs/1000+'びょう':' ・ せいげんなし'
  if(r.weak)return formatName(r.test)+' ・ '+weakName(r.random)+clock
  return formatName(r.test)+' ・ '+(r.review?t('ふくしゅう')+' ・ ':'')+(r.row?r.row+'の'+t('だん')+' ・ ':'')+modes()[r.random]+clock
 }
@@ -864,6 +838,7 @@ async function install(){
 function show(name){
  if(name==='home'&&upgrade&&!round){location.reload();return}
  if(name==='weak'&&(screen==='history'||screen==='kuku'))weakBack=screen
+ if(name==='clockSetup')clockBack=screen
  screen=name
  if(name==='weak')weakness()
  if(name==='home')shell(heading('なにを べんきょうする？',board('math',t('さんすう')))+today()+addHome())
@@ -872,6 +847,7 @@ function show(name){
  if(name==='result')result()
  if(name==='history'){selected=0;limit=12;historyScreen()}
  if(name==='prefs')preferences()
+ if(name==='clockSetup')showClockSetup()
 }
 function dispatch(value){
  const [name,a,b]=value.split(':')
@@ -888,13 +864,16 @@ function dispatch(value){
   else choose()
   return
  }
- if(name==='clock'&&screen==='clockSetup'){pending.mode=a;return showClockSetup()}
- if(name==='begin'&&screen==='clockSetup')return beginRound()
- if(name==='weakStart')return plan(0,+a,weakIds(),exam,true)
+ if(name==='timed'){
+  kukuClock.timed=!!Number(a)
+  saveClock()
+  return showClockSetup()
+ }
+ if(name==='weakStart')return start(0,+a,weakIds(),exam,true)
  if(name==='order'){order=+a;return choose()}
- if(name==='row')return plan(+a,order)
- if(name==='again')return plan(report.row,report.random,report.review?report.ids:null,!!report.test,!!report.weak)
- if(name==='retry')return plan(report.row,report.random,report.miss,!!report.test)
+ if(name==='row')return start(+a,order)
+ if(name==='again')return start(report.row,report.random,report.review?report.ids:null,!!report.test,!!report.weak)
+ if(name==='retry')return start(report.row,report.random,report.miss,!!report.test)
  if(name==='past'){report=stats.history[+a];return show('result')}
  if(name==='pick'){
   selected=+a
@@ -906,18 +885,18 @@ function dispatch(value){
  }
  if(name==='more'){const y=scrollY;limit+=12;historyScreen();scrollTo(0,y);return}
  if(name==='sound'){
-  delay.sound=!delay.sound
-  write('feedback',delay)
+  kukuClock.sound=!kukuClock.sound
+  saveClock()
   const control=app.querySelector('[data-do="sound"]')
-  control.setAttribute('aria-checked',delay.sound)
+  control.setAttribute('aria-checked',kukuClock.sound)
   control.textContent=soundLabel()
-  if(delay.sound){prepareSound();playMark(true)}
+  if(kukuClock.sound){prepareSound();playMark(true)}
   else stopSound()
   return
  }
  if(name==='grade'||name==='ruby'){
   if(name==='grade')pref.grade=+a
-  else pref.ruby=!pref.ruby
+  else pref.ruby=!!Number(a)
   write('text',pref);return preferences()
  }
  show(name)
