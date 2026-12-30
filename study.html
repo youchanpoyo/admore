@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f7f9f6">
-<meta name="app-build" content="6">
+<meta name="app-build" content="7">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./icon-192.png">
@@ -141,6 +141,127 @@ rt{font-size:.55em}
 .exam .row span{font-size:15px}
 .exam .timer{color:#2657a3}
 @media(max-width:360px),(max-height:430px){.key.next svg{width:22px}.key.next{gap:1px}.exam .row span{font-size:13px}}
+.clockSetup{display:grid;gap:clamp(8px,1.8vh,16px);margin-top:0}
+.clockSetup .switch{background:#e5edf7;gap:2px}
+.clockSetup .switch button{padding:5px 2px;font-size:clamp(14px,4.3vw,17px);white-space:nowrap}
+.clockSetup .switch [aria-pressed=true],.clockSetup:not(.practiceSetup) .primary{background:#2657a3;color:white}
+.clockSetup:not(.practiceSetup) .primary{box-shadow:0 3px 0 #183f78}
+.clockSetup .primary:disabled{opacity:.45}
+.clockSetup select{min-height:46px;border:1px solid #99b1ce;border-radius:9px;padding:6px;background:white;color:#194a92;font:bold 19px system-ui;font-variant-numeric:tabular-nums}
+.clockSetup .panel{display:grid;gap:10px;padding:14px}
+.clockSetup .sub{font-size:13px;line-height:1.6}
+.clockSetup .sum{display:flex;align-items:center;justify-content:center;gap:6px}
+.clockSetup .sum select{min-width:63px}
+.clockSetup hr{margin:0;border:0;border-top:1px solid var(--line)}
+.clockSetup output{display:block;text-align:center;font-weight:700;color:#194a92;background:#eaf2ff;border-radius:10px;padding:6px}
+.clockSetup output.invalid{color:var(--red);background:#ffebe7}
+.exam #remaining:not(.low){background:#e5effe;color:#2657a3}
+.clockSetup .row{flex-wrap:wrap;gap:5px}
+.clockSetup .row span{margin-left:auto;white-space:nowrap}
+.clockSetup .row select{max-width:42vw}
+.weakLink{min-height:68px;background:#fff5e3;color:#733f0c;gap:10px;font-size:17px;font-weight:750}
+.weakLink small{color:inherit;margin-left:auto;white-space:nowrap}
+.weakList .row{padding:10px 0;flex-wrap:wrap}
+.weakList .row+.row{border-top:1px solid var(--line)}
+.weakList .reasons{margin:0}
+.stack,.clockSetup{grid-template-columns:minmax(0,1fr)}
+.stack>*,.row>*,.option>span:not(.badge){min-width:0}
+.option small,.weakLink,.sub,.how,.history .name,.duration label,.clockSetup output{word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty}
+.duration .row,.sound,.clockSetup .sum{flex-wrap:wrap}
+.duration output,.sound button,.reasons span{white-space:nowrap}
+.result{font-size:clamp(30px,11vw,64px)}
+.clockSetup .switch button{white-space:normal;word-break:keep-all}
+.exam #progress{text-align:right;word-break:keep-all}
+@media(max-width:360px){
+ nav button{gap:5px;padding-inline:4px}
+ .option{padding:12px;gap:9px;font-size:17px}
+ .badge{width:42px;height:42px}
+ .badge svg{width:25px;height:25px}
+ .option small{font-size:13px}
+ .weakLink{padding:8px;gap:5px;font-size:16px}
+ .weakLink svg{width:20px}
+ .grid{gap:8px}
+ .cell{font-size:25px;padding:6px}
+ .exam #progress{font-size:12px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ .quiz .timed{font-size:18px;flex-wrap:wrap;justify-content:space-around}
+ .quiz #remaining{font-size:14px}
+}
+.perfect{text-align:center;color:#ce312e;font-weight:850;font-size:clamp(22px,7vw,32px);letter-spacing:0}
+.perfect svg{display:block;width:min(48vw,24vh,168px);height:auto;margin:0 auto 4px}
+.perfect+.stack{margin-top:14px}
+.confetti{pointer-events:none;position:fixed;inset:0;overflow:hidden;z-index:4}
+.confetti i{position:absolute;top:-22px;width:8px;height:14px;border-radius:2px;animation:fall var(--duration) var(--delay) ease-in both}
+.confetti i:nth-child(3n){width:10px;height:10px;border-radius:50%}
+@keyframes fall{
+ from{transform:translate(0,0) rotate(0)}
+ 32%{transform:translate(var(--sway),30vh) rotate(135deg) rotateX(215deg)}
+ 68%{transform:translate(calc(-1 * var(--sway)),67vh) rotate(300deg) rotateX(430deg)}
+ to{transform:translate(var(--sway),110vh) rotate(510deg) rotateX(690deg)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .stamp svg{animation:stamp .48s ease-out both}
+ @keyframes stamp{0%{opacity:0;transform:scale(1.3) rotate(-15deg)}55%{opacity:1;transform:scale(.94)}100%{transform:scale(1)}}
+}
+.kukuMenu{margin-top:14px;gap:12px}
+.kukuMenu .grid{margin-top:4px;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.kukuMenu .cell{padding:6px 2px;gap:4px}
+.kukuMenu .cell small{font-size:clamp(13px,3.9vw,17px)}
+/* Keep action buttons in reach on smaller phones. */
+main.compactPage{padding:clamp(8px,2vh,24px) 16px}
+main.compactPage .stack{gap:clamp(8px,1.7vh,14px);margin-top:12px}
+main.compactPage h1{font-size:clamp(21px,4vh,27px)}
+.kukuMenu .switch button,.switch.compact button{padding-inline:4px}
+.kukuMenu .primary,.kukuMenu .weakLink{min-height:48px}
+.kukuMenu .cell{min-height:clamp(46px,8.4vh,80px)}
+.kukuMenu .grid{gap:clamp(7px,1.5vh,12px)}
+main[data-page="result"] .primary,main[data-page="result"] .secondary{min-height:46px}
+@media(max-height:620px){
+ nav{padding-block:3px}
+ main.compactPage{padding:8px 12px}
+ main.compactPage .stack{margin-top:7px;gap:8px}
+ main.compactPage .panel:not(.stats){padding:10px}
+ .kukuMenu .switch button,.switch.compact button{min-height:38px}
+ .clockSetup .panel{gap:6px}
+ .clockSetup .switch button,.clockSetup select{min-height:38px}
+ .clockSetup .primary{min-height:44px}
+ .clockSetup .sub{font-size:12px;line-height:1.4}
+ .clockSetup .sum select{min-width:54px}
+ .clockSetup select{font-size:16px;padding:4px}
+ .clockSetup .row{font-size:14px}
+ .clockSetup output{font-size:14px;padding:4px}
+ .weakLink,.kukuMenu .weakLink{min-height:42px}
+ .kukuMenu .cell{font-size:22px;padding:4px 1px}
+ .kukuMenu .grid{gap:7px;margin-top:0}
+
+ .perfect svg{width:min(22vh,108px)}
+ .result{font-size:32px}
+ .practiceSetup .duration{padding-top:5px}
+}
+@media(max-height:510px){
+ main.compactPage{padding-block:4px}
+ main.compactPage .kukuMenu{gap:5px;margin-top:4px}
+ .kukuMenu .cell{min-height:43px;padding-block:2px}
+ .kukuMenu .grid{gap:5px}
+ .kukuMenu .switch button{padding-block:3px}
+ .clockSetup,.clockSetup .panel{gap:4px}
+ .clockSetup .sub{line-height:1.28}
+ .clockSetup hr{display:none}
+ .clockSetup .primary{min-height:42px;padding-block:4px}
+ .clockSetup select{min-height:36px}
+}
+@media(max-height:510px) and (min-width:510px){
+ main.compactPage .kukuMenu{grid-template-columns:1fr 1.1fr;gap:7px 12px}
+ .kukuMenu .grid{grid-area:1/2/5/3}
+ .kukuMenu .weakLink{padding:4px 7px;gap:4px;font-size:15px}
+ .clockSetup{grid-template-columns:1fr 1.12fr;gap:7px 12px;align-items:center}
+ .clockSetup .panel{grid-area:1/2/5/3;align-self:stretch;align-content:center}
+ .clockSetup .switch button{font-size:13px}
+ .clockSetup .row{font-size:13px}
+ .clockSetup .row select{font-size:14px}
+ .clockSetup .panel .sub{font-size:12px}
+}
 </style>
 </head>
 <body>
@@ -197,7 +318,7 @@ if(!stats.reasons){
 }
 const digits=Array.from({length:9},(_,i)=>i+1)
 const all=digits.flatMap(a=>digits.map(b=>10*a+b))
-const modes=()=>[t('じゅんばん'),'らんだむ',t('だん')+'を'+t('えらぶ')]
+const modes=()=>[t('じゅんばん'),'らんだむ']
 const parts=id=>[Math.floor(id/10),id%10]
 const product=id=>Math.floor(id/10)*(id%10)
 const expr=id=>parts(id).join(' × ')
@@ -216,8 +337,9 @@ function action(id,html,cls='secondary',label=''){
  return '<button type="button" data-do="'+id+'" class="'+cls+'"'+(label?' aria-label="'+label+'"':'')+'>'+html+'</button>'
 }
 function shell(content,back=''){
+ const compact=['kuku','clockSetup','math','result','weak'].includes(screen)
  const first=back?action(back,icon('back')+'もどる',''):action('home',icon('book')+'まなびちょう','brand')
- app.innerHTML='<header><nav>'+first+action('history',icon('stats')+t('きろく'),'')+action('prefs',icon('settings'),'','せってい')+'</nav></header>'+(!persistent?'<div class="note">この たんまつには きろくを のこせません</div>':'')+'<main>'+content+'</main>'
+ app.innerHTML='<header><nav>'+first+action('history',icon('stats')+t('きろく'),'')+action('prefs',icon('settings'),'','せってい')+'</nav></header>'+(!persistent?'<div class="note">この たんまつには きろくを のこせません</div>':'')+'<main class="'+(compact?'compactPage':'')+'" data-page="'+screen+'">'+content+'</main>'
  scrollTo(0,0)
 }
 function board(id,title,subtitle=''){
@@ -236,13 +358,16 @@ function menuOption(id,ic,title,desc,color=''){
  return action(id,'<span class="badge '+color+'">'+icon(ic)+'</span><span>'+title+'<small>'+desc+'</small></span>'+icon('right'),'option')
 }
 function heading(txt,content){return '<h1>'+txt+'</h1><div class="stack">'+content+'</div>'}
-let currentRow=0
-function choose(row=0){
- currentRow=row
- const name=row?row+'の'+t('だん'):'9 × 9（'+t('くく')+'）'
- shell(heading(name,selector()+menuOption('start:'+row+':0','order',modes()[0],(row||1)+' × 1 から　'+(row?9:81)+t('もん'))+
- menuOption('start:'+row+':1','random',modes()[1],(row?9:81)+t('もん')+'　ぜんぶ 1かいずつ','blue')+
- (row?'':menuOption('rows','grid',modes()[2],'1 〜 9 の'+t('だん')+'から　9'+t('もん'),'gold'))),row?'rows':'math')
+let order=0
+function tabs(id,labels,active,description){
+ return '<div class="switch compact" role="group" aria-label="'+description+'">'+labels.map((label,i)=>
+  '<button aria-pressed="'+(active===i)+'" data-do="'+id+':'+i+'">'+label+'</button>').join('')+'</div>'
+}
+function choose(){
+ const rows=digits.map(i=>action('row:'+i,i+'<small>の'+t('だん')+'</small>','cell')).join('')
+ const orders=tabs('order',modes(),order,'もんだいの じゅんばん')
+ const full=action('row:0','ぜんぶ　81'+t('もん'),'primary')
+ shell('<h1>9 × 9（'+t('くく')+'）</h1><div class="stack kukuMenu">'+selector(false)+orders+full+'<div class="grid">'+rows+'</div>'+weakLink(weakIds().length)+'</div>','math')
 }
 // Feedback durations use tenths of a second. The question limit uses whole seconds, 0 means unlimited.
 const delay={circle:6,cross:12,sound:true,limit:10,...read('feedback',{})}
@@ -320,19 +445,101 @@ function preferences(){
 }
 let exam=false
 function formatName(test){return test?'てすと':'れんしゅう'}
-function selector(){
- return '<div class="switch" role="group" aria-label="こたえかた">'+[false,true].map(test=>
-  '<button aria-pressed="'+(exam===test)+'" data-do="format:'+Number(test)+'">'+formatName(test)+'</button>').join('')+
-  '</div><p class="how">'+(exam?'→ で つぎへ。さいごに まるつけ':'すぐに まるつけ。じどうで つぎへ')+'</p>'
+function selector(hint=true){
+ return tabs('format',[formatName(false),formatName(true)],Number(exam),'こたえかた')+
+  (hint?'<p class="how">'+(exam?'→ で つぎへ。さいごに まるつけ':'すぐに まるつけ。じどうで つぎへ')+'</p>':'')
 }
 let round=null,report=null,timeout,ticker,paused=false,screen='home',selected=0,limit=12
 const el=id=>document.getElementById(id)
-function start(row,random,review=null,test=exam){
+// Choose a timer after selecting the question set. Practice has its own settings.
+let pending=null
+const examSettings={mode:'none',each:5,pace:5,...read('examClock',{})}
+function plan(row,random,review=null,test=exam,weak=false){
+ exam=test
+ const count=review?review.length:row?9:81
+ const {mode,each,pace,fixed}=examSettings
+ const total=fixed?.count===count?fixed.seconds:count*pace
+ pending={row,random,review,count,mode,each,pace,total,weak,test,back:screen==='result'?'result':weak?'weak':'kuku'}
+ screen='clockSetup'
+ showClockSetup()
+}
+function selectTime(id,label,max,min=0){
+ const options=Array.from({length:max-min+1},(_,n)=>'<option value="'+(n+min)+'">'+(n+min)+'</option>')
+ return '<select id="'+id+'" aria-label="'+label+'">'+options.join('')+'</select>'
+}
+function showClockSetup(){
+ const {row,random,review,count,mode,back}=pending
+ const title=pending.weak?weakName(random)+'　'+count+t('もん'):(review?t('ふくしゅう')+' ・ ':'')+(row?row+'の'+t('だん')+' ・ ':'')+modes()[random]+'　'+count+t('もん')
+ if(!pending.test){
+  const body=durationControl('limit','1'+t('もん')+' あたり')+'<p class="sub">じかんぎれで ばつになり、'+t('こたえ')+'が でます。</p>'
+  shell('<div class="clockSetup practiceSetup"><div><h1>れんしゅうの '+t('じかん')+'</h1><p class="sub">'+title+'</p></div><div class="panel">'+body+'</div>'+action('begin','スタート！','primary')+'</div>',back)
+  return
+ }
+ const tabs=[['none','なし'],['total','ぜんぶで'],['each','1'+t('もん')+'ずつ']].map(([key,text])=>
+  '<button data-do="clock:'+key+'" aria-pressed="'+(mode===key)+'">'+text+'</button>').join('')
+ let body='<b>じかんせいげん なし</b><p class="sub">じかんを はかります。じかんぎれは ありません。</p>'
+ if(mode!=='none'){
+  const total=mode==='total'
+  body='<div class="row"><label for="pace"><b>1'+t('もん')+' あたり</b></label><span>'+selectTime('pace','1もん あたりの びょうすう',60,1)+' びょう</span></div>'
+  if(total)body+='<hr><b>ぜんぶの '+t('じかん')+'</b><div class="sum">'+selectTime('minutes','ふん',99)+' ふん '+selectTime('seconds','びょう',59)+' びょう</div>'
+  body+='<output id="limitPreview"></output><p class="sub">'+(total?'じかんの つかいかたは じゆうです。じかんが きたら、てすとは おわります。':'じかんが きたら、じどうで つぎの '+t('もんだい')+'に すすみます。')+'</p>'
+ }
+ shell('<div class="clockSetup"><div><h1>てすとの '+t('じかん')+'</h1><p class="sub">'+title+'</p></div><div class="switch" role="group" aria-label="じかんせいげん">'+tabs+'</div><div class="panel">'+body+'</div>'+action('begin','スタート！','primary')+'<p class="sub center">「つぎ →」で '+t('こたえ')+'を きめます。</p></div>',back)
+ if(mode!=='none')refreshClockSetup()
+}
+function refreshClockSetup(){
+ const {count,mode,total,each}=pending
+ const preview=el('limitPreview'),pace=el('pace')
+ if(mode==='each'){
+  pace.value=each
+  preview.value='1もんごとに '+each+' びょう'
+  return
+ }
+ el('minutes').value=Math.floor(total/60)
+ el('seconds').value=total%60
+ const average=total/count
+ const exact=Number.isInteger(average)&&average>=1&&average<=60
+ if(pace.options[0].value==='')pace.remove(0)
+ if(!exact){
+  const estimate=new Option(total?'やく '+Number(average.toFixed(2)):'—','')
+  estimate.disabled=true
+  pace.add(estimate,0)
+ }
+ pace.value=exact?average:''
+ preview.value=total?count+'もんで '+time(total*1000,false):'1びょう いじょうに してね'
+ preview.classList.toggle('invalid',!total)
+ app.querySelector('[data-do="begin"]').disabled=!total
+}
+app.addEventListener('change',event=>{
+ if(screen!=='clockSetup'||!pending.test)return
+ const id=event.target.id
+ if(id==='pace'){
+  if(pending.mode==='each')pending.each=+el(id).value
+  else{pending.pace=+el(id).value;pending.total=pending.count*pending.pace}
+ }else if(id==='minutes'||id==='seconds'){
+  pending.total=60*Number(el('minutes').value)+Number(el('seconds').value)
+ }else return
+ refreshClockSetup()
+})
+function beginRound(){
+ const {row,random,review,mode,each,pace,total,count,weak}=pending
+ if(!pending.test){
+  pending=null
+  return start(row,random,review,false,{weak})
+ }
+ if(mode==='total'&&!total)return
+ Object.assign(examSettings,{mode,each,pace})
+ if(mode==='total')examSettings.fixed=total===count*pace?null:{count,seconds:total}
+ write('examClock',examSettings)
+ pending=null
+ start(row,random,review,true,{mode,weak,seconds:mode==='total'?total:mode==='each'?each:0})
+}
+function start(row,random,review=null,test=exam,{mode='none',seconds=0,weak=false}={}){
  exam=test
  // Shuffle a fresh copy of the entire selected set, never sample with replacement.
  const ids=review?[...new Set(review)]:all.filter(n=>!row||Math.floor(n/10)===row)
  if(random)shuffle(ids)
- round={ids,row,random,test,review:!!review,index:0,miss:[],timedOut:[],typed:'',elapsed:0,phase:'answer',limitMs:test?0:delay.limit*1000}
+ round={ids,row,random,test,weak,review:!!review,index:0,miss:[],timedOut:[],typed:'',elapsed:0,phase:'answer',mode,limitMs:(test?seconds:delay.limit)*1000}
  screen='practice'
  const keys=[...digits,0].map(n=>action('digit:'+n,n,'key'))
  if(test){
@@ -340,7 +547,7 @@ function start(row,random,review=null,test=exam){
   keys.push(action('next','つぎ'+icon('right'),'key next','つぎへ'))
  }
  const timer=round.limitMs?'<div class="timer timed"><span id="clock"></span><span id="remaining"></span></div>':'<div class="timer" id="clock">00:00.00</div>'
- if(round.limitMs)prepareSound()
+ if(!test&&round.limitMs)prepareSound()
  app.innerHTML='<section class="quiz'+(test?' exam':'')+'"><div class="upper"><div class="row">'+action('pause',icon('back')+'もどる','')+'<span id="progress"></span></div><div class="track"><div id="bar"></div></div>'+timer+'<div id="task" class="task" aria-live="polite"></div></div><div class="keys">'+keys.join('')+'</div></section>'
  scrollTo(0,0)
  round.began=performance.now()
@@ -351,15 +558,32 @@ function start(row,random,review=null,test=exam){
 function measured(r){
  return r.test?Math.max(performance.now()-r.began,Date.now()-r.wall):r.elapsed+performance.now()-r.since
 }
+// Keep the test clock running while the app is hidden or the quit dialog is open.
+function expireTest(r,elapsed){
+ if(!r.limitMs||elapsed<r.deadline)return false
+ do{
+  r.miss.push(r.ids[r.index])
+  r.timedOut.push(r.ids[r.index])
+  if(++r.index===r.ids.length){
+   r.elapsed=r.deadline
+   finish()
+   return true
+  }
+  if(r.mode==='each')r.deadline+=r.limitMs
+ }while(elapsed>=r.deadline)
+ question()
+ return true
+}
 function tick(){
  const r=round
  if(!r||(paused&&!r.test)||r.phase!=='answer')return
  const elapsed=measured(r)
+ if(r.test&&expireTest(r,elapsed))return
  if(r.limitMs){
   const left=Math.max(0,Math.ceil((r.deadline-elapsed)/1000))
   if(left!==r.remaining){
    r.remaining=left
-   el('remaining').textContent=left?'あと '+left+' びょう':'じかんぎれ'
+   el('remaining').textContent=left?'あと '+(r.mode==='total'?time(left*1000,false):left+' びょう'):'じかんぎれ'
    el('remaining').classList.toggle('low',left<=3)
   }
   if(!left)return grade(false,r.deadline,true)
@@ -376,10 +600,10 @@ function question(){
  el('task').innerHTML='<div class="eq">'+expr(r.id)+' = <span class="answer">'+Array.from(r.test?'_':r.expected,()=>'<span class="slot"></span>').join('')+'</span></div><div class="mark"></div>'
  r.since=performance.now()
  // Use active practice time so pauses and feedback never consume the next question's limit.
- r.deadline=r.elapsed+r.limitMs
+ if(!r.test||r.index===0)r.deadline=r.elapsed+r.limitMs
  r.remaining=null
- tick()
  if(r.test)updateEntry()
+ tick()
 }
 // A fixed-size field keeps the number of digits in the solution hidden.
 function updateEntry(){
@@ -390,6 +614,8 @@ function updateEntry(){
 function manual(action){
  const r=round
  if(!r||paused||!r.test||!r.typed)return
+ const elapsed=measured(r)
+ if(expireTest(r,elapsed))return
  if(action==='erase'){
   r.typed=r.typed.slice(0,-1)
   updateEntry()
@@ -397,14 +623,18 @@ function manual(action){
  }
  if(Number(r.typed)!==Number(r.expected))r.miss.push(r.id)
  if(++r.index===r.ids.length){
-  r.elapsed=measured(r)
+  r.elapsed=elapsed
   finish()
- }else question()
+ }else{
+  if(r.mode==='each')r.deadline=elapsed+r.limitMs
+  question()
+ }
 }
 function input(digit){
  const r=round
  if(!r||paused||r.phase!=='answer')return
  if(r.test){
+  if(expireTest(r,measured(r)))return
   if(r.typed.length<2)r.typed+=digit
   updateEntry()
   return
@@ -451,6 +681,7 @@ function feedback(ms){
 function pause(){
  if(!round||paused)return
  if(round.limitMs)tick()
+ if(!round)return
  paused=true
  stopSound()
  clearTimeout(timeout)
@@ -463,6 +694,7 @@ function resume(){
  if(!paused||!round)return
  app.querySelector('.modal').remove();app.querySelector('.quiz').removeAttribute('inert')
  paused=false
+ if(round.test)return tick()
  if(round.phase==='answer')round.since=performance.now()
  else feedback(round.left)
 }
@@ -471,7 +703,8 @@ function clean(){
 }
 function finish(){
  const {ids,row,random,review,miss,elapsed}=round
- report={ids,row,random,review,test:round.test,miss,timedOut:round.timedOut,ms:Math.floor(elapsed),when:Date.now()}
+ report={ids,row,random,review,weak:round.weak,test:round.test,miss,timedOut:round.timedOut,ms:Math.floor(elapsed),when:Date.now()}
+ if(round.test){report.mode=round.mode;report.limitMs=round.limitMs}
  clean()
  for(const id of ids){
   const entry=stats.totals[id]||(stats.totals[id]=[0,0])
@@ -483,9 +716,12 @@ function finish(){
  stats.history.length=Math.min(stats.history.length,500)
  write('math.kuku',stats)
  show('result')
+ if(!miss.length)celebrate()
 }
 function resultName(r){
- return formatName(r.test)+' ・ '+(r.review?t('ふくしゅう')+' ・ ':'')+(r.row?r.row+'の'+t('だん')+' ・ ':'')+modes()[r.random]
+ const clock=!r.test?'':r.mode==='total'?' ・ ぜんぶで '+time(r.limitMs,false):r.mode==='each'?' ・ 1もん '+r.limitMs/1000+'びょう':' ・ せいげんなし'
+ if(r.weak)return formatName(r.test)+' ・ '+weakName(r.random)+clock
+ return formatName(r.test)+' ・ '+(r.review?t('ふくしゅう')+' ・ ':'')+(r.row?r.row+'の'+t('だん')+' ・ ':'')+modes()[r.random]+clock
 }
 function reasonGroups(r){
  if(!r.test&&!r.timedOut)return {unknown:r.miss}
@@ -500,6 +736,26 @@ function reasonBadges(groups,unit='もん'){
  }).join('')
  return tags?'<span class="reasons">'+tags+'</span>':''
 }
+function hanamaru(){
+ const petals=Array.from({length:12},(_,i)=>'<path transform="rotate('+i*30+' 100 100)" d="M81.36 30.45 C81 1 119 1 118.64 30.45"/>').join('')
+ return '<div class="perfect"><svg viewBox="0 0 200 200" role="img" aria-label="はなまる" fill="none" stroke="#ee3734" stroke-width="8" stroke-linecap="round">'+petals+
+ '<path d="M111 94 C110 80 86 84 86 101 C86 128 128 128 130 99 C133 59 72 52 59 91 C42 152 137 178 155 111 C175 30 55 9 35 83 C13 168 139 211 180 116"/></svg><h1>おめでとう！！🎊</h1></div>'
+}
+function celebrate(){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return
+ app.querySelector('.perfect').classList.add('stamp')
+ const colors=['#f64358','#ffb51b','#0aaf89','#4586eb','#af65dd']
+ const layer=document.createElement('div')
+ layer.className='confetti'
+ layer.setAttribute('aria-hidden','true')
+ for(let i=0;i<40;i++){
+  const piece=document.createElement('i')
+  piece.style.cssText='left:'+(i*2.5+Math.random()*2)+'%;background:'+colors[i%colors.length]+';--duration:'+(2.5+Math.random()*1.4)+'s;--delay:'+Math.random()*1.1+'s;--sway:'+(i%2?1:-1)*(12+Math.random()*26)+'px'
+  layer.append(piece)
+ }
+ app.append(layer)
+ setTimeout(()=>layer.remove(),5100)
+}
 function result(){
  const r=report,wrong=r.miss.length,correct=r.ids.length-wrong
  const groups=reasonGroups(r)
@@ -510,20 +766,56 @@ function result(){
  }).join('')
  shell(heading('けっか','<div class="panel center"><p class="sub">'+resultName(r)+'</p><div class="result">'+time(r.ms)+'</div><p>'+t('せいかいりつ')+'　<b class="tint">'+percent(correct,r.ids.length)+'</b></p><div class="row" style="margin:14px auto 0;max-width:270px"><b class="tint">◎ '+correct+' '+t('もん')+'</b><b class="wrong">✕ '+wrong+' '+t('もん')+'</b></div>'+reasonBadges(groups)+'</div>'+
  (wrong?action('retry','ばつの '+wrong+t('もん')+' をやる','primary'):'')+action('again',icon('again')+'もういちど',wrong?'secondary':'primary')+action('kuku','もどる')+wrongList),'kuku')
+ if(!wrong)app.querySelector('main h1').outerHTML=hanamaru()
 }
 function dateText(ms){
  const d=new Date(ms)
  return (d.getMonth()+1)+'/'+d.getDate()+' '+pad(d.getHours())+':'+pad(d.getMinutes())
 }
-function detail(id){
+function weakIds(){
+ // Lifetime totals include attempts no longer in the recent history list.
+ const totals=stats.totals
+ const errors=all.filter(id=>totals[id]&&totals[id][0]<totals[id][1])
+ return errors.sort((a,b)=>{
+  const [okA,nA]=totals[a],[okB,nB]=totals[b]
+  return okA/nA-okB/nB||(nB-okB)-(nA-okA)||a-b
+ })
+}
+function weakName(random){return random?'にがて ・ らんだむ':'にがてな じゅん'}
+function weakLink(count){
+ return action('weak',icon('again')+'にがてな '+t('もんだい')+'<small>'+count+t('もん')+'</small>'+icon('right'),'secondary weakLink')
+}
+let weakBack='kuku'
+function weakness(){
+ const ids=weakIds()
+ const title='にがてな '+t('もんだい')
+ if(!ids.length){
+  shell(heading(title,'<div class="panel">まだ ばつの ついた '+t('もんだい')+'は ありません。</div>'+action('kuku','くくを やる','primary')),weakBack)
+  return
+ }
+ const list=ids.map(id=>{
+  const [ok,n]=stats.totals[id]
+  return '<div class="row"><b>'+expr(id)+'</b><small>'+t('せいかい')+' '+ok+' / '+n+'</small>'+attemptBadges(id)+'</div>'
+ }).join('')
+ const desc='<p class="sub">いままでに まちがえた もんだいと、じかんぎれに なった もんだいです。</p>'
+ shell(heading(title,selector()+
+  menuOption('weakStart:0','order',weakName(0),ids.length+t('もん')+'　'+t('せいかいりつ')+'が ひくいじゅん')+
+  menuOption('weakStart:1','random','らんだむ',ids.length+t('もん')+'　ぜんぶ 1かいずつ','blue')+
+  '<section class="panel weakList"><h2>'+ids.length+t('もん')+'の うちわけ</h2>'+desc+list+'</section>'),weakBack)
+}
+function attemptBadges(id){
  const [ok,n]=stats.totals[id]||[0,0]
  const {mistake=0,expired=0}=stats.reasons[id]||{}
- const badges=reasonBadges({mistake,expired,unknown:n-ok-mistake-expired},'かい')
+ return reasonBadges({mistake,expired,unknown:n-ok-mistake-expired},'かい')
+}
+function detail(id){
+ const [ok,n]=stats.totals[id]||[0,0]
+ const badges=attemptBadges(id)
  return '<b>'+expr(id)+' = '+product(id)+'</b>　'+(n?t('せいかい')+' '+ok+' / '+n+'　'+percent(ok,n):'まだです')+badges
 }
 function historyScreen(){
  const totals=stats.totals
- const errors=all.filter(id=>totals[id]&&totals[id][0]<totals[id][1]).sort((a,b)=>totals[a][0]/totals[a][1]-totals[b][0]/totals[b][1])
+ const errors=weakIds()
  if(!selected)selected=errors[0]||all.find(id=>totals[id])||11
  let table='<b>×</b>'+digits.map(n=>'<b>'+n+'</b>').join('')
  for(const id of all){
@@ -539,7 +831,7 @@ function historyScreen(){
   const info='<span class="name">'+resultName(r)+'</span><small>'+time(r.ms)+'　'+correct+' / '+r.ids.length+'</small>'
   return action('past:'+i,header+info+reasonBadges(reasonGroups(r)),'history')
  }).join('')
- shell(heading(t('がくしゅう')+'の '+t('きろく'),'<div class="panel"><h2>'+t('くく')+'の '+t('せいかいりつ')+'（%）</h2><p class="sub">すうじを おすと くわしく みられます</p><div class="heat">'+table+'</div><div class="center" id="detail">'+detail(selected)+'</div></div>'+
+ shell(heading(t('がくしゅう')+'の '+t('きろく'),weakLink(errors.length)+'<div class="panel"><h2>'+t('くく')+'の '+t('せいかいりつ')+'（%）</h2><p class="sub">すうじを おすと くわしく みられます</p><div class="heat">'+table+'</div><div class="center" id="detail">'+detail(selected)+'</div></div>'+
  '<div class="panel"><h2>いままでの '+t('きろく')+'</h2>'+(rows||'<p class="sub">まだ きろくが ありません</p>')+(limit<stats.history.length?action('more','もっと みる'):'')+'</div><p class="sub">この たんまつに ほぞんします。'+t('ふくしゅう')+'も ふくみます。</p>'),'home')
 }
 let installEvent=null,installed=false,upgrade=false
@@ -571,11 +863,12 @@ async function install(){
 }
 function show(name){
  if(name==='home'&&upgrade&&!round){location.reload();return}
+ if(name==='weak'&&(screen==='history'||screen==='kuku'))weakBack=screen
  screen=name
+ if(name==='weak')weakness()
  if(name==='home')shell(heading('なにを べんきょうする？',board('math',t('さんすう')))+today()+addHome())
  if(name==='math')shell(heading(t('さんすう'),board('kuku','9 × 9',t('くく'))),'home')
  if(name==='kuku')choose()
- if(name==='rows')shell(heading(t('だん')+'を'+t('えらぶ'),selector()+'<div class="grid">'+digits.map(i=>action('row:'+i,i+'<small>の'+t('だん')+'</small>','cell')).join('')+'</div>'),'kuku')
  if(name==='result')result()
  if(name==='history'){selected=0;limit=12;historyScreen()}
  if(name==='prefs')preferences()
@@ -591,14 +884,17 @@ function dispatch(value){
  if(name==='install')return install()
  if(name==='format'){
   exam=!!Number(a)
-  if(screen==='rows')show('rows')
-  else choose(currentRow)
+  if(screen==='weak')weakness()
+  else choose()
   return
  }
- if(name==='start')return start(+a,+b)
- if(name==='row'){screen='row';return choose(+a)}
- if(name==='again')return start(report.row,report.random,report.review?report.ids:null,!!report.test)
- if(name==='retry')return start(report.row,report.random,report.miss,!!report.test)
+ if(name==='clock'&&screen==='clockSetup'){pending.mode=a;return showClockSetup()}
+ if(name==='begin'&&screen==='clockSetup')return beginRound()
+ if(name==='weakStart')return plan(0,+a,weakIds(),exam,true)
+ if(name==='order'){order=+a;return choose()}
+ if(name==='row')return plan(+a,order)
+ if(name==='again')return plan(report.row,report.random,report.review?report.ids:null,!!report.test,!!report.weak)
+ if(name==='retry')return plan(report.row,report.random,report.miss,!!report.test)
  if(name==='past'){report=stats.history[+a];return show('result')}
  if(name==='pick'){
   selected=+a
