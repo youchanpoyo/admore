@@ -1,0 +1,14 @@
+{
+  "title": "りか",
+  "picture": "ひまわり",
+  "order": 30,
+  "subject": "理",
+  "lessons": [
+    {
+      "id": "nature",
+      "name": "こんちゅう・しょくぶつ",
+      "min": 3,
+      "max": 6
+    }
+  ]
+}

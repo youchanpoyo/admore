@@ -1,7 +1,7 @@
 'use strict'
 let lesson,settings,bankCache,screen='picker',selected=0,order=0,exam=false,limit=12,subject='',whenFilter='',historyId='all'
 const trail=[]
-const lessonOf=id=>catalog.find(x=>x.id===id)
+const lessonOf=id=>unitsById.get(id)
 const allowed=id=>learner&&!learner.hidden.includes(id)
 const little=()=>stage(learner).level<=0
 const visibleLessons=()=>catalog.filter(c=>allowed(c.id)&&stage(learner).level>=c.min&&stage(learner).level<=c.max)
@@ -18,9 +18,9 @@ Object.assign(grades,{
  'こんちゅう・しょくぶつ':[3,'こん虫・植物'],'すうじ':[2,'数字'],'あるふぁべっと・えいたんご':[4,'アルファベット・英単語']
 })
 function bankFor(c){
- if(bankCache?.id!==c.id){
-  const items=c.build()
-  bankCache={id:c.id,items,groups:[...new Set(items.map(q=>q.group))],by:new Map(items.map(q=>[q.id,q]))}
+ if(bankCache?.id!==c.id||bankCache.grade!==learningGrade()){
+  const full=c.build(),items=full.filter(q=>inProgram(c,q))
+  bankCache={id:c.id,grade:learningGrade(),items,groups:[...new Set(items.map(q=>q.group))],by:new Map(full.map(q=>[q.id,q]))}
  }
  return bankCache
 }
@@ -60,11 +60,11 @@ function preferences(){
  const ruby=[false,true].map(v=>readingChoice('ruby:'+Number(v),v?'あり':'なし',pref.ruby===v)).join('')
  shell(heading('もじの よみかた','<div class="reading">'+list+'</div><h2>ふりがな</h2><div class="reading ruby">'+ruby+'</div><div class="panel readingSample"><span>'+t('さんすう')+'の '+t('もんだい')+'</span></div>'+action(admin?'manage':'back','おわる','primary')+(admin?'':action('parent','保護者メニュー')+action('sources','教材・素材の出典'))))
 }
-const subjectPics={数:'けんばん',国:'ほん',理:'ひまわり',社:'はた',生:'いえ',英:'りんご',字:'えんぴつ',量:'ほし',命:'いぬ',物:'くるま',色:'にじ'}
+const subjectPics={...Object.fromEntries(RELEASE.subjects.map(s=>[s.subject,s.picture])),字:'えんぴつ',量:'ほし',命:'いぬ',物:'くるま',色:'にじ'}
 const lessonPics={hira:'えんぴつ',kata:'ほん',animals:'いぬ',produce:'りんご',rides:'くるま',daily:'はぶらし',colors:'にじ',shapes:'ほし',count:'ひよこ',digits:'たいこ',english:'ねこ'}
 function home(){
  const available=visibleLessons()
- const categories=[...(little()?'字量命物色英':'数国理社生英')].filter(k=>available.some(c=>field(c)===k))
+ const categories=[...(little()?'字量命物色英':subjectKeys)].filter(k=>available.some(c=>field(c)===k))
  const tiles=categories.map(k=>action('subject:'+k,(k==='数'?'<span class="arith">＋−<br>× ÷</span>':mediaImage(subjectPics[k]))+'<b class="'+(subjects[k].length>=6?'long':'')+'">'+t(subjects[k]).replace('・','・<wbr>')+'</b>','panel subject')).join('')
  const today=learner.log.days[dayKey()]
  const summary=today?figures([['book',t('もんだい'),today.n],['ok',t('せいかいりつ'),percent(today.ok,today.n)],['time',t('じかん'),time(today.ms,false)]]):'<p class="sub">きょうは これからです</p>'
@@ -73,8 +73,8 @@ function home(){
  '<div class="foot">'+action('picker','つかう ひとを かえる','link')+action('parent','保護者','link')+'</div>'+addHome())
 }
 function listLessons(every=false){
- const list=every?catalog.filter(c=>allowed(c.id)):visibleLessons().filter(c=>field(c)===subject)
- const groups=every?[...'数国理社生英']:[subject]
+ const list=every?catalog.filter(c=>allowed(c.id)&&(canDrill(c.id)||bookAvailable(c))):visibleLessons().filter(c=>field(c)===subject)
+ const groups=every?subjectKeys:[subject]
  const body=groups.map(g=>{
   const items=list.filter(c=>!every||g===c.subject).sort((a,b)=>Number(b.id==='kuku')-Number(a.id==='kuku')||Math.abs(a.min-stage(learner).level)-Math.abs(b.min-stage(learner).level))
   return items.length?(every?'<h2>'+t(subjects[g])+'</h2>':'')+'<div class="courseList">'+items.map(c=>
@@ -91,6 +91,7 @@ function rangeName(range){
 }
 function lessonSetup(){
  const bank=bankFor(lesson),n=questionSet().length
+ const teach=bookAvailable(lesson)?action('teach:'+lesson.id,'えで まなぶ','link'):''
  const counts=[5,10,20,30,50,100].filter(k=>k<n).map(k=>[k,k+'もん'])
  const groups=bank.groups.map((g,i)=>[i,g])
  const range=bank.groups.length>1?'<label>はんい'+optionList('scope',[...groups,[-1,'ぜんぶ']],bank.groups.indexOf(settings.range),'はんい')+'</label>':''
@@ -102,7 +103,7 @@ function lessonSetup(){
  const hint=exam?settings.total?time(settings.total*1000,false):'せいげんなし':settings.limit?'1もん '+settings.limit+'びょう':'せいげんなし'
  shell('<div class="kukuTitle"><h1>'+label(lesson)+'</h1><small>'+hint+'</small></div><div class="stack kukuMenu">'+selector(false)+tabs('order',modes(),order,'じゅんばん')+
   '<div class="panel settingsForm">'+range+'<div class="fields"><label>もんだいすう'+size+'</label>'+difficulty+'</div>'+hearing+'</div>'+
-  action('run','はじめる　'+Math.min(settings.count||n,n)+'もん','primary')+weakLink(weakIds().length)+'</div>')
+  action('run','はじめる　'+Math.min(settings.count||n,n)+'もん','primary')+teach+weakLink(weakIds().length)+'</div>')
 }
 function saveClock(){save()}
 function choose(){
@@ -165,6 +166,7 @@ app.addEventListener('change',e=>{
  const a=e.target
  if(a.type==='range'&&(screen==='clockSetup'||screen==='voice'))save()
  if(a.id==='retryChoice'&&screen==='clockSetup'){settings.retry=a.checked;save()}
+ if(screen==='classroom'&&a.id==='chapter')return setPage(+a.value)
  if(screen==='lesson'){
   if(a.id==='scope')settings.range=bankFor(lesson).groups[+a.value]||'*'
   if(a.id==='difficulty'||a.id==='count')settings[a.id]=+a.value
@@ -282,7 +284,7 @@ function result(){
   }).join('')
   return '<section class="panel '+key+'"><h2>'+reasonLabels[key]+'　'+ids.length+t('もん')+'</h2><div class="pills">'+items+'</div></section>'
  }).join('')
- const buttons=admin||!allowed(r.lesson)?'':(wrong?action('retry','ばつの '+wrong+t('もん')+' をやる','primary'):'')+action('again',icon('again')+'もういちど',wrong?'secondary':'primary')
+ const buttons=admin||!canDrill(r.lesson)||!r.ids.every(id=>{const q=bankFor(lesson).by.get(id);return q&&inProgram(lesson,q)})?'':(wrong?action('retry','ばつの '+wrong+t('もん')+' をやる','primary'):'')+action('again',icon('again')+'もういちど',wrong?'secondary':'primary')
  const detail='<details id="answersLog" class="panel"><summary>1もんずつの きろく</summary></details>'
  const showAnswers=()=>{
   const missed=new Set(r.miss),late=new Set(r.timedOut)
@@ -333,8 +335,9 @@ function historyScreen(){
  const selection=optionList('dateFilter',[['','すべての ひ'],...dates.map(d=>[d,d+' ・ '+log.days[d].count+'かい'])],whenFilter,'ひづけ')+
  optionList('lessonFilter',[['all','すべての きょうざい'],...catalog.filter(c=>log.subjects[c.id]).map(c=>[c.id,c.name])],historyId,'きょうざい')
  const summary=whenFilter?'<div class="panel">'+Object.entries(log.days[whenFilter].lessons).map(([id,n])=>label(lessonOf(id))+' '+n+'かい').join(' ／ ')+'</div>':''
- const quick=admin?'':catalog.filter(c=>allowed(c.id)&&learner.log.subjects[c.id]).map(c=>{
-  const scores=learner.log.subjects[c.id].totals,n=Object.values(scores).filter(([ok,total])=>ok<total).length
+ const quick=admin?'':catalog.filter(c=>canDrill(c.id)&&learner.log.subjects[c.id]).map(c=>{
+  const scores=learner.log.subjects[c.id].totals
+  const n=Object.entries(scores).filter(([id,[ok,total]])=>ok<total&&inProgram(c,{id})).length
   if(!n&&c.id!=='kuku')return ''
   return action('weakCourse:'+c.id,label(c)+' ・ にがて '+n+'もん'+icon('right'),'weakLink secondary')
  }).join('')
@@ -375,7 +378,7 @@ function sourceScreen(){
  panelPage('教材と素材の出典','<div class="panel sources"><p><a href="./SOURCES.md">出典一覧・利用条件</a></p><p>学年・漢字配当は文部科学省「小学校学習指導要領（平成29年告示）」。用例の作成に UniDic と wordfreq を参照。日本地図は Natural Earth を簡略化。沖縄は別枠で、離島の一部は省略しています。</p><p>写真・鳴き声は Wikimedia Commons を縮小・変換。各作品のライセンスを継承します。イラストは Twemoji。地図記号は国土地理院「地図記号一覧」から記号部分を切り出し白黒化しました。</p>'+links+'</div>',learner?'back':'picker')
 }
 function remember(){
- trail.push({screen,scroll:scrollY,selected,limit,report:screen==='result'?report:null,subject,id:lesson?.id,whenFilter,historyId})
+ trail.push({screen,book:screen==='classroom'?book:null,scroll:scrollY,selected,limit,report:screen==='result'?report:null,subject,id:lesson?.id,whenFilter,historyId})
 }
 function navigate(name,arg){
  if(name==='home')trail.length=0
@@ -392,6 +395,7 @@ function goBack(){
  const prev=trail.pop()
  if(!prev)return learner?show('home'):picker()
  selected=prev.selected;limit=prev.limit;subject=prev.subject;historyId=prev.historyId;whenFilter=prev.whenFilter
+ if(prev.book)book=prev.book
  if(prev.report)report=prev.report
  if(prev.id)changeLesson(prev.id)
  show(prev.screen)
@@ -409,6 +413,7 @@ function show(name){
  if(name==='sources')return sourceScreen()
  syncProfile()
  if(name==='install')installHelp()
+ if(name==='classroom')classPage()
  if(name==='home')home()
  if(name==='subject'||name==='all')listLessons(name==='all')
  if(name==='kuku')choose()
@@ -420,7 +425,36 @@ function show(name){
  if(name==='clockSetup')showClockSetup()
  if(learner?.voice.guide&&!admin)guide()
 }
-function dispatch(value){
+// Cancel a pending navigation if a newer tap or profile switch supersedes it.
+let navigation=0
+async function dispatch(value){
+ const token=++navigation
+ const [cmd,arg]=value.split(':')
+ if(!round){
+  const id=cmd==='past'?learner?.log.history[+arg]?.lesson:
+   ['course','teach','drill','weakCourse'].includes(cmd)?arg:
+   ['history','parentHistory'].includes(cmd)?'kuku':null
+  const unit=id&&lessonOf(id)
+  const teaching=unit&&['course','teach'].includes(cmd)&&bookAvailable(unit)
+  try{
+   if(teaching)await loadBook(unit)
+   else if(unit&&!unit.build)await loadDrill(id)
+   if(cmd==='sources'&&!CREDITS)await loadCredits()
+  }catch(e){
+   if(token===navigation&&!el('loadFail'))app.insertAdjacentHTML('afterbegin','<p id="loadFail" class="note">よみこめません。もういちど おしてね。</p>')
+   return
+  }
+  if(token!==navigation)return
+  if(teaching&&allowed(id)&&!admin)return openBook(unit)
+  if(cmd==='drill'||cmd==='course'){
+   if(!canDrill(id))return
+   value='course:'+id
+  }
+  if(screen==='classroom'&&['explore','turn','narrate'].includes(cmd))return bookAction(cmd,arg)
+ }
+ performAction(value)
+}
+function performAction(value){
  const [name,a]=value.split(':')
  if(round){
   if(name==='pause')return pause()
@@ -439,11 +473,11 @@ function dispatch(value){
  if(!learner)return
  if(name==='back')return goBack()
  if(name==='guide')return guide()
- if(name==='course'&&allowed(a)){
+ if(name==='course'&&canDrill(a)){
   if(a==='kuku'){remember();changeLesson(a);return show('kuku')}
   return navigate('lesson',a)
  }
- if(name==='weakCourse'&&allowed(a))return navigate('weak',a)
+ if(name==='weakCourse'&&canDrill(a))return navigate('weak',a)
  if(name==='format'||name==='order'){
   if(name==='format')settings.test=exam=!!Number(a)
   else settings.random=order=+a

@@ -1,0 +1,50 @@
+# まなびちょうの教材を編集する
+
+一つの単元の変更は、そのフォルダ内で行います。今回の授業を開くには次のリンクを使います。
+
+| 単元 | 授業の文章・表示順 | 図とボタンの動き | 既存ドリル |
+| --- | --- | --- | --- |
+| 長さ・定規 | [guide.json](subjects/math/length/guide.json) | [figures.js](subjects/math/length/figures.js) | [drill.js](subjects/math/length/drill.js) |
+| かさ | [guide.json](subjects/math/volume/guide.json) | [figures.js](subjects/math/volume/figures.js) | [drill.js](subjects/math/volume/drill.js) |
+| 時刻と時間 | [guide.json](subjects/math/elapsed/guide.json) | [figures.js](subjects/math/elapsed/figures.js) | [drill.js](subjects/math/elapsed/drill.js) |
+
+他の教材の場所は教科ごとの目次で確認できます。フォルダの名前と教材 ID は同じです。
+
+[算数](subjects/math/index.json) ／ [国語](subjects/japanese/index.json) ／ [理科](subjects/science/index.json) ／ [社会](subjects/social/index.json) ／ [生活](subjects/life/index.json) ／ [英語](subjects/english/index.json)
+
+## 定規の説明文を一つ直す場合
+
+1. subjects/math/length/guide.json で該当ページの intro（説明）や note（まとめ）を直します。voice がある場合は読み上げ用の文章も確認します。
+2. リポジトリ直下で次のコマンドを実行します。最初のコマンドは指定した教材と依存する部品だけを検査します。
+
+```sh
+node tests/unit.cjs length
+python3 tools/prepare.py
+python3 -m http.server 8080 --bind 127.0.0.1
+```
+
+3. 開発用の新しいブラウザセッションで http://127.0.0.1:8080/study.html を開き、2年生のテスト用プロフィールで確認します。開発中の同じ版を再検証するときはテスト用セッションを作り直すと古いキャッシュの影響を避けられます。家庭で使っている公開サイトの保存データを消す必要はありません。
+
+## 単元の構造
+
+- guide.json の配列の順が授業の順です。各ページの id は保存した続きと対応するため維持します。grade は表示を始める学年です。min、start、max は図の操作範囲と初期値です。less、more は一段階ずつ動かすボタンの文字です。
+- 図は figures.js の defineFigures に登録します。同じ id の関数で現在の数を受け取り、SVG の中身と画面に示す説明の組を返します。図の座標は 340 × 164 です。共有の caption で文字を描けます。ドリルだけの教材では授業の2ファイルは省略できます。
+- drill.js は defineDrill に問題一覧を作る関数を登録します。num、pick、arrange で数値、選択、並べ替えに対応します。問題 id は教材内で一意で、変更後も同じ問題を指す必要があります。以前の履歴と苦手判定に使います。
+- 新規単元は教科の index.json に id、name、min、max と必要な設定を追加します。shared は shared/ 以下、local はその単元フォルダ内の追加スクリプト名です。拡張子を省いて記載します。drillMin は通常ドリルの開始学年、idRules は個別問題に適用する学年の条件です。
+- 新しい教科を増やすときは subjects の下にフォルダと index.json を追加します。subject は未使用の教科キー、title はひらがな名、picture は素材キー、order はホームでの表示順です。対応する学習レベルと child が未就学児の分類に影響します。
+- 画像や音は assets の種類別フォルダ内に置き、同じ場所の sources.json に既存の形式でキー、ファイル名、表示名、原題、作者、ライセンス、規約 URL、原典 URL を記載します。共有素材の名前を変えると複数の教材に影響します。
+
+## 公開作業
+
+公開する版が決まったときに一度だけ実行します。
+
+```sh
+python3 tools/prepare.py --release
+python3 tools/prepare.py --check
+node tests/content.cjs
+node tests/unit.cjs
+```
+
+prepare.py は Python 標準ライブラリだけで動きます。教材の目次、依存ファイルと素材の一覧、内容ごとの識別子を release.js に自動生成し、study.html と sw.js の版を合わせます。生成物も変更した教材と一緒にコミットします。公開前に追加修正したときは --release を外して再生成します。公開済みの版を同じ番号で上書きすると Service Worker が変更を認識できません。
+
+通常のアプリ画面は選んだ教材のコードと文章だけを読み込みます。オフライン用の Service Worker は初回に全教材をバックグラウンドで保存します。更新時は同じ内容のファイルを端末内で再利用します。教科をまたぐ改修やリリースの検証手順は [README](README.md) にあります。

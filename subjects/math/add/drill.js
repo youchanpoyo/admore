@@ -1,0 +1,1 @@
+defineDrill('add',()=>drill('＋'))

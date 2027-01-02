@@ -1,6 +1,5 @@
 const fs=require('fs'),vm=require('vm')
-const ctx=vm.createContext({console,document:{querySelector:()=>({addEventListener(){}})}})
-for(const f of ['kanji','media','map','catalog','base','family','quiz'])vm.runInContext(fs.readFileSync(f+'.js','utf8'),ctx)
+const ctx=require("./load.cjs")()
 vm.runInContext(`{
  let total=0
  for(const c of catalog){
@@ -42,7 +41,7 @@ vm.runInContext(`{
   const result=ageGrade(birth,when)
   check(result.age===age&&result.grade===grade,birth+' on '+when)
  }
- check(catalog.length===31&&new Set(catalog.map(c=>c.id)).size===31,'catalog')
+ check(catalog.length>=31&&new Set(catalog.map(c=>c.id)).size===catalog.length,'catalog')
  const bank=id=>catalog.find(c=>c.id===id).build()
  check(bank('kuku').length===81&&bank('prefecture').length===47,'coverage')
  for(const c of ['hira','kata'])check(new Set(bank(c).filter(q=>q.group==='おとを きこう').map(q=>q.answer)).size===46,c)
@@ -61,7 +60,7 @@ vm.runInContext(`{
  for(const q of bank('writeKanji'))check(q.pool.every(s=>yomi.get(s)!==q.title),'homophone '+q.answer)
  for(const c of catalog)for(const q of c.build()){
   if(q.listen)check(!!q.fallback,'no fallback '+q.id)
-  if(q.sound)check(MEDIA[q.sound]?.startsWith('data:audio'),q.id)
+  if(q.sound)check(MEDIA[q.sound]?.includes('.mp3?'),q.id)
   if(q.kind==='number')check(numericMatch(q,q.parts)&&!spokenAnswer(q).includes('undefined'),q.id)
   if(q.art==='clock')check(q.h>=1&&q.h<=12&&q.m>=0&&q.m<60&&q.answer===q.h+'じ '+q.m+'ふん',q.id)
   if(q.pool)check(choiceSet(q,4).length===4,'pool '+q.id)

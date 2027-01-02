@@ -114,6 +114,7 @@ function panelPage(title,body,back='picker',extra=''){
  scrollTo(0,0)
 }
 function picker(){
+ navigation++;book=null
  if(upgrade&&!document.hidden){writing.then(()=>location.reload());return}
  stopVoice();stopSound();trail.length=0
  learner=null;admin=false;editor=pinFlow=null;screen='picker'

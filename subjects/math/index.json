@@ -1,0 +1,125 @@
+{
+  "title": "さんすう",
+  "picture": "けんばん",
+  "order": 10,
+  "subject": "数",
+  "lessons": [
+    {
+      "id": "add",
+      "name": "たしざん",
+      "min": 1,
+      "max": 3,
+      "listen": true,
+      "shared": [
+        "arithmetic"
+      ]
+    },
+    {
+      "id": "sub",
+      "name": "ひきざん",
+      "min": 1,
+      "max": 3,
+      "listen": true,
+      "shared": [
+        "arithmetic"
+      ]
+    },
+    {
+      "id": "hole",
+      "name": "あなうめ けいさん",
+      "min": 1,
+      "max": 3
+    },
+    {
+      "id": "kuku",
+      "name": "くく",
+      "min": 2,
+      "max": 3
+    },
+    {
+      "id": "div",
+      "name": "わりざん",
+      "min": 3,
+      "max": 4,
+      "shared": [
+        "division"
+      ]
+    },
+    {
+      "id": "rem",
+      "name": "あまりのある わりざん",
+      "min": 3,
+      "max": 4,
+      "shared": [
+        "division"
+      ]
+    },
+    {
+      "id": "clock",
+      "name": "とけいの よみかた",
+      "min": 1,
+      "max": 2
+    },
+    {
+      "id": "elapsed",
+      "name": "じこくと じかん",
+      "min": 2,
+      "max": 4,
+      "drillMin": 3,
+      "related": "clock"
+    },
+    {
+      "id": "money",
+      "name": "おかねの けいさん",
+      "min": 1,
+      "max": 3
+    },
+    {
+      "id": "length",
+      "name": "ながさの たんい",
+      "min": 2,
+      "max": 4,
+      "shared": [
+        "units"
+      ],
+      "idRules": [
+        {
+          "contains": "km",
+          "minGrade": 3
+        }
+      ]
+    },
+    {
+      "id": "weight",
+      "name": "おもさの たんい",
+      "min": 3,
+      "max": 4,
+      "shared": [
+        "units"
+      ]
+    },
+    {
+      "id": "volume",
+      "name": "かさの たんい",
+      "min": 2,
+      "max": 4,
+      "shared": [
+        "units"
+      ]
+    },
+    {
+      "id": "digits",
+      "name": "すうじ",
+      "min": -1,
+      "max": 1,
+      "child": "量"
+    },
+    {
+      "id": "count",
+      "name": "いくつ あるかな",
+      "min": -1,
+      "max": 1,
+      "child": "量"
+    }
+  ]
+}

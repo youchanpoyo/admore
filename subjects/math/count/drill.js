@@ -1,0 +1,1 @@
+defineDrill('count',()=>['りんご','ほし','さかな','ひよこ','はな','いちご','ぱんだのかお','くるま','たまご','ちょう'].flatMap(pic=>seq(10,1).map(n=>pick(pic+n,n<=5?'1〜5':'6〜10','いくつ？','いくつ あるかな？',n,seq(5,n<=5?1:6).map(String),{art:'count',pic,n,answerSay:numberVoice(n)}))))

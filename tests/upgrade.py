@@ -4,6 +4,8 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 with tempfile.TemporaryDirectory() as folder, sync_playwright() as pw:
  root=Path(folder)
+ for folder in ("assets","subjects","shared"):
+    shutil.copytree(folder,root/folder)
  for f in Path('.').glob('*'):
     if f.is_file():shutil.copy(f,root)
  for f in ('study.html','sw.js'):

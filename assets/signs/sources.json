@@ -1,0 +1,245 @@
+{
+  "地さいばんしょ": [
+    "地さいばんしょ.png",
+    "さいばんしょ",
+    "地図記号：裁判所",
+    "国土地理院",
+    "公共データ利用規約 1.0",
+    "https://www.gsi.go.jp/kikakuchousei/kikakuchousei40182.html",
+    "https://www.gsi.go.jp/common/000241206.png"
+  ],
+  "地ぜいむしょ": [
+    "地ぜいむしょ.png",
+    "ぜいむしょ",
+    "地図記号：税務署",
+    "国土地理院",
+    "公共データ利用規約 1.0",
+    "https://www.gsi.go.jp/kikakuchousei/kikakuchousei40182.html",
+    "https://www.gsi.go.jp/common/000241207.png"
+  ],
+  "地しょうぼうしょ": [
+    "地しょうぼうしょ.png",
+    "しょうぼうしょ",
+    "地図記号：消防署",
+    "国土地理院",
+    "公共データ利用規約 1.0",
+    "https://www.gsi.go.jp/kikakuchousei/kikakuchousei40182.html",
+    "https://www.gsi.go.jp/common/000241208.png"
+  ],
+  "地ほけんじょ": [
+    "地ほけんじょ.png",
+    "ほけんじょ",
+    "地図記号：保健所",
+    "国土地理院",
+    "公共データ利用規約 1.0",
+    "https://www.gsi.go.jp/kikakuchousei/kikakuchousei40182.html",
+    "https://www.gsi.go.jp/common/000241210.png"
+  ],
+  "地けいさつしょ": [
+    "地けいさつしょ.png",
+    "けいさつしょ",
+    "地図記号：警察署",
+    "国土地理院",
+    "公共データ利用規約 1.0",
+    "https://www.gsi.go.jp/kikakuchousei/kikakuchousei40182.html",
+    "https://www.gsi.go.jp/common/000241211.png"
+  ],
+  "地こうばん": [
+    "地こうばん.png",
+    "こうばん",
+    "地図記号：交番",
+    "国土地理院",
+    "公共データ利用規約 1.0",
+    "https://www.gsi.go.jp/kikakuchousei/kikakuchousei40182.html",
+    "https://www.gsi.go.jp/common/000241212.png"
+  ],
+  "地ゆうびんきょく": [
+    "地ゆうびんきょく.png",
+    "ゆうびんきょく",
+    "地図記号：郵便局",
+    "国土地理院",
+    "公共データ利用規約 1.0",
+    "https://www.gsi.go.jp/kikakuchousei/kikakuchousei40182.html",
+    "https://www.gsi.go.jp/common/000241213.png"
+  ],
+  "地しょうちゅうがっこう": [
+    "地しょうちゅうがっこう.png",
+    "しょうちゅうがっこう",
+    "地図記号：小・中学校",
+    "国土地理院",
+    "公共データ利用規約 1.0",
+    "https://www.gsi.go.jp/kikakuchousei/kikakuchousei40182.html",
+    "https://www.gsi.go.jp/common/000241214.png"
+  ],
+  "地こうとうがっこう": [
+    "地こうとうがっこう.png",
+    "こうとうがっこう",
+    "地図記号：高等学校",
+    "国土地理院",
+    "公共データ利用規約 1.0",
+    "https://www.gsi.go.jp/kikakuchousei/kikakuchousei40182.html",
+    "https://www.gsi.go.jp/common/000241215.png"
+  ],
+  "地びょういん": [
+    "地びょういん.png",
+    "びょういん",
+    "地図記号：病院",
+    "国土地理院",
+    "公共データ利用規約 1.0",
+    "https://www.gsi.go.jp/kikakuchousei/kikakuchousei40182.html",
+    "https://www.gsi.go.jp/common/000241216.png"
+  ],
+  "地はくぶつかん": [
+    "地はくぶつかん.png",
+    "はくぶつかん",
+    "地図記号：博物館",
+    "国土地理院",
+    "公共データ利用規約 1.0",
+    "https://www.gsi.go.jp/kikakuchousei/kikakuchousei40182.html",
+    "https://www.gsi.go.jp/common/000241217.png"
+  ],
+  "地としょかん": [
+    "地としょかん.png",
+    "としょかん",
+    "地図記号：図書館",
+    "国土地理院",
+    "公共データ利用規約 1.0",
+    "https://www.gsi.go.jp/kikakuchousei/kikakuchousei40182.html",
+    "https://www.gsi.go.jp/common/000241218.png"
+  ],
+  "地ろうじんほーむ": [
+    "地ろうじんほーむ.png",
+    "ろうじんほーむ",
+    "地図記号：老人ホーム",
+    "国土地理院",
+    "公共データ利用規約 1.0",
+    "https://www.gsi.go.jp/kikakuchousei/kikakuchousei40182.html",
+    "https://www.gsi.go.jp/common/000241219.png"
+  ],
+  "地じんじゃ": [
+    "地じんじゃ.png",
+    "じんじゃ",
+    "地図記号：神社",
+    "国土地理院",
+    "公共データ利用規約 1.0",
+    "https://www.gsi.go.jp/kikakuchousei/kikakuchousei40182.html",
+    "https://www.gsi.go.jp/common/000241220.png"
+  ],
+  "地じいん": [
+    "地じいん.png",
+    "じいん",
+    "地図記号：寺院",
+    "国土地理院",
+    "公共データ利用規約 1.0",
+    "https://www.gsi.go.jp/kikakuchousei/kikakuchousei40182.html",
+    "https://www.gsi.go.jp/common/000241221.png"
+  ],
+  "地ふうしゃ": [
+    "地ふうしゃ.png",
+    "ふうしゃ",
+    "地図記号：風車",
+    "国土地理院",
+    "公共データ利用規約 1.0",
+    "https://www.gsi.go.jp/kikakuchousei/kikakuchousei40182.html",
+    "https://www.gsi.go.jp/common/000241262.png"
+  ],
+  "地とうだい": [
+    "地とうだい.png",
+    "とうだい",
+    "地図記号：灯台",
+    "国土地理院",
+    "公共データ利用規約 1.0",
+    "https://www.gsi.go.jp/kikakuchousei/kikakuchousei40182.html",
+    "https://www.gsi.go.jp/common/000241260.png"
+  ],
+  "地でんぱとう": [
+    "地でんぱとう.png",
+    "でんぱとう",
+    "地図記号：電波塔",
+    "国土地理院",
+    "公共データ利用規約 1.0",
+    "https://www.gsi.go.jp/kikakuchousei/kikakuchousei40182.html",
+    "https://www.gsi.go.jp/common/000241266.png"
+  ],
+  "地た": [
+    "地た.png",
+    "た",
+    "地図記号：田",
+    "国土地理院",
+    "公共データ利用規約 1.0",
+    "https://www.gsi.go.jp/kikakuchousei/kikakuchousei40182.html",
+    "https://www.gsi.go.jp/common/000241312.png"
+  ],
+  "地はたけ": [
+    "地はたけ.png",
+    "はたけ",
+    "地図記号：畑",
+    "国土地理院",
+    "公共データ利用規約 1.0",
+    "https://www.gsi.go.jp/kikakuchousei/kikakuchousei40182.html",
+    "https://www.gsi.go.jp/common/000241297.png"
+  ],
+  "地ちゃばたけ": [
+    "地ちゃばたけ.png",
+    "ちゃばたけ",
+    "地図記号：茶畑",
+    "国土地理院",
+    "公共データ利用規約 1.0",
+    "https://www.gsi.go.jp/kikakuchousei/kikakuchousei40182.html",
+    "https://www.gsi.go.jp/common/000241313.png"
+  ],
+  "地かじゅえん": [
+    "地かじゅえん.png",
+    "かじゅえん",
+    "地図記号：果樹園",
+    "国土地理院",
+    "公共データ利用規約 1.0",
+    "https://www.gsi.go.jp/kikakuchousei/kikakuchousei40182.html",
+    "https://www.gsi.go.jp/common/000241299.png"
+  ],
+  "地こうようじゅりん": [
+    "地こうようじゅりん.png",
+    "こうようじゅりん",
+    "地図記号：広葉樹林",
+    "国土地理院",
+    "公共データ利用規約 1.0",
+    "https://www.gsi.go.jp/kikakuchousei/kikakuchousei40182.html",
+    "https://www.gsi.go.jp/common/000241300.png"
+  ],
+  "地しんようじゅりん": [
+    "地しんようじゅりん.png",
+    "しんようじゅりん",
+    "地図記号：針葉樹林",
+    "国土地理院",
+    "公共データ利用規約 1.0",
+    "https://www.gsi.go.jp/kikakuchousei/kikakuchousei40182.html",
+    "https://www.gsi.go.jp/common/000241301.png"
+  ],
+  "地ちくりん": [
+    "地ちくりん.png",
+    "ちくりん",
+    "地図記号：竹林",
+    "国土地理院",
+    "公共データ利用規約 1.0",
+    "https://www.gsi.go.jp/kikakuchousei/kikakuchousei40182.html",
+    "https://www.gsi.go.jp/common/000241302.png"
+  ],
+  "地おんせん": [
+    "地おんせん.png",
+    "おんせん",
+    "地図記号：温泉",
+    "国土地理院",
+    "公共データ利用規約 1.0",
+    "https://www.gsi.go.jp/kikakuchousei/kikakuchousei40182.html",
+    "https://www.gsi.go.jp/common/000241326.png"
+  ],
+  "地しろあと": [
+    "地しろあと.png",
+    "しろあと",
+    "地図記号：城跡",
+    "国土地理院",
+    "公共データ利用規約 1.0",
+    "https://www.gsi.go.jp/kikakuchousei/kikakuchousei40182.html",
+    "https://www.gsi.go.jp/common/000241328.png"
+  ]
+}

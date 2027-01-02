@@ -1,0 +1,23 @@
+{
+  "title": "しゃかい",
+  "picture": "はた",
+  "order": 40,
+  "subject": "社",
+  "lessons": [
+    {
+      "id": "prefecture",
+      "name": "とどうふけん",
+      "min": 4,
+      "max": 6,
+      "local": [
+        "map"
+      ]
+    },
+    {
+      "id": "marks",
+      "name": "ちずきごう",
+      "min": 3,
+      "max": 6
+    }
+  ]
+}

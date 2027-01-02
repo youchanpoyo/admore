@@ -1,0 +1,31 @@
+main[data-page=classroom]{max-width:550px;padding:12px 16px}
+.reader{display:grid;gap:12px;line-height:1.5;font-size:clamp(16px,4.6vw,20px)}
+.reader h1{font-size:1.15em;letter-spacing:0}
+.chapter{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}
+.chapter select{min-width:0;width:100%;font:inherit;height:46px;padding:4px 9px}
+.lessonCard{background:white;border-radius:18px;border:1px solid var(--line);padding:14px;display:grid;gap:10px}
+.figure{width:100%;height:auto;max-height:245px}
+#finding{display:block;text-align:center;font-size:1.1em;color:var(--accent);font-weight:800}
+.adjust,.turn{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.turn{grid-template-columns:1fr 1.6fr}
+.reader .secondary,.reader .primary{padding:5px;min-height:46px;font-size:1em}
+.adjust .secondary{color:#155487;background:#eaf4fe;border-color:#b4d1eb}
+.takeaway{border-left:4px solid var(--accent);background:var(--mint);border-radius:4px 12px 12px 4px;padding:10px 14px}
+.reader .link{padding:0;font-size:.87em}
+#voiceHint:empty{display:none}
+@media(max-height:690px){
+ main[data-page=classroom]{padding:6px 12px}
+ .reader,.lessonCard{gap:5px;font-size:16px;line-height:1.4}
+ .lessonCard,.takeaway{padding:8px}
+ .reader .figure{max-height:25vh}
+ .reader .primary,.reader .secondary,.chapter select{min-height:42px;height:42px}
+}
+
+.reader .row h1{margin-right:auto}
+.reader .link{color:#086753;white-space:nowrap;gap:2px}
+.reader .link svg{width:17px}
+@media(max-height:600px){
+ .reader,.lessonCard{font-size:15px}
+ .reader .figure{max-height:22vh}
+}
+@media(max-width:340px){.reader h1{font-size:16px}}

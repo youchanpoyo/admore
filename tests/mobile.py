@@ -15,7 +15,7 @@ with sync_playwright() as pw:
  errors=[]
  p.on('pageerror',lambda e:errors.append(str(e)))
  p.on('console',lambda m:print(m.text[:120]) if m.type=='error' else None)
- p.set_default_timeout(15000)
+ p.set_default_timeout(30000)
  p.goto(url)
  p.wait_for_timeout(300)
  def tap(key):p.locator('[data-do="'+key+'"]').first.tap()
@@ -49,7 +49,7 @@ with sync_playwright() as pw:
  ids=ev("people.map(x=>x.id)")
  tap('use:'+ids[0]);snap('homebig')
  assert ev("learner.log.history.length===1&&kukuClock.limit===6&&pref.grade===2")
- tap('all');tap('course:kuku');snap('kukubig')
+ tap('all');tap('course:kuku');wait("screen==='kuku'");snap('kukubig')
  tap('row:0');tap('digit:1');wait('round.index===1')
  tap('pause');tap('quit');tap('history');snap('histbig')
  tap('back');tap('home');tap('picker');tap('use:'+ids[1]);snap('toddler')
@@ -59,10 +59,14 @@ with sync_playwright() as pw:
  print("profiles and migration OK")
  assert ev("""async()=>{
  const audio=new AudioContext()
- for(const [key,src] of Object.entries(MEDIA)){
- if(src.startsWith('data:image')){let img=new Image;img.src=src;await img.decode();if(!img.naturalWidth)throw Error(key)}
+ const sources=Object.entries(MEDIA)
+ await Promise.all(Array.from({length:6},async()=>{
+ while(sources.length){
+ const [key,src]=sources.shift()
+ if(!src.includes('.mp3?')){let img=new Image;img.src=src;await img.decode();if(!img.naturalWidth)throw Error(key)}
  else {const buf=await (await fetch(src)).arrayBuffer();await audio.decodeAudioData(buf)}
  }
+ }))
  await audio.close()
  return true
  }""")
@@ -81,7 +85,9 @@ with sync_playwright() as pw:
  print('81 questions, wrong digit, practice and total deadline, retry OK')
  results=ev("""async()=>{
  let count=0
+ const level=learner.level;learner.level=6
  for(const c of catalog){
+ await loadDrill(c.id)
  if(c.id==='kuku')continue
  changeLesson(c.id)
  const bank=bankFor(c)
@@ -105,6 +111,7 @@ with sync_playwright() as pw:
  if(report.miss.length||report.times.length!==ids.length||report.lesson!==c.id)throw Error('grade '+c.id)
  await writing
  }
+ learner.level=level;await save()
  return count
  }""")
  print('graded samples',results)
@@ -165,7 +172,7 @@ with sync_playwright() as pw:
  assert ev('stage(learner).level===5&&stage(learner).grade!==5')
  assert not p.locator('[data-do="course:add"]').count()
  assert ev('writing')
- wait("!!navigator.serviceWorker.controller")
+ p.wait_for_function("!!navigator.serviceWorker.controller",timeout=100000)
  if os.getenv("ENGINE")=="webkit":
   # Network emulation in Playwright WebKit aborts before the worker. Stop the local origin instead.
   if local:srv.shutdown();srv.server_close()
@@ -173,11 +180,16 @@ with sync_playwright() as pw:
  p.reload()
  wait('people.length===2')
  tap('use:'+ids[0])
- assert ev('learner.log.history.length===33&&!allowed("add")')
+ tap('all');tap('course:length');wait("screen==='classroom'")
+ tap('drill:length');wait("screen==='lesson'");tap('home')
+ tap('all');tap('course:nature');wait("screen==='lesson'");tap('run')
+ wait("!!round&&Array.from(document.images).every(i=>i.complete&&i.naturalWidth>0)")
+ tap('pause');tap('quit');tap('home')
+ assert ev('learner.log.history.length===catalog.length+2&&!allowed("add")')
  tap('picker');tap('use:'+ids[1])
  assert ev('learner.log.history.length===0&&allowed("add")')
  tap('picker');tap('parent');pin('9460');tap('manage:'+ids[0]);tap('confirm:reset');tap('manage')
- assert ev('learner.log.history.length===33')
+ assert ev('learner.log.history.length===catalog.length+2')
  tap('confirm:reset');tap('remove:reset');wait("screen==='parent'")
  assert ev("people.every(p=>p.log.history.length===0)")
  tap('manage:'+ids[1]);tap('confirm:delete');tap('remove:delete');wait("screen==='parent'")

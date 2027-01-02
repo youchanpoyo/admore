@@ -1,0 +1,1 @@
+defineDrill('writeKanji',()=>kanjiBank(true))

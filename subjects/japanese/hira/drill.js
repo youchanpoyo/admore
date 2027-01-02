@@ -1,0 +1,1 @@
+defineDrill('hira',()=>kanaBank(false))

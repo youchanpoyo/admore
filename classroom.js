@@ -1,0 +1,87 @@
+'use strict'
+// Reading a lesson is independent of starting, scoring, or timing a drill.
+const diagrams=new Map()
+function defineFigures(id,views){diagrams.set(id,views)}
+const bookPages=new Map()
+let book
+const learningGrade=()=>stage(learner).level
+function canDrill(id){
+ return allowed(id)&&learningGrade()>=(unitsById.get(id).drillMin||-1)
+}
+function inProgram(unit,q){
+ return !unit.idRules?.some(rule=>String(q.id).includes(rule.contains)&&learningGrade()<rule.minGrade)
+}
+async function loadBook(c){
+ const [pages]=await Promise.all([loadJSON(c.guide),loadScript(c.figures)])
+ if(!diagrams.has(c.id))throw Error(c.id)
+ bookPages.set(c.id,pages)
+}
+function openBook(c){
+ const pages=bookPages.get(c.id).filter(p=>p.grade<=learningGrade())
+ const saved=learner.log.bookmarks?.[c.id]
+ const index=Math.max(0,pages.findIndex(p=>p.id===saved))
+ remember()
+ book={c,pages,index}
+ setPage(index)
+}
+function setPage(index){
+ stopVoice()
+ const page=book.pages[index]
+ if(!page)return
+ book={...book,index,n:page.start}
+ const bookmarks=learner.log.bookmarks??={}
+ if(bookmarks[book.c.id]!==page.id){bookmarks[book.c.id]=page.id;save()}
+ show('classroom')
+}
+function figure(body){
+ return '<svg class="figure" viewBox="0 0 340 164" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">'+body+'</svg>'
+}
+function caption(x,y,text,fill='#1d3541',size=15){
+ return '<text x="'+x+'" y="'+y+'" fill="'+fill+'" text-anchor="middle" font-size="'+size+'" font-weight="700">'+esc(text)+'</text>'
+}
+function classPage(){
+ const {c,pages,index}=book,p=pages[index]
+ const practice=canDrill(c.id)?c.id:c.related
+ const link=practice&&canDrill(practice)?action('drill:'+practice,(practice===c.id?'ドリル':'とけい')+icon('right'),'link'):''
+ const select=optionList('chapter',pages.map((x,i)=>[i,(i+1)+'　'+x.title]),index,'じゅぎょうを えらぶ')
+ shell('<section class="reader"><div class="row"><h1>'+label(c)+'</h1>'+link+action('narrate',icon('speaker'),'replay','せつめいを きく')+'</div>'+
+ '<div class="chapter">'+select+'<small>'+ (index+1)+' / '+pages.length+'</small></div>'+
+ '<div class="lessonCard"><p>'+esc(p.intro)+'</p><div id="illustration"></div><output id="finding" aria-live="polite"></output>'+
+ '<div class="adjust">'+action('explore:-1',esc(p.less),'secondary')+action('explore:1',esc(p.more),'secondary')+'</div></div>'+
+ '<p class="takeaway">'+esc(p.note)+'</p><div class="turn">'+action('turn:-1','まえへ','secondary')+
+ action('turn:1',index+1===pages.length?'おわる':'つぎへ '+icon('right'),'primary')+'</div>'+
+ '<small id="voiceHint"></small></section>')
+ app.querySelector('[data-do="turn:-1"]').disabled=!index
+ updateFigure()
+ if(learner.voice.auto)readBook()
+}
+function updateFigure(){
+ const {c,pages,index,n}=book,p=pages[index]
+ const [body,finding]=diagrams.get(c.id)[p.id](n)
+ el('illustration').innerHTML=figure(body)
+ el('finding').textContent=finding
+ app.querySelector('[data-do="explore:-1"]').disabled=n<=p.min
+ app.querySelector('[data-do="explore:1"]').disabled=n>=p.max
+}
+function readBook(){
+ const page=book.pages[book.index]
+ const text=(page.voice||page.intro+' '+page.note).replace(/mm|cm|km|dL|mL|L|m/g,u=>unitNames[u])
+ speak(text,'ja',()=>{if(el('voiceHint'))el('voiceHint').textContent='おとが でません。'})
+}
+function bookAction(name,a){
+ if(name==='narrate')return readBook()
+ const p=book.pages[book.index]
+ if(name==='explore'){
+  stopVoice()
+  book.n=Math.max(p.min,Math.min(p.max,book.n+Number(a)))
+  return updateFigure()
+ }
+ const index=book.index+Number(a)
+ if(index===book.pages.length){
+  learner.log.bookmarks[book.c.id]=book.pages[0].id
+  save()
+  return goBack()
+ }
+ setPage(index)
+}
+function bookAvailable(c){return c.guide&&learningGrade()>=c.min}

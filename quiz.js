@@ -83,10 +83,10 @@ function choiceSet(q,count){
  return shuffle([q.answer,...others.slice(0,count-1)])
 }
 function start(row,random,review=null,test=exam,weak=false,previous=null,retry=false){
- if(!allowed(lesson.id)||admin)return goBack()
+ if(!canDrill(lesson.id)||admin)return goBack()
  const bank=bankFor(lesson)
  const by=bank.by
- const selectedItems=review?[...new Set(review)].filter(id=>by.has(id)):questionSet(row)
+ const selectedItems=review?[...new Set(review)].filter(id=>by.has(id)&&inProgram(lesson,by.get(id))):questionSet(row)
  let ids=random?shuffle(selectedItems):selectedItems
  if(!review&&lesson.id!=='kuku'&&settings.count)ids=ids.slice(0,settings.count)
  if(!ids.length)return goBack()

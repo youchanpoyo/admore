@@ -1,0 +1,1 @@
+defineDrill('readKanji',()=>kanjiBank(false))

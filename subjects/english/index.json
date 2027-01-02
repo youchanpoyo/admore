@@ -1,0 +1,15 @@
+{
+  "title": "えいご",
+  "picture": "りんご",
+  "order": 60,
+  "subject": "英",
+  "lessons": [
+    {
+      "id": "english",
+      "name": "あるふぁべっと・えいたんご",
+      "min": -1,
+      "max": 6,
+      "child": "英"
+    }
+  ]
+}

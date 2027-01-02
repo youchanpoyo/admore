@@ -1,0 +1,50 @@
+{
+  "title": "せいかつ",
+  "picture": "いえ",
+  "order": 50,
+  "subject": "生",
+  "lessons": [
+    {
+      "id": "animals",
+      "name": "どうぶつ",
+      "min": -1,
+      "max": 2,
+      "child": "命"
+    },
+    {
+      "id": "produce",
+      "name": "やさい・くだもの",
+      "min": -1,
+      "max": 2,
+      "child": "物"
+    },
+    {
+      "id": "rides",
+      "name": "のりもの",
+      "min": -1,
+      "max": 2,
+      "child": "物"
+    },
+    {
+      "id": "daily",
+      "name": "みぢかな どうぐ",
+      "min": -1,
+      "max": 2,
+      "child": "物"
+    },
+    {
+      "id": "colors",
+      "name": "いろ",
+      "min": -1,
+      "max": 2,
+      "child": "色"
+    },
+    {
+      "id": "shapes",
+      "name": "かたち",
+      "min": -1,
+      "max": 2,
+      "child": "色"
+    }
+  ]
+}
