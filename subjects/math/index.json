@@ -207,6 +207,20 @@
       "min": 2,
       "max": 3,
       "mixed": true
+    },
+    {
+      "id": "tenths",
+      "name": "小数の たし算・ひき算",
+      "min": 3,
+      "max": 4,
+      "mixed": true
+    },
+    {
+      "id": "parts",
+      "name": "分数の 大きさと 計算",
+      "min": 3,
+      "max": 5,
+      "mixed": true
     }
   ]
 }

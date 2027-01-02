@@ -1,0 +1,126 @@
+[
+  {
+    "id": "あいさつ",
+    "grade": 3,
+    "title": "あいさつ",
+    "intro": "どんな ときに いうかな。声に 出して まねしよう。",
+    "less": "まえ",
+    "more": "つぎ",
+    "min": 0,
+    "max": 7,
+    "start": 0,
+    "note": "出会った ときと 別れる ときで ことばが かわるよ。",
+    "frames": [
+      [
+        "Good morning.",
+        "おはよう",
+        "Good morning.",
+        "en"
+      ],
+      [
+        "Hello.",
+        "こんにちは",
+        "Hello.",
+        "en"
+      ],
+      [
+        "Good evening.",
+        "こんばんは",
+        "Good evening.",
+        "en"
+      ],
+      [
+        "Good night.",
+        "おやすみ",
+        "Good night.",
+        "en"
+      ],
+      [
+        "See you.",
+        "またね",
+        "See you.",
+        "en"
+      ],
+      [
+        "Thank you.",
+        "ありがとう",
+        "Thank you.",
+        "en"
+      ],
+      [
+        "Nice to meet you.",
+        "はじめまして",
+        "Nice to meet you.",
+        "en"
+      ],
+      [
+        "I am sorry.",
+        "ごめんなさい",
+        "I am sorry.",
+        "en"
+      ]
+    ]
+  },
+  {
+    "id": "うごき",
+    "grade": 3,
+    "title": "うごき",
+    "intro": "声を きいて、うごいてみよう。",
+    "less": "まえ",
+    "more": "つぎ",
+    "min": 0,
+    "max": 7,
+    "start": 0,
+    "note": "ことばと 動作を いっしょに おぼえよう。",
+    "frames": [
+      [
+        "Stand up.",
+        "立って",
+        "Stand up.",
+        "en"
+      ],
+      [
+        "Sit down.",
+        "すわって",
+        "Sit down.",
+        "en"
+      ],
+      [
+        "Jump.",
+        "とんで",
+        "Jump.",
+        "en"
+      ],
+      [
+        "Run.",
+        "走って",
+        "Run.",
+        "en"
+      ],
+      [
+        "Walk.",
+        "歩いて",
+        "Walk.",
+        "en"
+      ],
+      [
+        "Stop.",
+        "止まって",
+        "Stop.",
+        "en"
+      ],
+      [
+        "Clap your hands.",
+        "手を たたいて",
+        "Clap your hands.",
+        "en"
+      ],
+      [
+        "Open your book.",
+        "本を 開いて",
+        "Open your book.",
+        "en"
+      ]
+    ]
+  }
+]
