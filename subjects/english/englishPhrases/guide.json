@@ -1,0 +1,126 @@
+[
+  {
+    "id": "相手を知る",
+    "grade": 6,
+    "title": "相手を知る",
+    "intro": "質問の最初のことばを聞き取ろう。",
+    "less": "まえ",
+    "more": "つぎ",
+    "min": 0,
+    "max": 7,
+    "start": 0,
+    "note": "何を知りたいのかをつかんでから答えよう。",
+    "frames": [
+      [
+        "What is your name?",
+        "名前は何ですか",
+        "What is your name?",
+        "en"
+      ],
+      [
+        "How old are you?",
+        "何歳ですか",
+        "How old are you?",
+        "en"
+      ],
+      [
+        "Where do you live?",
+        "どこに住んでいますか",
+        "Where do you live?",
+        "en"
+      ],
+      [
+        "When is your birthday?",
+        "誕生日はいつですか",
+        "When is your birthday?",
+        "en"
+      ],
+      [
+        "What sport do you like?",
+        "好きなスポーツは何ですか",
+        "What sport do you like?",
+        "en"
+      ],
+      [
+        "What time is it?",
+        "今何時ですか",
+        "What time is it?",
+        "en"
+      ],
+      [
+        "How much is it?",
+        "いくらですか",
+        "How much is it?",
+        "en"
+      ],
+      [
+        "How are you?",
+        "元気ですか",
+        "How are you?",
+        "en"
+      ]
+    ]
+  },
+  {
+    "id": "自分のことを言う",
+    "grade": 6,
+    "title": "自分のことを言う",
+    "intro": "自分に合うように、最後のことばを変えて言ってみよう。",
+    "less": "まえ",
+    "more": "つぎ",
+    "min": 0,
+    "max": 7,
+    "start": 0,
+    "note": "好きなこと、できること、将来のことを分けて聞こう。",
+    "frames": [
+      [
+        "I like soccer.",
+        "サッカーが好きです",
+        "I like soccer.",
+        "en"
+      ],
+      [
+        "I can swim.",
+        "泳げます",
+        "I can swim.",
+        "en"
+      ],
+      [
+        "I want to be a teacher.",
+        "先生になりたいです",
+        "I want to be a teacher.",
+        "en"
+      ],
+      [
+        "I live in Japan.",
+        "日本に住んでいます",
+        "I live in Japan.",
+        "en"
+      ],
+      [
+        "I went to the park.",
+        "公園に行きました",
+        "I went to the park.",
+        "en"
+      ],
+      [
+        "I want to go to Canada.",
+        "カナダに行きたいです",
+        "I want to go to Canada.",
+        "en"
+      ],
+      [
+        "I am good at cooking.",
+        "料理が得意です",
+        "I am good at cooking.",
+        "en"
+      ],
+      [
+        "I have a dog.",
+        "犬を飼っています",
+        "I have a dog.",
+        "en"
+      ]
+    ]
+  }
+]

@@ -43,6 +43,13 @@
       "min": 5,
       "max": 6,
       "mixed": true
+    },
+    {
+      "id": "englishPhrases",
+      "name": "英語の質問と表現",
+      "min": 6,
+      "max": 6,
+      "mixed": true
     }
   ]
 }

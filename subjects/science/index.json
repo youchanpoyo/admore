@@ -30,6 +30,20 @@
       "min": 5,
       "max": 6,
       "mixed": true
+    },
+    {
+      "id": "organs",
+      "name": "体のつくりと働き",
+      "min": 6,
+      "max": 6,
+      "mixed": true
+    },
+    {
+      "id": "moon",
+      "name": "月と太陽",
+      "min": 6,
+      "max": 6,
+      "mixed": true
     }
   ]
 }

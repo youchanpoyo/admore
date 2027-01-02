@@ -115,6 +115,20 @@
       "min": 4,
       "max": 6,
       "mixed": true
+    },
+    {
+      "id": "honorific",
+      "name": "敬語とことばづかい",
+      "min": 5,
+      "max": 6,
+      "mixed": true
+    },
+    {
+      "id": "sameSound",
+      "name": "同じ読みのことば",
+      "min": 6,
+      "max": 6,
+      "mixed": true
     }
   ]
 }

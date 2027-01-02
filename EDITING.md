@@ -54,3 +54,10 @@ prepare.py は Python 標準ライブラリだけで動きます。教材の目�
 - 初期範囲の選別と出題の続きは `preschool.js`。通常の終了時のみ、プロフィール・教材・学習レベル・範囲ごとに一周分の既出IDと直近のセットを保存します。「おなじ もんだい」、間違い直し、中断は既出IDを進めません。
 - 写真は `assets/photos/sources.json` に作者・タイトル・ライセンス・参照先を記載し、同じファイルは複数の教材で共有できます。教材中は日本語キー、同名のアイコンは `icon:` を付けて参照します。数える対象が写真内に複数ある場合は `quiz.js` の `counter` で単体素材を指定します。
 - `node tests/preschool.cjs` で範囲の一巡と連続セットの重複を確認できます。ブラウザの通し確認には `python3 tests/stage.py 0 digits` と `python3 tests/stage.py -1 count` を使用します。
+
+## 小学校の教材を追加するとき
+
+- 教科の `index.json` で学年の範囲を設定します。段の選択から始める九九には `quick` を指定しています。説明を先に見せる教材は指定不要です。
+- `guide.json` の各ページには永続的な `id` と対象の `grade` を指定します。文章や写真のカードには `frames`、図を動かすときは同じフォルダの `figures.js` を使います。図の座標は340×164です。授業の表示時に必要な共通ファイルは `lessonScripts` に含めます。
+- `drill.js` では後の学年で加える問題だけに `grade` を指定できます。図を読む問題は `draw` にSVGの中身を返す関数を渡し、履歴で問題を特定できるよう `record` を設定します。分数の四則演算には `shared/fraction.js` の `fractionProblem` を使えます。
+- `node tests/school.cjs` で授業の収録範囲と計算を検査します。画面で授業から1問目の正解まで確認する例は `python3 tests/stage.py 6 circle` です。

@@ -97,8 +97,8 @@ function readBook(){
  const page=book.pages[book.index]
  const frame=page.frames?.[book.n]
  if(frame?.[3]==='en')return speak(frame[2],'en',()=>{if(el('voiceHint'))el('voiceHint').textContent='おとが でません。'})
- const spoken=frame?(frame[2]||frame[1]):''
- const text=(page.voice||page.intro+' '+page.note+'。').concat(spoken).replace(/mm|cm|km|dL|mL|L|m/g,u=>unitNames[u])
+ const spoken=frame?(frame[2]||frame[1]):el('finding').textContent
+ const text=(page.voice||page.intro+' '+page.note+'。').concat(spoken).replace(/(^|[^a-zA-Z])(mm|cm|km|dL|mL|L|m)(?![a-zA-Z])([²³]?)/g,(_,before,unit,power)=>before+(power==='²'?'へいほう':power==='³'?'りっぽう':'')+unitNames[unit])
  speak(text,'ja',()=>{if(el('voiceHint'))el('voiceHint').textContent='おとが でません。'})
 }
 function bookAction(name,a){

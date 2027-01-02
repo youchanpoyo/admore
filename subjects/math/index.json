@@ -295,6 +295,37 @@
       "min": 5,
       "max": 6,
       "mixed": true
+    },
+    {
+      "id": "fractionOps",
+      "name": "分数のかけ算・わり算",
+      "min": 6,
+      "max": 6,
+      "mixed": true,
+      "shared": [
+        "fraction"
+      ]
+    },
+    {
+      "id": "circle",
+      "name": "円の面積と円周",
+      "min": 6,
+      "max": 6,
+      "mixed": true
+    },
+    {
+      "id": "ratio",
+      "name": "比と比例",
+      "min": 6,
+      "max": 6,
+      "mixed": true
+    },
+    {
+      "id": "mean",
+      "name": "平均と資料の調べ方",
+      "min": 5,
+      "max": 6,
+      "mixed": true
     }
   ]
 }

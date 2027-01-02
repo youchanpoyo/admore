@@ -43,6 +43,20 @@
       "min": 5,
       "max": 6,
       "mixed": true
+    },
+    {
+      "id": "government",
+      "name": "日本国憲法と政治",
+      "min": 6,
+      "max": 6,
+      "mixed": true
+    },
+    {
+      "id": "historyJapan",
+      "name": "日本の歴史と人物",
+      "min": 6,
+      "max": 6,
+      "mixed": true
     }
   ]
 }
