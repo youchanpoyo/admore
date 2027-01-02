@@ -53,6 +53,8 @@ function mediaImage(key,alt=''){
  return '<img class="picture" src="'+MEDIA[key]+'" alt="'+esc(alt)+'">'
 }
 function diagram(q){
+ if(q.strip)return '<div class="pictureRows"><div>'+q.strip.map(k=>mediaImage(k)).join('')+'<b>？</b></div></div>'
+ if(q.pairs)return '<div class="pictureRows">'+q.pairs.map((n,i)=>'<div>'+Array(n).fill(mediaImage(i?'いちご':'りんご')).join('')+'</div>').join('')+'</div>'
  if(!q.art)return ''
  if(q.art==='clock'){
   const ticks=seq(60).map(i=>'<path d="M100 9v'+(i%5?4:9)+'" transform="rotate('+i*6+' 100 100)" stroke="#53727d" stroke-width="'+(i%5?1:3)+'"/>').join('')

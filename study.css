@@ -378,3 +378,7 @@ main[data-page="home"] h1{font-size:clamp(20px,6vw,28px)}
 .subject b span{white-space:nowrap}
 .junior .subject{min-height:122px}
 @media(max-width:365px){.junior .subject{padding:10px 4px}.junior .subject b.long{font-size:clamp(16px,4.85vw,19px)}}
+.pictureRows{width:100%;display:grid;gap:8px}
+.pictureRows>div{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:center;gap:4px}
+.pictureRows>div>*{height:min(13vw,8vh);width:100%;object-fit:contain;border-radius:9px}
+.pictureRows b{display:grid;place-items:center;font-size:24px;background:white}

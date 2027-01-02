@@ -241,6 +241,8 @@ function weakLink(count){
 function itemLabel(id){
  const q=bankFor(lesson).by.get(id)
  if(!q)return esc(id)
+ if(q.strip)return q.strip.join('・')+'…'
+ if(q.pairs)return q.title+' りんご'+q.pairs[0]+' いちご'+q.pairs[1]
  if(q.displayAnswer)return esc(q.title)
  if(q.calc&&lesson.id==='kuku')return expr(id)
  if(q.art==='clock')return q.h+':'+pad(q.m)

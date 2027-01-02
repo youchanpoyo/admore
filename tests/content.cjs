@@ -63,7 +63,9 @@ vm.runInContext(`{
   if(q.sound)check(MEDIA[q.sound]?.includes('.mp3?'),q.id)
   if(q.kind==='number')check(numericMatch(q,q.parts)&&!spokenAnswer(q).includes('undefined'),q.id)
   if(q.art==='clock')check(q.h>=1&&q.h<=12&&q.m>=0&&q.m<60&&q.answer===q.h+'じ '+q.m+'ふん',q.id)
-  if(q.pool)check(choiceSet(q,4).length===4,'pool '+q.id)
+  if(q.pool)check(choiceSet(q,4).length===(q.pairs?2:4),'pool '+q.id)
+  if(q.pairs)check(q.pairs[0]!==q.pairs[1]&&((q.pairs[0]>q.pairs[1])===(q.group==='おおい'))===(q.answer==='りんご'),'count comparison')
+  if(q.strip)check(q.answer===q.strip[(q.strip.length-1)/2]&&q.strip.every(k=>colors[k]||shapes[k]),'repetition')
  }
  const frac=num(1,'','','',[3,4],{format:'fraction'})
  check(spokenAnswer(frac)==='よんぶんのさん'&&numericMatch(frac,['6','8'])&&!numericMatch(frac,['0','0']),'fraction')
