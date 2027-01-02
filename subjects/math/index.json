@@ -44,7 +44,8 @@
       "id": "kuku",
       "name": "くく",
       "min": 2,
-      "max": 3
+      "max": 3,
+      "quick": true
     },
     {
       "id": "div",
@@ -180,6 +181,32 @@
       "name": "なんばんめ",
       "min": 1,
       "max": 1
+    },
+    {
+      "id": "placeValue",
+      "name": "10000までの かず",
+      "min": 2,
+      "max": 3
+    },
+    {
+      "id": "measure",
+      "name": "ものさしと ます",
+      "min": 2,
+      "max": 3,
+      "mixed": true,
+      "local": [
+        "art"
+      ],
+      "lessonScripts": [
+        "subjects/math/measure/art.js"
+      ]
+    },
+    {
+      "id": "timeUnits",
+      "name": "にち・じ・ふん",
+      "min": 2,
+      "max": 3,
+      "mixed": true
     }
   ]
 }

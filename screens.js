@@ -128,7 +128,7 @@ function choose(){
  const orders=tabs('order',modes(),order,'もんだいの じゅんばん')
  const full=action('row:0','ぜんぶ　81'+t('もん'),'primary')
  const hint=exam?paceText():kukuClock.limit?'1もん '+kukuClock.limit+'びょう':'せいげんなし'
- shell('<div class="kukuTitle"><h1>9 × 9（'+t('くく')+'）</h1><small>'+hint+'</small></div><div class="stack kukuMenu">'+selector(false)+orders+full+'<div class="grid">'+rows+'</div>'+weakLink(weakIds().length)+'</div>')
+ shell('<div class="kukuTitle"><h1>9 × 9（'+t('くく')+'）</h1><small>'+hint+'</small></div><div class="stack kukuMenu">'+selector(false)+orders+full+'<div class="grid">'+rows+'</div>'+weakLink(weakIds().length)+action('teach:kuku','えで まなぶ','link')+'</div>')
 }
 function showClockSetup(){
  if(lesson.id!=='kuku')return otherClock()

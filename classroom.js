@@ -12,7 +12,7 @@ function inProgram(unit,q){
  return (!q.grade||learningGrade()>=q.grade)&&!unit.idRules?.some(rule=>String(q.id).includes(rule.contains)&&learningGrade()<rule.minGrade)
 }
 async function loadBook(c){
- const [pages]=await Promise.all([loadJSON(c.guide),c.figures&&loadScript(c.figures)])
+ const [pages]=await Promise.all([loadJSON(c.guide),c.figures&&loadScript(c.figures),...(c.lessonScripts||[]).map(loadScript)])
  if(!c.figures)defineCards(c.id,pages)
  if(!diagrams.has(c.id))throw Error(c.id)
  bookPages.set(c.id,pages)

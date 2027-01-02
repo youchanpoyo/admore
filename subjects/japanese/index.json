@@ -101,6 +101,13 @@
       "min": 1,
       "max": 2,
       "mixed": true
+    },
+    {
+      "id": "sentence",
+      "name": "ぶんの しくみ",
+      "min": 2,
+      "max": 4,
+      "mixed": true
     }
   ]
 }

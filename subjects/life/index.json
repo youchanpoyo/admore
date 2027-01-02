@@ -154,6 +154,13 @@
       "max": 1,
       "child": "物",
       "picture": "おにぎり"
+    },
+    {
+      "id": "seasons",
+      "name": "きせつと くらし",
+      "min": 2,
+      "max": 2,
+      "picture": "あさがお"
     }
   ]
 }
