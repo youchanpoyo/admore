@@ -53,6 +53,7 @@ function mediaImage(key,alt=''){
  return '<img class="picture" src="'+MEDIA[key]+'" alt="'+esc(alt)+'">'
 }
 function diagram(q){
+ if(q.ten)return figure(tenFrame(...q.ten))
  if(q.strip)return '<div class="pictureRows"><div>'+q.strip.map(k=>mediaImage(k)).join('')+'<b>？</b></div></div>'
  if(q.pairs)return '<div class="pictureRows">'+q.pairs.map((n,i)=>'<div>'+Array(n).fill(mediaImage(i?'いちご':'りんご')).join('')+'</div>').join('')+'</div>'
  if(!q.art)return ''

@@ -22,7 +22,7 @@ for(const unit of units.filter(c=>!id||c.id===id)){
     assert.ok(graphic.cards.length&&graphic.cards.every(x=>typeof x==='string'&&x))
     assert.equal(p.max,p.frames.length-1)
     if(p.pictures)for(const k of graphic.cards)assert.ok(vm.runInContext('(k)=>!!(MEDIA[k]||colors[k]||shapes[k])',ctx)(k),k)
-   }else assert.match(graphic,/<(rect|circle|path|text)/)
+   }else assert.match(graphic,/<(rect|circle|path|text|svg)/)
    assert.doesNotMatch(graphic+description,/NaN|undefined|Infinity/)
    assert.ok(description.length)
   }

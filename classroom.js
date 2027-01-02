@@ -20,7 +20,8 @@ async function loadBook(c){
 function openBook(c){
  const pages=bookPages.get(c.id).filter(p=>p.grade<=learningGrade())
  const saved=learner.log.bookmarks?.[c.id]
- const index=Math.max(0,pages.findIndex(p=>p.id===saved))
+ const previous=pages.findIndex(p=>p.id===saved)
+ const index=previous>=0?previous:Math.max(0,pages.findIndex(p=>p.grade===learningGrade()))
  remember()
  book={c,pages,index}
  setPage(index)
@@ -107,3 +108,17 @@ function bookAction(name,a){
  setPage(index)
 }
 function bookAvailable(c){return c.guide&&learningGrade()>=c.min}
+
+// Ten counters per row. Crossed counters stay visible so subtraction is traceable.
+function tenFrame(blue,total,other='white',removed=0){
+ return seq(total).map(i=>{
+  const x=24+i%10*32,y=total>10?50+64*Math.floor(i/10):82
+  return `<circle cx="${x}" cy="${y}" r="13" fill="${i<blue?'#286db3':other}" stroke="#244567" stroke-width="2"/>`+
+   (i>=blue-removed&&i<blue?`<path d="M${x-14} ${y+16}l28-32" stroke="#d03a26" stroke-width="4"/>`:'')
+ }).join('')
+}
+function clockExample(h,m){
+ const value=h+'じ '+(m===0?'ちょうど':m+([0,1,3,4,6,8].includes(m%10)?'ぷん':'ふん'))
+ const clock=diagram({art:'clock',h,m}).replace('<svg ','<svg x="91" y="3" width="158" height="158" ')
+ return [clock,value]
+}

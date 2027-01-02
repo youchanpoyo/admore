@@ -136,6 +136,18 @@
       "max": 1,
       "child": "量",
       "picture": "いちご"
+    },
+    {
+      "id": "tenBonds",
+      "name": "10の なかま",
+      "min": 1,
+      "max": 1
+    },
+    {
+      "id": "stories",
+      "name": "ぶんしょうだい",
+      "min": 1,
+      "max": 2
     }
   ]
 }
