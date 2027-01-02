@@ -78,7 +78,7 @@ function listLessons(every=false){
  const body=groups.map(g=>{
   const items=list.filter(c=>!every||g===c.subject).sort((a,b)=>Number(b.id==='kuku')-Number(a.id==='kuku')||Math.abs(a.min-stage(learner).level)-Math.abs(b.min-stage(learner).level))
   return items.length?(every?'<h2>'+t(subjects[g])+'</h2>':'')+'<div class="courseList">'+items.map(c=>
-   action('course:'+c.id,(lessonPics[c.id]?mediaImage(lessonPics[c.id]):'')+'<span>'+label(c)+(every?'<small>'+(c.min<1?'ようじから':c.min+'ねんせいから')+'</small>':'')+'</span>'+icon('right'),'panel course')).join('')+'</div>':''
+   action('course:'+c.id,((c.picture||lessonPics[c.id])?mediaImage(c.picture||lessonPics[c.id]):'')+'<span>'+label(c)+(every?'<small>'+(c.min<1?'ようじから':c.min+'ねんせいから')+'</small>':'')+'</span>'+icon('right'),'panel course')).join('')+'</div>':''
  }).join('')
  shell(heading(every?'すべての べんきょう':t(subjects[subject]),body||'<p>ほごしゃに きいてね</p>'))
 }
@@ -241,13 +241,14 @@ function weakLink(count){
 function itemLabel(id){
  const q=bankFor(lesson).by.get(id)
  if(!q)return esc(id)
+ if(q.displayAnswer)return esc(q.title)
  if(q.calc&&lesson.id==='kuku')return expr(id)
  if(q.art==='clock')return q.h+':'+pad(q.m)
  if(q.art==='coins')return q.values.join(' + ')
  if(q.art==='count')return q.pic+'（'+q.n+'）'
  if(q.kind==='order')return q.answer
  if(q.art==='map')return displayChoice(q,q.answer)
- if(q.art||q.listen)return esc(q.answer)
+ if(q.art||q.listen)return esc(q.displayAnswer||q.answer)
  return q.title
 }
 function weakness(){
@@ -280,7 +281,7 @@ function result(){
   if(!ids.length)return ''
   const items=ids.map(id=>{
    const q=bankFor(lesson).by.get(id),name=itemLabel(id)
-   return '<span>'+name+(!r.test&&q&&name!==q.answer?' = '+q.answer+(q.unit||''):'')+'</span>'
+   return '<span>'+name+(!r.test&&q&&name!==(q.displayAnswer||q.answer)?' = '+(q.displayAnswer||q.answer)+(q.unit||''):'')+'</span>'
   }).join('')
   return '<section class="panel '+key+'"><h2>'+reasonLabels[key]+'　'+ids.length+t('もん')+'</h2><div class="pills">'+items+'</div></section>'
  }).join('')
@@ -435,7 +436,7 @@ async function dispatch(value){
    ['course','teach','drill','weakCourse'].includes(cmd)?arg:
    ['history','parentHistory'].includes(cmd)?'kuku':null
   const unit=id&&lessonOf(id)
-  const teaching=unit&&['course','teach'].includes(cmd)&&bookAvailable(unit)
+  const teaching=unit&&(cmd==='teach'||cmd==='course'&&!unit.quick)&&bookAvailable(unit)
   try{
    if(teaching)await loadBook(unit)
    else if(unit&&!unit.build)await loadDrill(id)

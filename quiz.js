@@ -312,7 +312,7 @@ function grade(good,elapsed,timedOut=false){
   const correct=q.pool?r.choices.indexOf(q.answer):-1
   if(correct>=0)app.querySelectorAll('.choiceKey')[correct].classList.add('solution')
   const message=good?'まる！':r.little?'こたえは…':timedOut?'じかんぎれ':'✕'
-  el('task').innerHTML='<div class="feedbackMark">'+message+'</div><div class="correct">'+esc(q.answer)+(q.unit||'')+'</div>'+(q.explain?'<small>'+esc(q.explain)+'</small>':'')
+  el('task').innerHTML='<div class="feedbackMark">'+message+'</div><div class="correct">'+esc(q.displayAnswer||q.answer)+(q.unit||'')+'</div>'+(q.explain?'<small>'+esc(q.explain)+'</small>':'')
  }
  const v=learner.voice
  const words=v.judge?(good?'せいかい！':r.little?'こたえは':'ざんねん。'):''

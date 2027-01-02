@@ -1,7 +1,7 @@
 'use strict'
 const avatars=['いぬ','ねこ','ぱんだのかお','うさぎのかお','くまのかお','ひよこ','ぺんぎんのえ','きょうりゅう','くじら','ちょう','ろけっと','さっかーぼーる']
 const themes=['#087460','#2559a5','#a33163','#8145a6','#ad4b11','#416f20']
-const levelNames=['2〜3さい','4〜6さい',...Array.from({length:6},(_,i)=>(i+1)+'ねんせい')]
+const levelNames=['0〜3さい','4さい〜しゅうがくまえ',...Array.from({length:6},(_,i)=>(i+1)+'ねんせい')]
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
 function dayKey(ms=Date.now()){
  const d=new Date(ms)

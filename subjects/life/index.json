@@ -45,6 +45,46 @@
       "min": -1,
       "max": 2,
       "child": "色"
+    },
+    {
+      "id": "seaLife",
+      "name": "うみの いきもの",
+      "min": -1,
+      "max": 1,
+      "child": "命",
+      "picture": "くじら"
+    },
+    {
+      "id": "birds",
+      "name": "とり",
+      "min": -1,
+      "max": 1,
+      "child": "命",
+      "picture": "ふくろう"
+    },
+    {
+      "id": "littleLife",
+      "name": "ちいさな いきもの",
+      "min": -1,
+      "max": 1,
+      "child": "命",
+      "picture": "ちょう"
+    },
+    {
+      "id": "bodyParts",
+      "name": "からだ",
+      "min": -1,
+      "max": 1,
+      "child": "物",
+      "picture": "みみ"
+    },
+    {
+      "id": "matching",
+      "name": "おなじ えを さがす",
+      "min": -1,
+      "max": 1,
+      "child": "色",
+      "picture": "よつば"
     }
   ]
 }

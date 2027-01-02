@@ -12,7 +12,8 @@ function inProgram(unit,q){
  return !unit.idRules?.some(rule=>String(q.id).includes(rule.contains)&&learningGrade()<rule.minGrade)
 }
 async function loadBook(c){
- const [pages]=await Promise.all([loadJSON(c.guide),loadScript(c.figures)])
+ const [pages]=await Promise.all([loadJSON(c.guide),c.figures&&loadScript(c.figures)])
+ if(!c.figures)defineCards(c.id,pages)
  if(!diagrams.has(c.id))throw Error(c.id)
  bookPages.set(c.id,pages)
 }
@@ -55,17 +56,33 @@ function classPage(){
  updateFigure()
  if(learner.voice.auto)readBook()
 }
+// Each frame contains a picture key or text, a finding, and optional narration.
+function defineCards(id,pages){
+ defineFigures(id,Object.fromEntries(pages.map(p=>[p.id,n=>{
+  const [art,finding]=p.frames[n]
+  return [{cards:Array.isArray(art)?art:[art]},finding]
+ }])))
+}
+function renderCards(cards){
+ return '<div class="demoCards" data-size="'+cards.length+'">'+cards.map(item=>{
+  const visual=MEDIA[item]||colors[item]||shapes[item]
+  return '<div class="demoCell">'+(visual?mediaImage(item):'<span class="'+(String(item).length>7?'long':'')+'">'+esc(item)+'</span>')+'</div>'
+ }).join('')+'</div>'
+}
 function updateFigure(){
  const {c,pages,index,n}=book,p=pages[index]
  const [body,finding]=diagrams.get(c.id)[p.id](n)
- el('illustration').innerHTML=figure(body)
+ el('illustration').innerHTML=body.cards?renderCards(body.cards):figure(body)
  el('finding').textContent=finding
  app.querySelector('[data-do="explore:-1"]').disabled=n<=p.min
  app.querySelector('[data-do="explore:1"]').disabled=n>=p.max
 }
 function readBook(){
  const page=book.pages[book.index]
- const text=(page.voice||page.intro+' '+page.note).replace(/mm|cm|km|dL|mL|L|m/g,u=>unitNames[u])
+ const frame=page.frames?.[book.n]
+ if(frame?.[3]==='en')return speak(frame[2],'en',()=>{if(el('voiceHint'))el('voiceHint').textContent='おとが でません。'})
+ const spoken=frame?(frame[2]||frame[1]):''
+ const text=(page.voice||page.intro+' '+page.note+'。').concat(spoken).replace(/mm|cm|km|dL|mL|L|m/g,u=>unitNames[u])
  speak(text,'ja',()=>{if(el('voiceHint'))el('voiceHint').textContent='おとが でません。'})
 }
 function bookAction(name,a){
@@ -74,7 +91,12 @@ function bookAction(name,a){
  if(name==='explore'){
   stopVoice()
   book.n=Math.max(p.min,Math.min(p.max,book.n+Number(a)))
-  return updateFigure()
+  updateFigure()
+  if(learner.voice.auto&&p.frames){
+   const f=p.frames[book.n]
+   speak(f[2]||f[1],f[3]||'ja')
+  }
+  return
  }
  const index=book.index+Number(a)
  if(index===book.pages.length){

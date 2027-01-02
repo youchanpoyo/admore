@@ -38,7 +38,10 @@ def create():
             scripts.append(include(folder+'/drill.js'))
             if (ROOT / folder / 'guide.json').exists():
                 unit['guide'] = include(folder+'/guide.json')
-                unit['figures'] = include(folder+'/figures.js')
+                if (ROOT / folder / 'figures.js').exists():
+                    unit['figures'] = include(folder+'/figures.js')
+                else:
+                    unit['figures'] = None
             units[key] = dict(unit, subject=group['subject'], scripts=scripts)
     for index in sorted(ROOT.glob('assets/*/sources.json')):
         credits.append(include(index.relative_to(ROOT).as_posix()))
