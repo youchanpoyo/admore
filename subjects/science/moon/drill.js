@@ -1,3 +1,6 @@
+// Keep the old wording for dated reports. Earth's orbital viewpoint is not a grade 6 drill.
+const oldOrbit='月が地球のまわりを回る運動は？'
+unitsById.get('moon').archive=[{id:'月が光るわけ-0-'+oldOrbit,title:oldOrbit,answer:'公転',retired:true}]
 defineDrill('moon',()=>{
  const topics=[
  [
@@ -16,8 +19,8 @@ defineDrill('moon',()=>{
     "29.5日"
    ],
    [
-    "月が地球のまわりを回る運動は？",
-    "公転"
+    "月の明るい側と暗い側、太陽があるのはどちら？",
+    "明るい側"
    ],
    [
     "月の表面にある丸いくぼみは？",
@@ -53,6 +56,7 @@ defineDrill('moon',()=>{
 ]
  return topics.flatMap(([group,rows])=>[0].flatMap(i=>rows.map(pair=>{
   const title=pair[i],answer=pair[1-i]
-  return pick(group+'-'+i+'-'+pair[0],group,title,title+'。あうのは どれ？',answer,rows.map(row=>row[1-i]),{guide:'あうのは どれ？'})
+  if(answer==='明るい側')return pick('side',group,title,title,answer,['明るい側','暗い側'])
+  return pick(group+'-'+i+'-'+pair[0],group,title,title,answer,rows.map(row=>row[1-i]).filter(x=>x!=='明るい側'),{guide:'あうのは どれ？'})
  })))
 })

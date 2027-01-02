@@ -24,7 +24,7 @@ Object.assign(grades,{
 function bankFor(c){
  if(bankCache?.id!==c.id||bankCache.grade!==learningGrade()){
   const full=c.build(),items=full.filter(q=>inProgram(c,q))
-  bankCache={id:c.id,grade:learningGrade(),items,groups:[...new Set(items.map(q=>q.group))],by:new Map(full.map(q=>[q.id,q]))}
+  bankCache={id:c.id,grade:learningGrade(),items,steps:pathFor(c,items,learningGrade()),groups:[...new Set(items.map(q=>q.group))],by:new Map(full.concat(c.archive||[]).map(q=>[q.id,q]))}
  }
  return bankCache
 }
@@ -32,22 +32,29 @@ function changeLesson(id){
  lesson=lessonOf(id)
  const p=learner,set=p.settings
  kukuClock=set.kuku||(set.kuku={limit:little()?0:10,circle:6,cross:12,sound:true,total:405,timed:false})
- if(!set[id]){
-  const groups=bankFor(lesson).groups
-  const level=stage(p).level
-  const index=lesson.graded?Math.max(level-1,0):id==='english'&&level<=0?groups.indexOf('えいごを きこう'):['add','sub'].includes(id)&&level>=2?groups.indexOf(level===2?'2けた':'3けた'):0
-  const initial=little()&&lesson.min<=0?'auto':lesson.mixed?'*':null
-  set[id]={range:initial||groups[index],test:false,random:1,limit:0,total:0,count:10,difficulty:0,circle:7,cross:18}
- }
+ if(!set[id])set[id]={test:false,random:1,limit:0,total:0,count:10,difficulty:0,circle:7,cross:18}
  settings=set[id]
- if(little()&&lesson.min<=0)preschoolSettings(lesson,settings,bankFor(lesson).groups)
- if(id!=='kuku'&&settings.range!=='auto'&&settings.range!=='*'&&!bankFor(lesson).groups.includes(settings.range))settings.range=bankFor(lesson).groups[0]
  stats=p.log.subjects[id]||(p.log.subjects[id]=blankRecord())
+ if(id!=='kuku'){
+  const bank=bankFor(lesson),auto=little()&&lesson.min<=0
+  if(auto)preschoolSettings(lesson,settings,bank.groups)
+  // Old default ranges mixed all levels. Start once on the introductory step.
+  // Custom ranges, timers and question counts remain available.
+  const initial=auto?'auto':bank.steps[0]?.key||bank.groups[0]
+  const valid=settings.range==='*'||(auto&&settings.range==='auto')||stepFor(bank,settings.range)||bank.groups.includes(settings.range)
+  if(!settings.staged||!valid){
+   if(settings.range&&!settings.staged)settings.previousRange=settings.range
+   settings.range=initial
+   settings.staged=true
+  }
+ }
  order=settings.random||0;exam=!!settings.test
 }
 function questionSet(row=0){
  if(lesson.id==='kuku')return all.filter(id=>!row||Math.floor(id/10)===row)
- if(settings.range==='auto'&&little())return preschoolItems(lesson,bankFor(lesson).items,learningGrade()).map(q=>q.id)
+ const bank=bankFor(lesson),stage=stepFor(bank,settings.range)
+ if(stage)return stage.items.map(q=>q.id)
+ if(settings.range==='auto'&&little())return juniorStage(bank).items.map(q=>q.id)
  return bankFor(lesson).items.filter(q=>settings.range==='auto'||settings.range==='*'||q.group===settings.range).map(q=>q.id)
 }
 function label(c){return c.id==='kuku'?'9 × 9（'+t('くく')+'）':t(c.name)}
@@ -107,20 +114,16 @@ function selector(hint=true){
 }
 function modeLabel(){return lesson.id==='kuku'?t('くく'):label(lesson)}
 function rangeName(range){
- return range==='auto'?'おまかせ':range==='*'?'ぜんぶ':esc(range)
+ return range==='auto'?'おまかせ':range==='*'?'ぜんぶ':esc(String(range).replace(/^@/,''))
 }
 function lessonSetup(){
  const bank=bankFor(lesson),n=questionSet().length
  const teach=bookAvailable(lesson)?action('teach:'+lesson.id,'えで まなぶ','link'):''
  const counts=[5,10,20,30,50,100].filter(k=>k<n).map(k=>[k,k+'もん'])
- const groups=bank.groups.map((g,i)=>[i,g])
- const automatic=little()&&lesson.min<=0
- if(automatic)groups.unshift([-2,'おまかせ'])
- const scope=settings.range==='auto'&&automatic?-2:bank.groups.indexOf(settings.range)
- const range=bank.groups.length>1?'<label>はんい'+optionList('scope',[...groups,[-1,'ぜんぶ']],scope,'はんい')+'</label>':''
+ const range=chooseScope(bank)
  const size=optionList('count',[...counts,[0,'ぜんぶ '+n+'もん']],settings.count>=n?0:settings.count,'もんだいすう')
- const first=bank.items.find(q=>q.group===settings.range)||bank.items[0]
- const choice=!first.grid&&['image','text'].includes(first.kind)
+ const first=bank.by.get(questionSet()[0])
+ const choice=!first.grid&&!first.optionUnit&&first.pool&&new Set(first.pool).size>=4&&!stepFor(bank,settings.range)?.choices
  const difficulty=choice?'<label>えらぶ かず'+optionList('difficulty',[[0,'おまかせ'],[2,'2つ'],[3,'3つ'],[4,'4つ']],settings.difficulty,'えらぶかず')+'</label>':''
  const hearing=lesson.listen?'<label class="checkRow"><input type="checkbox" id="listen" '+(settings.listen?'checked':'')+'>きいて とく</label>':''
  const hint=exam?settings.total?time(settings.total*1000,false):'せいげんなし':settings.limit?'1もん '+settings.limit+'びょう':'せいげんなし'
@@ -130,7 +133,8 @@ function lessonSetup(){
 }
 function saveClock(){save()}
 function choose(){
- const rows=digits.map(i=>action('row:'+i,i+'<small>の'+t('だん')+'</small>','cell')).join('')
+ const next=kukuSuggestion()
+ const rows=digits.map(i=>action('row:'+i,i+'<small>の'+t('だん')+'</small>'+(next===i?'<small class="recommended">おすすめ</small>':''),'cell')).join('')
  const orders=tabs('order',modes(),order,'もんだいの じゅんばん')
  const full=action('row:0','ぜんぶ　81'+t('もん'),'primary')
  const hint=exam?paceText():kukuClock.limit?'1もん '+kukuClock.limit+'びょう':'せいげんなし'
@@ -191,7 +195,10 @@ app.addEventListener('change',e=>{
  if(a.id==='retryChoice'&&screen==='clockSetup'){settings.retry=a.checked;save()}
  if(screen==='classroom'&&a.id==='chapter')return setPage(+a.value)
  if(screen==='lesson'){
-  if(a.id==='scope')settings.range=a.value==='-2'?'auto':bankFor(lesson).groups[+a.value]||'*'
+  if(a.id==='scope'){
+   const bank=bankFor(lesson)
+   settings.range=a.value==='-2'?'auto':stepFor(bank,a.value)?.key||bank.groups[+a.value]||'*'
+  }
   if(a.id==='difficulty'||a.id==='count')settings[a.id]=+a.value
   if(a.id==='listen')settings.listen=a.checked
   save();lessonSetup()
@@ -223,6 +230,13 @@ function finish(){
  const r=round
  const {ids,row,random,review,miss,elapsed,test,weak,timedOut,times,mode,limitMs,little,level,listen,range}=r
  report={lesson:lesson.id,ids,row,random,review,miss,test,weak,timedOut,times,mode,limitMs,little,level,listen,range,ms:Math.floor(elapsed),when:Date.now()}
+ if(!r.review&&!test&&!weak&&r.range==='auto'&&r.little&&!r.kuku){
+  const sequence=juniorStage(bankFor(lesson))
+  if(miss.length*5<=ids.length&&sequence.hasNext){
+   const progress=stats.junior??={}
+   progress[learningGrade()]=sequence.index+1
+  }
+ }
  clean()
  if(r.batch){
   const cycles=stats.cycles??={}
@@ -319,9 +333,11 @@ function result(){
  const total=canRepeat&&lesson.id!=='kuku'?(settings.count?questionSet().length:0):0
  const next=Math.min(settings.count||total,total)
  const more=next&&next<total
- const buttons=!canRepeat?'':(more?action('nextBatch','つぎの '+next+'もん'+icon('right'),'primary'):'')+
+ const upcoming=canRepeat?nextStep(r):null
+ const advance=upcoming?action('advance','つぎへ　'+esc(upcoming.name)+icon('right'),correct*5>=n*4?'primary':'secondary'):''
+ const buttons=!canRepeat?'':(correct*5>=n*4?advance:'')+(more?action('nextBatch','つぎの '+next+'もん'+icon('right'),'primary'):'')+
   (wrong?action('retry','ばつの '+wrong+t('もん')+' をやる',more?'secondary':'primary'):'')+
-  action('again',icon('again')+(more?'おなじ もんだい':'もういちど'),wrong||more?'secondary':'primary')
+  action('again',icon('again')+(more?'おなじ もんだい':'もういちど'),wrong||more||advance?'secondary':'primary')+(correct*5<n*4?advance:'')
  const detail='<details id="answersLog" class="panel"><summary>1もんずつの きろく</summary></details>'
  const showAnswers=()=>{
   const missed=new Set(r.miss),late=new Set(r.timedOut)
@@ -374,7 +390,7 @@ function historyScreen(){
  const summary=whenFilter?'<div class="panel">'+Object.entries(log.days[whenFilter].lessons).map(([id,n])=>label(lessonOf(id))+' '+n+'かい').join(' ／ ')+'</div>':''
  const quick=admin?'':catalog.filter(c=>canDrill(c.id)&&learner.log.subjects[c.id]).map(c=>{
   const scores=learner.log.subjects[c.id].totals
-  const n=Object.entries(scores).filter(([id,[ok,total]])=>ok<total&&inProgram(c,{id})).length
+  const n=Object.entries(scores).filter(([id,[ok,total]])=>ok<total&&!c.archive?.some(q=>q.id===id)&&inProgram(c,{id})).length
   if(!n&&c.id!=='kuku')return ''
   return action('weakCourse:'+c.id,label(c)+' ・ にがて '+n+'もん'+icon('right'),'weakLink secondary')
  }).join('')
@@ -552,6 +568,13 @@ function performAction(value){
  if(name==='weakStart'||name==='row'||name==='run')remember()
  if(name==='weakStart')return start(0,+a,weakIds(),exam,true)
  if(name==='row'||name==='run')return start(+a||0,order)
+ if(name==='advance'&&screen==='result'&&!admin&&canDrill(lesson.id)){
+  const target=nextStep(report)
+  if(!target)return
+  settings.range=target.key
+  save()
+  return start(0,order,null,false)
+ }
  if(name==='nextBatch'&&screen==='result'&&canDrill(lesson.id)&&!admin)return start(0,order)
  if(name==='again'){
   if(!allowed(report.lesson))return goBack()

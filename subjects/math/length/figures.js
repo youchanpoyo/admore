@@ -14,7 +14,7 @@
  }
  function ruler(from,to,cm,label){
   const dx=264/(cm*10),left=38+from*dx,right=38+to*dx
-  const marks=seq(cm*10+1).map(i=>{
+  const marks=seq(cm*10+1).filter(i=>cm<=3||i%10===0).map(i=>{
    const x=38+i*dx
    return `<path d="M${x} 82v${i%10===0?32:i%5===0?23:14}" stroke="${ink}" stroke-width="${i%10===0?2:1}"/>`+
     (i%10===0?caption(x,134,i/10,i===0?red:ink,17):'')

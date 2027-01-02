@@ -17,7 +17,7 @@ def create():
             paths[path] = hashlib.sha256(file.read_bytes()).hexdigest()[:16]
         return path
 
-    for path in ['study.css','base.js','catalog.js','family.js','preschool.js','quiz.js','screens.js',
+    for path in ['study.css','base.js','pathways.js','catalog.js','family.js','preschool.js','quiz.js','screens.js',
                  'classroom.js','classroom.css','icon-192.png','icon-512.png','icon.svg',
                  'SOURCES.md','CC-BY-4.0.txt','TWEMOJI-MIT.txt','UNIDIC-BSD.txt','manifest.webmanifest']:
         include(path)
@@ -35,6 +35,8 @@ def create():
             folder = index.parent.relative_to(ROOT).as_posix()+'/'+key
             scripts = [include('shared/'+name+'.js') for name in unit.pop('shared',[])]
             scripts += [include(folder+'/'+name+'.js') for name in unit.pop('local',[])]
+            if (index.parent/'steps.js').is_file():
+                scripts.append(include((index.parent/'steps.js').relative_to(ROOT).as_posix()))
             scripts.append(include(folder+'/drill.js'))
             if (ROOT / folder / 'guide.json').exists():
                 unit['guide'] = include(folder+'/guide.json')

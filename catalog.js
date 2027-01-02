@@ -109,3 +109,9 @@ let CREDITS
 async function loadCredits(){
  CREDITS=(await Promise.all(RELEASE.credits.map(loadJSON))).flatMap(group=>Object.values(group).map(row=>row.slice(1)))
 }
+
+// Keep the numeric solution and stable ID for history and validation.
+function asChoices(q,values){
+ const pool=[...new Set([q.answer,...values.map(String)])]
+ return {...q,kind:'text',pool,optionUnit:q.unit,answerSay:spokenAnswer(q)}
+}

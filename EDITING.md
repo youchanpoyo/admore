@@ -61,3 +61,9 @@ prepare.py は Python 標準ライブラリだけで動きます。教材の目�
 - `guide.json` の各ページには永続的な `id` と対象の `grade` を指定します。文章や写真のカードには `frames`、図を動かすときは同じフォルダの `figures.js` を使います。図の座標は340×164です。授業の表示時に必要な共通ファイルは `lessonScripts` に含めます。
 - `drill.js` では後の学年で加える問題だけに `grade` を指定できます。図を読む問題は `draw` にSVGの中身を返す関数を渡し、履歴で問題を特定できるよう `record` を設定します。分数の四則演算には `shared/fraction.js` の `fractionProblem` を使えます。
 - `node tests/school.cjs` で授業の収録範囲と計算を検査します。画面で授業から1問目の正解まで確認する例は `python3 tests/stage.py 6 circle` です。
+
+## ステップの設定
+
+- 問題の追加・変更は各単元の drill.js で行い、学年の下限は問題の grade に指定します。既出の問題 ID は変えず、履歴だけに残す場合は moon の archive を参照してください。
+- 教科内の順序はその教科の steps.js にまとめます。bySkill は問題を判定して段階別に分け、concepts はテーマ別の選択から総合問題へ進めます。独自の分類には step(表示名, 問題の配列, 選択肢数) の配列を返します。pathways.js は教科共通部分です。導入時に問題を複製せず同じ ID で履歴を集計します。
+- node tests/pathways.cjs で各学年の出題可能な問題がステップに含まれるかを確認します。python3 tests/steps.py は小2の段階移動・再起動・換算・小画面表示を検査します。

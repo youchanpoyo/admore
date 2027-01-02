@@ -9,6 +9,6 @@ defineDrill('money',()=>{
    }
   }
  }
- for(const pay of [100,500,1000,5000])for(let cost=10;cost<pay;cost+=pay<1000?5:25)out.push(num(pay+'c'+cost,'おつり',cost+'えんの ものに '+pay+'えん。おつりは？',numberVoice(cost)+'えんのものに'+numberVoice(pay)+'えん。おつりは？',pay-cost,{unit:'えん',grade:pay===100?1:2,calc:['−',pay,cost]}))
+ for(const pay of [100,500,1000,5000])for(let cost=10;cost<pay;cost+=pay<1000?5:25)out.push(num(pay+'c'+cost,'おつり',cost+'えんの ものに '+pay+'えん。おつりは？',numberVoice(cost)+'えんのものに'+numberVoice(pay)+'えん。おつりは？',pay-cost,{unit:'えん',grade:pay===100&&cost%10===0?1:pay<=100||pay===500&&cost%100===0?2:3,calc:['−',pay,cost]}))
  return out
 })

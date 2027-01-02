@@ -90,6 +90,8 @@ function paintedShape([hue,shape]){
  return '<svg class="shape" viewBox="0 0 100 100" role="img" aria-label="'+esc(hue+'の '+shape)+'"><path fill="'+colors[hue]+'" d="'+shapes[shape]+'"/></svg>'
 }
 function displayChoice(q,s){
+ if(q.optionUnit==='ぷん'||q.optionUnit==='ふん')return esc(s)+' '+([0,1,3,4,6,8].includes(+s%10)?'ぷん':'ふん')
+ if(q.optionUnit)return esc(s)+' '+esc(q.optionUnit)
  if(q.paint)return paintedShape(q.paint[s])
  if(q.kind==='image')return mediaImage(s)
  if(q.art==='map'){
@@ -115,7 +117,10 @@ function start(row,random,review=null,test=exam,weak=false,previous=null,retry=f
  const limitMs=test?(isKuku?testLimit(ids.length):settings.total*1000):settings.limit*1000
  const isReview=previous?retry||!!previous.review:!!review
  const range=previous?.range??(isKuku?(row?row+'のだん':'ぜんぶ'):settings.range)
- round={lesson:lesson.id,batch,by,ids,row,random,test,weak,range,review:isReview,index:0,miss:[],timedOut:[],typed:'',elapsed:0,phase:'answer',mode:test&&limitMs?'total':'none',limitMs,times:[],little:stage(learner).level<=0,kuku:isKuku,level:previous?.level??(settings.difficulty||0),listen:previous?.listen??!!settings.listen}
+ const planned=range==='auto'&&little()?juniorStage(bank):stepFor(bank,range)
+ const defaultCount=range==='auto'?settings.difficulty||planned?.choices:planned?.choices||settings.difficulty
+ const choiceCount=previous?.level??(defaultCount||0)
+ round={lesson:lesson.id,batch,by,ids,row,random,test,weak,range,review:isReview,index:0,miss:[],timedOut:[],typed:'',elapsed:0,phase:'answer',mode:test&&limitMs?'total':'none',limitMs,times:[],little:stage(learner).level<=0,kuku:isKuku,level:choiceCount,listen:previous?.listen??!!settings.listen}
  screen='practice'
  const keys=[...digits,0].map(n=>action('digit:'+n,n,'key'))
  if(test){
@@ -211,7 +216,7 @@ function renderPrompt(r){
   controls.innerHTML='<div class="tiles">'+r.tiles.map((x,i)=>action('tile:'+i,x,'key')).join('')+'</div><div class="row">'+action('undo','けす','secondary')+submit+'</div>'
   updateFields()
  }else{
-  r.choices=q.grid||choiceSet(q,r.level||(learningGrade()<0?2:4))
+  r.choices=q.grid||choiceSet(q,q.optionUnit?4:r.level||(learningGrade()<0?2:4))
   controls.className='answers '+(q.grid?'spatial ':'')+(q.kind==='image'?'pictures ':'')+'choices'+r.choices.length
   controls.innerHTML=r.choices.map((x,i)=>action('pickAnswer:'+i,displayChoice(q,x),'key choiceKey',q.kind==='image'?String(i+1):'')).join('')
  }

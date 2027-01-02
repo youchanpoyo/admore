@@ -1,11 +1,20 @@
 defineDrill('measure',()=>{
  const out=[]
- for(let n=1;n<=100;n++){
- const a=Math.floor(n/10),b=n%10
- out.push(num('r'+n,'ものさし','あおい せんは なんmm？','あおい せんは なんみりめーとる？',n,{unit:'mm',draw:()=>measureRuler(n),explain:a+' cm '+b+' mm',record:'ものさし '+a+' cm '+b+' mm'}))
+ for(const cm of [true,false])for(let n=1;n<=(cm?10:100);n++){
+  const unit=cm?'cm':'mm',unitName=unitNames[unit]
+  const origin=cm?0:Math.floor((n-1)/10)*10
+  const q=num((cm?'cm':'r')+n,'ものさし','あおい せんは なん '+unit+'？','あおい せんは なん'+unitName+'？',n,{
+   unit,draw:()=>measureRuler(n,unit),record:'ものさし '+n+' '+unit,
+   explain:origin+' から '+(n-origin)+' めもりで '+n+' '+unit,step:cm?0:origin?4:2})
+  out.push(asChoices(q,seq(10,origin+1)))
  }
- for(let n=1;n<=10;n++){
- for(const ml of [false,true])out.push(num('v'+n+ml,'ます',ml?'みずは なんmL？':'みずは なんdL？',ml?'みずは なんみりりっとる？':'みずは なんでしりっとる？',ml?100*n:n,{draw:()=>measureCup(n),unit:ml?'mL':'dL',explain:n+' dL ＝ '+100*n+' mL',record:'ます '+n+' dL → '+(ml?'mL':'dL')}))
+ for(let n=1;n<=10;n++)for(const type of ['dL','mL','change']){
+  const ml=type!=='dL',unit=ml?'mL':'dL'
+  const q=num(type==='mL'?'ml'+n:'v'+n+ml,'ます','みずは なん '+unit+'？','みずは なん'+unitNames[unit]+'？',ml?100*n:n,{
+   draw:()=>measureCup(n,type==='mL'),unit,step:type==='dL'?1:type==='mL'?3:5,
+   explain:type==='change'?n+' dL ＝ '+100*n+' mL':'ひとめもりは '+(ml?'100 mL':'1 dL'),
+   record:'ます '+n+' dL → '+unit,guide:type==='change'?'1 dL は 100 mL':''})
+  out.push(asChoices(q,seq(10,1).map(i=>ml?100*i:i)))
  }
  return out
 })

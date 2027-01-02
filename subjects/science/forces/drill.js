@@ -45,7 +45,7 @@ defineDrill('forces',()=>{
     "回路"
    ],
    [
-    "電気を よく 通すのは 紙・木・ゴム・どう線の どれ？",
+    "電気を よく 通す 金ぞくの 線は？",
     "どう線"
    ]
   ]
@@ -53,6 +53,7 @@ defineDrill('forces',()=>{
 ]
  return topics.flatMap(([group,rows])=>[0].flatMap(i=>rows.map(pair=>{
   const title=pair[i],answer=pair[1-i]
-  return pick(group+'-'+i+'-'+pair[0],group,title,title+'。あうのは どれ？',answer,rows.map(row=>row[1-i]),{guide:'あうのは どれ？'})
+  const original=answer==='どう線'?'電気を よく 通すのは 紙・木・ゴム・どう線の どれ？':title
+  return pick(group+'-'+i+'-'+original,group,title,title+'。あうのは どれ？',answer,rows.map(row=>row[1-i]),{guide:'あうのは どれ？'})
  })))
 })

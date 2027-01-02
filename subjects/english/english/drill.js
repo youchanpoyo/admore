@@ -9,7 +9,7 @@ defineDrill('english',()=>{
  for(const [word,key] of english){
   const pool=english.filter(row=>!!colors[row[1]]===!!colors[key])
   items.push(pick('hear'+word,'えいごを きこう','どの え？',word,key,pool.map(r=>r[1]),{kind:'image',listen:true,lang:'en',fallback:word+'（'+key+'）'}))
-  items.push(pick('see'+word,'えいたんご','えいごでは？','えいごでは なんという？',word,pool.map(r=>r[0]),{art:key,answerLang:'en'}))
+  items.push(pick('see'+word,'えいたんご','えいごでは？','えいごでは なんという？',word,pool.map(r=>r[0]),{art:key,answerLang:'en',grade:5}))
  }
- return items.concat(arrange('cat dog sun book fish star milk hand cake red blue moon apple tiger bus lion car pen egg tree',undefined,true))
+ return items.concat(arrange('cat dog sun book fish star milk hand cake red blue moon apple tiger bus lion car pen egg tree',undefined,true).map(q=>({...q,grade:5})))
 })

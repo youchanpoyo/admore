@@ -415,3 +415,7 @@ main[data-page="home"] h1{font-size:clamp(20px,6vw,28px)}
  .general{grid-template-rows:minmax(0,1fr)}
  .general .visual>.picture{min-width:0;min-height:0;max-height:50vh}
 }
+.kukuMenu .cell:has(.recommended){background:var(--mint);border-color:var(--accent);flex-wrap:wrap;row-gap:0}
+.kukuMenu .cell .recommended{width:100%;font-size:11px;color:var(--accent)}
+.settingsForm label:has(#scope){min-width:0}
+.settingsForm #scope{max-width:100%;text-overflow:ellipsis}
