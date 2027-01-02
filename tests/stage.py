@@ -24,7 +24,7 @@ with sync_playwright() as pw:
  tap('subject:'+subject);tap('course:'+unit)
  if grade<=0:
   wait("round?.phase==='answer'")
-  assert ev("round.q && round.index===0 && !book && round.ids.length<=5")
+  assert ev("round.q && round.index===0 && !book && round.ids.length===10")
   if os.getenv('SNAPSHOTS'):p.screenshot(path=os.environ['SNAPSHOTS']+'/grade0.png')
  else:
   wait("screen==='classroom'")
@@ -81,19 +81,22 @@ with sync_playwright() as pw:
   tap('home');tap('subject:量')
   assert ev("!quizSelected()")
   tap('quizMode:1')
-  tap('course:'+('fillUp' if grade==0 else 'count'));wait("round?.phase==='answer'")
+  tap('course:'+('digits' if grade==0 else 'count'));wait("round?.phase==='answer'")
   ev("settings.circle=1;settings.cross=1")
-  for i in range(5):
+  for i in range(10):
    wait("round?.phase==='answer' && round.index==="+str(i))
    choice=ev("round.choices.indexOf(round.q.answer)")
    tap('pickAnswer:'+str(choice if i else (choice+1)%ev('round.choices.length')))
   wait("screen==='result'")
-  assert ev("learner.log.history[0].miss.length===1 && report.ids.length===5")
+  assert ev("learner.log.history[0].miss.length===1 && report.ids.length===10")
   tap("retry");wait("round?.phase==='answer'")
   assert ev("round.ids.length===1&&round.id===report.miss[0]")
   tap("pickAnswer:"+str(ev("round.choices.indexOf(round.q.answer)")))
   wait("screen==='result'")
   assert ev("report.review&&!report.miss.length && learner.log.history.length===2")
+  tap('nextBatch');wait("round?.phase==='answer'")
+  assert ev("round.ids.length===10&&round.ids.every(x=>!learner.log.history[1].ids.includes(x))")
+  tap('pause');tap('quit')
   print('direct quiz, setup, picture lesson, record and retry OK',len(ids))
  print('build',ev('build'),'grade',grade,'unit',unit,'OK')
  assert not errors,errors

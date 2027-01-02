@@ -54,11 +54,24 @@ const shapes={まる:'M50 7a43 43 0 1 0 0 86a43 43 0 1 0 0-86',さんかく:'M50
 function picturePairs(names,topic=''){
  return [false,true].flatMap(reverse=>names.map(name=>{
   const title=reverse?'これは なに？':name
-  const related=(a,b)=>a==='くるま'&&['ぱとかー','しょうぼうしゃ','きゅうきゅうしゃ','たくしー','とらっく','ばす','とらくたー'].includes(b)||
-   a==='でんしゃ'&&['しんかんせん','きかんしゃ'].includes(b)||a==='ふね'&&b==='かぬー'||a==='くま'&&b==='ぱんだ'
+  const related=(a,b)=>a==='くるま'&&['ぱとかー','しょうぼうしゃ','きゅうきゅうしゃ','たくしー','とらっく','ばす','とらくたー','くれーんしゃ','しょべるかー','ぶるどーざー','みきさーしゃ','ごみしゅうしゅうしゃ'].includes(b)||
+   a==='でんしゃ'&&['しんかんせん','きかんしゃ'].includes(b)||a==='ふね'&&['かぬー','よっと','せんすいかん'].includes(b)||
+   a==='くま'&&['ぱんだ','しろくま'].includes(b)||a==='ぱんだ'&&b==='れっさーぱんだ'||a==='えんぴつ'&&b==='いろえんぴつ'
   const pool=names.filter(x=>!related(name,x)&&!related(x,name))
   return pick((reverse?'name:':'pic:')+name,topic+(reverse?'なまえ':'えらぶ'),title,reverse?title:name+' は どれ？',name,pool,reverse?{art:name}:{kind:'image',guide:'どれかな？'})
- }))
+ })).concat(findPair(names))
+}
+// One subject occurs twice. Every alternative appears, so the distractors are meaningful.
+function findPair(names){
+ return names.map((answer,i)=>{
+  const pool=seq(4).map(n=>names[(i+n)%names.length])
+  const line=pool.slice()
+  line.splice(2+i%3,0,answer)
+  const offset=(i*3)%line.length
+  const row=line.slice(offset).concat(line.slice(0,offset))
+  return pick('twice:'+answer,'ふたつ さがす','ふたつ あるのは？','おなじ えが ふたつ あるのは どれかな？',answer,pool,
+   {kind:'image',row,record:row.join('・'),explain:answer+' が ふたつ'})
+ })
 }
 
 const assetURL=path=>'./'+path+'?v='+RELEASE.files[path]

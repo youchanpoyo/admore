@@ -4,7 +4,7 @@ function script(file,ctx){
 }
 function load(id){
  const ctx=vm.createContext({console,document:{querySelector:()=>({addEventListener(){}})}})
- for(const src of ['release','catalog','base','family','quiz','classroom'])script(src+'.js',ctx)
+ for(const src of ['release','catalog','base','family','preschool','quiz','classroom'])script(src+'.js',ctx)
  const units=vm.runInContext('catalog',ctx).filter(c=>!id||c.id===id)
  if(!units.length)throw Error('Unknown unit '+id)
  const files=new Set()

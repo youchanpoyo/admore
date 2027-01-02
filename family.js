@@ -104,7 +104,7 @@ function activate(p){
  bankCache=null
  changeLesson('kuku')
 }
-function face(p){return '<span class="avatar" style="background:'+themes[p.color]+'22;border-color:'+themes[p.color]+'"><img alt="" src="'+MEDIA[avatars[p.avatar]]+'"></span>'}
+function face(p){return '<span class="avatar" style="background:'+themes[p.color]+'22;border-color:'+themes[p.color]+'"><img alt="" src="'+(MEDIA['icon:'+avatars[p.avatar]]||MEDIA[avatars[p.avatar]])+'"></span>'}
 function card(p,command){
  return action(command,face(p)+'<b>'+esc(p.name)+'</b><small>'+gradeLabel(p)+'</small>'+(registry.last===p.id?'<small class="last">まえに つかったよ</small>':''),'profileCard')
 }
@@ -183,7 +183,7 @@ function editProfile(p){
  '<label>名前</label><div class="row"><b id="newName"></b>'+action('kana:erase','ひとつ消す','link')+'</div><details '+(p?'':'open')+'><summary>ひらがな入力</summary><div class="kanaPad">'+[...cells].map(c=>action('kana:'+c,c,'choice')).join('')+'</div></details>'+
  '<h2>生年月日</h2><div class="birth">'+rangeSelect('birthY',y-110,y,yr,'年',true)+'年'+rangeSelect('birthM',1,12,m,'月')+'月'+rangeSelect('birthD',1,31,d,'日')+'日</div><div id="ageNote"></div>'+
  '<label for="level">学習レベル</label>'+optionList('level',[['auto','自動（実年齢・学年）'],...levelNames.map((txt,i)=>[i-1,txt])],editor.level,'学習レベル')+
- '<h2>アイコン</h2><div class="avatarGrid">'+avatars.map((a,i)=>action('avatar:'+i,'<img src="'+MEDIA[a]+'" alt="'+a+'">','choice')).join('')+'</div>'+
+ '<h2>アイコン</h2><div class="avatarGrid">'+avatars.map((a,i)=>action('avatar:'+i,'<img src="'+(MEDIA['icon:'+a]||MEDIA[a])+'" alt="'+a+'">','choice')).join('')+'</div>'+
  '<h2>テーマカラー</h2><div class="avatarGrid">'+themes.map((color,i)=>action('color:'+i,'<span style="background:'+color+'">✓</span>','choice',['緑','青','赤','紫','茶','黄緑'][i])).join('')+'</div>'+
  '<p class="sub">ブラウザのデータを削除すると記録は消えます。端末内の暗証番号は誤操作防止用です。</p><p id="editError" role="alert"></p>'+action('saveProfile','保存','primary'),p?'manage':'parent')
  updateDraft()

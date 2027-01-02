@@ -1,7 +1,7 @@
 // Both attributes matter. The other three cards differ in colour, shape, or both.
 function paintedQuiz(english){
- const hues=[['あか','red'],['あお','blue'],['みどり','green'],['きいろ','yellow'],['むらさき','purple'],['ぴんく','pink']]
- const forms=[['まる','circle'],['さんかく','triangle'],['しかく','square'],['ほし','star'],['はーと','heart']]
+ const hues=[['あか','red'],['あお','blue'],['みどり','green'],['きいろ','yellow'],['むらさき','purple'],['ぴんく','pink'],['おれんじ','orange'],['くろ','black'],['ちゃいろ','brown']]
+ const forms=[['まる','circle'],['さんかく','triangle'],['しかく','square'],['ほし','star'],['はーと','heart'],['ろっかくけい','hexagon']]
  return hues.flatMap(([color,enColor],i)=>forms.map(([shape,enShape],j)=>{
   const other=hues[(i+1+j%3)%hues.length][0],second=forms[(j+1+i%3)%forms.length][0]
   const label=color+'の '+shape,word=enColor+' '+enShape

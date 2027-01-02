@@ -17,7 +17,7 @@ def create():
             paths[path] = hashlib.sha256(file.read_bytes()).hexdigest()[:16]
         return path
 
-    for path in ['study.css','base.js','catalog.js','family.js','quiz.js','screens.js',
+    for path in ['study.css','base.js','catalog.js','family.js','preschool.js','quiz.js','screens.js',
                  'classroom.js','classroom.css','icon-192.png','icon-512.png','icon.svg',
                  'SOURCES.md','CC-BY-4.0.txt','TWEMOJI-MIT.txt','UNIDIC-BSD.txt','manifest.webmanifest']:
         include(path)

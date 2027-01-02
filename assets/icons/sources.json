@@ -1,103 +1,4 @@
 {
-  "いぬ": [
-    "1f436.svg",
-    "いぬ",
-    "1f436.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f436.svg"
-  ],
-  "ねこ": [
-    "1f408.svg",
-    "ねこ",
-    "1f408.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f408.svg"
-  ],
-  "にわとり": [
-    "1f413.svg",
-    "にわとり",
-    "1f413.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f413.svg"
-  ],
-  "うし": [
-    "1f404.svg",
-    "うし",
-    "1f404.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f404.svg"
-  ],
-  "うま": [
-    "1f40e.svg",
-    "うま",
-    "1f40e.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f40e.svg"
-  ],
-  "かえる": [
-    "1f438.svg",
-    "かえる",
-    "1f438.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f438.svg"
-  ],
-  "かめ": [
-    "1f422.svg",
-    "かめ",
-    "1f422.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f422.svg"
-  ],
-  "いるか": [
-    "1f42c.svg",
-    "いるか",
-    "1f42c.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f42c.svg"
-  ],
-  "たこ": [
-    "1f419.svg",
-    "たこ",
-    "1f419.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f419.svg"
-  ],
-  "きつね": [
-    "1f98a.svg",
-    "きつね",
-    "1f98a.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f98a.svg"
-  ],
-  "ねずみ": [
-    "1f42d.svg",
-    "ねずみ",
-    "1f42d.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f42d.svg"
-  ],
   "ぱんだのかお": [
     "1f43c.svg",
     "ぱんだのかお",
@@ -106,276 +7,6 @@
     "CC BY 4.0",
     "https://creativecommons.org/licenses/by/4.0/",
     "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f43c.svg"
-  ],
-  "はち": [
-    "1f41d.svg",
-    "はち",
-    "1f41d.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f41d.svg"
-  ],
-  "いちご": [
-    "1f353.svg",
-    "いちご",
-    "1f353.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f353.svg"
-  ],
-  "ばなな": [
-    "1f34c.svg",
-    "ばなな",
-    "1f34c.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f34c.svg"
-  ],
-  "みかん": [
-    "1f34a.svg",
-    "みかん",
-    "1f34a.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f34a.svg"
-  ],
-  "とまと": [
-    "1f345.svg",
-    "とまと",
-    "1f345.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f345.svg"
-  ],
-  "じゃがいも": [
-    "1f954.svg",
-    "じゃがいも",
-    "1f954.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f954.svg"
-  ],
-  "ぶろっこりー": [
-    "1f966.svg",
-    "ぶろっこりー",
-    "1f966.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f966.svg"
-  ],
-  "れもん": [
-    "1f34b.svg",
-    "れもん",
-    "1f34b.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f34b.svg"
-  ],
-  "たまねぎ": [
-    "1f9c5.svg",
-    "たまねぎ",
-    "1f9c5.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f9c5.svg"
-  ],
-  "もも": [
-    "1f351.svg",
-    "もも",
-    "1f351.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f351.svg"
-  ],
-  "ぱいなっぷる": [
-    "1f34d.svg",
-    "ぱいなっぷる",
-    "1f34d.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f34d.svg"
-  ],
-  "はくさい": [
-    "1f96c.svg",
-    "はくさい",
-    "1f96c.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f96c.svg"
-  ],
-  "さくらんぼ": [
-    "1f352.svg",
-    "さくらんぼ",
-    "1f352.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f352.svg"
-  ],
-  "くるま": [
-    "1f697.svg",
-    "くるま",
-    "1f697.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f697.svg"
-  ],
-  "ばす": [
-    "1f68c.svg",
-    "ばす",
-    "1f68c.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f68c.svg"
-  ],
-  "しょうぼうしゃ": [
-    "1f692.svg",
-    "しょうぼうしゃ",
-    "1f692.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f692.svg"
-  ],
-  "ぱとかー": [
-    "1f693.svg",
-    "ぱとかー",
-    "1f693.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f693.svg"
-  ],
-  "きゅうきゅうしゃ": [
-    "1f691.svg",
-    "きゅうきゅうしゃ",
-    "1f691.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f691.svg"
-  ],
-  "じてんしゃ": [
-    "1f6b2.svg",
-    "じてんしゃ",
-    "1f6b2.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f6b2.svg"
-  ],
-  "ばいく": [
-    "1f6f5.svg",
-    "ばいく",
-    "1f6f5.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f6f5.svg"
-  ],
-  "でんしゃ": [
-    "1f683.svg",
-    "でんしゃ",
-    "1f683.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f683.svg"
-  ],
-  "しんかんせん": [
-    "1f685.svg",
-    "しんかんせん",
-    "1f685.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f685.svg"
-  ],
-  "ふね": [
-    "1f6a2.svg",
-    "ふね",
-    "1f6a2.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f6a2.svg"
-  ],
-  "へりこぷたー": [
-    "1f681.svg",
-    "へりこぷたー",
-    "1f681.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f681.svg"
-  ],
-  "ひこうき": [
-    "2708.svg",
-    "ひこうき",
-    "2708.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/2708.svg"
-  ],
-  "ろけっと": [
-    "1f680.svg",
-    "ろけっと",
-    "1f680.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f680.svg"
-  ],
-  "たくしー": [
-    "1f695.svg",
-    "たくしー",
-    "1f695.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f695.svg"
-  ],
-  "とらっく": [
-    "1f69a.svg",
-    "とらっく",
-    "1f69a.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f69a.svg"
-  ],
-  "とらくたー": [
-    "1f69c.svg",
-    "とらくたー",
-    "1f69c.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f69c.svg"
-  ],
-  "きかんしゃ": [
-    "1f682.svg",
-    "きかんしゃ",
-    "1f682.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f682.svg"
   ],
   "ちかてつ": [
     "1f687.svg",
@@ -386,51 +17,6 @@
     "https://creativecommons.org/licenses/by/4.0/",
     "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f687.svg"
   ],
-  "きっくぼーど": [
-    "1f6f4.svg",
-    "きっくぼーど",
-    "1f6f4.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f6f4.svg"
-  ],
-  "かぬー": [
-    "1f6f6.svg",
-    "かぬー",
-    "1f6f6.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f6f6.svg"
-  ],
-  "はぶらし": [
-    "1faa5.svg",
-    "はぶらし",
-    "1faa5.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1faa5.svg"
-  ],
-  "はさみ": [
-    "2702.svg",
-    "はさみ",
-    "2702.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/2702.svg"
-  ],
-  "すぷーん": [
-    "1f944.svg",
-    "すぷーん",
-    "1f944.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f944.svg"
-  ],
   "ふぉーくとないふ": [
     "1f374.svg",
     "ふぉーくとないふ",
@@ -439,213 +25,6 @@
     "CC BY 4.0",
     "https://creativecommons.org/licenses/by/4.0/",
     "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f374.svg"
-  ],
-  "かさ": [
-    "2602.svg",
-    "かさ",
-    "2602.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/2602.svg"
-  ],
-  "めざましどけい": [
-    "23f0.svg",
-    "めざましどけい",
-    "23f0.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/23f0.svg"
-  ],
-  "くつ": [
-    "1f45f.svg",
-    "くつ",
-    "1f45f.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f45f.svg"
-  ],
-  "めがね": [
-    "1f453.svg",
-    "めがね",
-    "1f453.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f453.svg"
-  ],
-  "くつした": [
-    "1f9e6.svg",
-    "くつした",
-    "1f9e6.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f9e6.svg"
-  ],
-  "しゃつ": [
-    "1f455.svg",
-    "しゃつ",
-    "1f455.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f455.svg"
-  ],
-  "えんぴつ": [
-    "270f.svg",
-    "えんぴつ",
-    "270f.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/270f.svg"
-  ],
-  "ほん": [
-    "1f4d5.svg",
-    "ほん",
-    "1f4d5.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f4d5.svg"
-  ],
-  "さっかーぼーる": [
-    "26bd.svg",
-    "さっかーぼーる",
-    "26bd.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/26bd.svg"
-  ],
-  "かぎ": [
-    "1f511.svg",
-    "かぎ",
-    "1f511.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f511.svg"
-  ],
-  "かめら": [
-    "1f4f7.svg",
-    "かめら",
-    "1f4f7.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f4f7.svg"
-  ],
-  "でんわ": [
-    "1f4de.svg",
-    "でんわ",
-    "1f4de.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f4de.svg"
-  ],
-  "せっけん": [
-    "1f9fc.svg",
-    "せっけん",
-    "1f9fc.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f9fc.svg"
-  ],
-  "いす": [
-    "1fa91.svg",
-    "いす",
-    "1fa91.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1fa91.svg"
-  ],
-  "といれ": [
-    "1f6bd.svg",
-    "といれ",
-    "1f6bd.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f6bd.svg"
-  ],
-  "おふろ": [
-    "1f6c1.svg",
-    "おふろ",
-    "1f6c1.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f6c1.svg"
-  ],
-  "ほうき": [
-    "1f9f9.svg",
-    "ほうき",
-    "1f9f9.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f9f9.svg"
-  ],
-  "べっど": [
-    "1f6cf.svg",
-    "べっど",
-    "1f6cf.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f6cf.svg"
-  ],
-  "ぬいぐるみ": [
-    "1f9f8.svg",
-    "ぬいぐるみ",
-    "1f9f8.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f9f8.svg"
-  ],
-  "らんどせる": [
-    "1f392.svg",
-    "らんどせる",
-    "1f392.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f392.svg"
-  ],
-  "けーき": [
-    "1f382.svg",
-    "けーき",
-    "1f382.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f382.svg"
-  ],
-  "ぱん": [
-    "1f35e.svg",
-    "ぱん",
-    "1f35e.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f35e.svg"
-  ],
-  "たまご": [
-    "1f95a.svg",
-    "たまご",
-    "1f95a.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f95a.svg"
   ],
   "こおり": [
     "1f9ca.svg",
@@ -656,24 +35,6 @@
     "https://creativecommons.org/licenses/by/4.0/",
     "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f9ca.svg"
   ],
-  "じゅーす": [
-    "1f9c3.svg",
-    "じゅーす",
-    "1f9c3.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f9c3.svg"
-  ],
-  "たいよう": [
-    "2600.svg",
-    "たいよう",
-    "2600.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/2600.svg"
-  ],
   "ほし": [
     "2b50.svg",
     "ほし",
@@ -682,51 +43,6 @@
     "CC BY 4.0",
     "https://creativecommons.org/licenses/by/4.0/",
     "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/2b50.svg"
-  ],
-  "つき": [
-    "1f319.svg",
-    "つき",
-    "1f319.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f319.svg"
-  ],
-  "き": [
-    "1f333.svg",
-    "き",
-    "1f333.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f333.svg"
-  ],
-  "はな": [
-    "1f338.svg",
-    "はな",
-    "1f338.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f338.svg"
-  ],
-  "いえ": [
-    "1f3e0.svg",
-    "いえ",
-    "1f3e0.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f3e0.svg"
-  ],
-  "がっこう": [
-    "1f3eb.svg",
-    "がっこう",
-    "1f3eb.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f3eb.svg"
   ],
   "はこ": [
     "1f4e6.svg",
@@ -737,51 +53,6 @@
     "https://creativecommons.org/licenses/by/4.0/",
     "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f4e6.svg"
   ],
-  "さかな": [
-    "1f41f.svg",
-    "さかな",
-    "1f41f.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f41f.svg"
-  ],
-  "おにぎり": [
-    "1f359.svg",
-    "おにぎり",
-    "1f359.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f359.svg"
-  ],
-  "て": [
-    "1f590.svg",
-    "て",
-    "1f590.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f590.svg"
-  ],
-  "みるく": [
-    "1f95b.svg",
-    "みるく",
-    "1f95b.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f95b.svg"
-  ],
-  "にじ": [
-    "1f308.svg",
-    "にじ",
-    "1f308.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f308.svg"
-  ],
   "ばいおりん": [
     "1f3bb.svg",
     "ばいおりん",
@@ -790,15 +61,6 @@
     "CC BY 4.0",
     "https://creativecommons.org/licenses/by/4.0/",
     "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f3bb.svg"
-  ],
-  "たいこ": [
-    "1f941.svg",
-    "たいこ",
-    "1f941.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f941.svg"
   ],
   "けんばん": [
     "1f3b9.svg",
@@ -854,33 +116,6 @@
     "https://creativecommons.org/licenses/by/4.0/",
     "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f427.svg"
   ],
-  "ちょう": [
-    "1f98b.svg",
-    "ちょう",
-    "1f98b.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f98b.svg"
-  ],
-  "くじら": [
-    "1f433.svg",
-    "くじら",
-    "1f433.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f433.svg"
-  ],
-  "ひよこ": [
-    "1f425.svg",
-    "ひよこ",
-    "1f425.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f425.svg"
-  ],
   "きょうりゅう": [
     "1f996.svg",
     "きょうりゅう",
@@ -917,78 +152,6 @@
     "https://creativecommons.org/licenses/by/4.0/",
     "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f340.svg"
   ],
-  "さめ": [
-    "1f988.svg",
-    "さめ",
-    "1f988.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f988.svg"
-  ],
-  "かに": [
-    "1f980.svg",
-    "かに",
-    "1f980.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f980.svg"
-  ],
-  "えび": [
-    "1f990.svg",
-    "えび",
-    "1f990.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f990.svg"
-  ],
-  "いか": [
-    "1f991.svg",
-    "いか",
-    "1f991.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f991.svg"
-  ],
-  "ふぐ": [
-    "1f421.svg",
-    "ふぐ",
-    "1f421.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f421.svg"
-  ],
-  "ねったいぎょ": [
-    "1f420.svg",
-    "ねったいぎょ",
-    "1f420.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f420.svg"
-  ],
-  "あざらし": [
-    "1f9ad.svg",
-    "あざらし",
-    "1f9ad.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f9ad.svg"
-  ],
-  "まきがい": [
-    "1f41a.svg",
-    "まきがい",
-    "1f41a.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f41a.svg"
-  ],
   "ろぶすたー": [
     "1f99e.svg",
     "ろぶすたー",
@@ -997,15 +160,6 @@
     "CC BY 4.0",
     "https://creativecommons.org/licenses/by/4.0/",
     "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f99e.svg"
-  ],
-  "くらげ": [
-    "1fabc.svg",
-    "くらげ",
-    "1fabc.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1fabc.svg"
   ],
   "さんご": [
     "1fab8.svg",
@@ -1016,69 +170,6 @@
     "https://creativecommons.org/licenses/by/4.0/",
     "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1fab8.svg"
   ],
-  "あひる": [
-    "1f986.svg",
-    "あひる",
-    "1f986.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f986.svg"
-  ],
-  "ふくろう": [
-    "1f989.svg",
-    "ふくろう",
-    "1f989.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f989.svg"
-  ],
-  "わし": [
-    "1f985.svg",
-    "わし",
-    "1f985.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f985.svg"
-  ],
-  "おうむ": [
-    "1f99c.svg",
-    "おうむ",
-    "1f99c.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f99c.svg"
-  ],
-  "くじゃく": [
-    "1f99a.svg",
-    "くじゃく",
-    "1f99a.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f99a.svg"
-  ],
-  "はくちょう": [
-    "1f9a2.svg",
-    "はくちょう",
-    "1f9a2.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f9a2.svg"
-  ],
-  "はと": [
-    "1f54a.svg",
-    "はと",
-    "1f54a.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f54a.svg"
-  ],
   "ふらみんごのえ": [
     "1f9a9.svg",
     "ふらみんごのえ",
@@ -1087,15 +178,6 @@
     "CC BY 4.0",
     "https://creativecommons.org/licenses/by/4.0/",
     "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f9a9.svg"
-  ],
-  "しちめんちょう": [
-    "1f983.svg",
-    "しちめんちょう",
-    "1f983.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f983.svg"
   ],
   "たまごのひよこ": [
     "1f423.svg",
@@ -1106,69 +188,6 @@
     "https://creativecommons.org/licenses/by/4.0/",
     "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f423.svg"
   ],
-  "がちょう": [
-    "1fabf.svg",
-    "がちょう",
-    "1fabf.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1fabf.svg"
-  ],
-  "かたつむり": [
-    "1f40c.svg",
-    "かたつむり",
-    "1f40c.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f40c.svg"
-  ],
-  "てんとうむし": [
-    "1f41e.svg",
-    "てんとうむし",
-    "1f41e.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f41e.svg"
-  ],
-  "あり": [
-    "1f41c.svg",
-    "あり",
-    "1f41c.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f41c.svg"
-  ],
-  "こおろぎ": [
-    "1f997.svg",
-    "こおろぎ",
-    "1f997.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f997.svg"
-  ],
-  "か": [
-    "1f99f.svg",
-    "か",
-    "1f99f.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f99f.svg"
-  ],
-  "いもむし": [
-    "1f41b.svg",
-    "いもむし",
-    "1f41b.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f41b.svg"
-  ],
   "こうちゅう": [
     "1fab2.svg",
     "こうちゅう",
@@ -1177,87 +196,6 @@
     "CC BY 4.0",
     "https://creativecommons.org/licenses/by/4.0/",
     "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1fab2.svg"
-  ],
-  "くも": [
-    "1f577.svg",
-    "くも",
-    "1f577.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f577.svg"
-  ],
-  "みみず": [
-    "1fab1.svg",
-    "みみず",
-    "1fab1.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1fab1.svg"
-  ],
-  "みみ": [
-    "1f442.svg",
-    "みみ",
-    "1f442.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f442.svg"
-  ],
-  "はなのおと": [
-    "1f443.svg",
-    "はなのおと",
-    "1f443.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f443.svg"
-  ],
-  "くち": [
-    "1f444.svg",
-    "くち",
-    "1f444.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f444.svg"
-  ],
-  "は": [
-    "1f9b7.svg",
-    "は",
-    "1f9b7.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f9b7.svg"
-  ],
-  "あし": [
-    "1f9b6.svg",
-    "あし",
-    "1f9b6.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f9b6.svg"
-  ],
-  "した": [
-    "1f445.svg",
-    "した",
-    "1f445.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f445.svg"
-  ],
-  "め": [
-    "1f440.svg",
-    "め",
-    "1f440.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f440.svg"
   ],
   "うで": [
     "1f4aa.svg",
@@ -1277,15 +215,6 @@
     "https://creativecommons.org/licenses/by/4.0/",
     "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f9b5.svg"
   ],
-  "さい": [
-    "1f98f.svg",
-    "さい",
-    "1f98f.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f98f.svg"
-  ],
   "しまうまのえ": [
     "1f993.svg",
     "しまうまのえ",
@@ -1295,105 +224,6 @@
     "https://creativecommons.org/licenses/by/4.0/",
     "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f993.svg"
   ],
-  "らくだ": [
-    "1f42a.svg",
-    "らくだ",
-    "1f42a.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f42a.svg"
-  ],
-  "らま": [
-    "1f999.svg",
-    "らま",
-    "1f999.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f999.svg"
-  ],
-  "なまけもの": [
-    "1f9a5.svg",
-    "なまけもの",
-    "1f9a5.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f9a5.svg"
-  ],
-  "あなぐま": [
-    "1f9a1.svg",
-    "あなぐま",
-    "1f9a1.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f9a1.svg"
-  ],
-  "かわうそ": [
-    "1f9a6.svg",
-    "かわうそ",
-    "1f9a6.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f9a6.svg"
-  ],
-  "りす": [
-    "1f43f.svg",
-    "りす",
-    "1f43f.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f43f.svg"
-  ],
-  "こうもり": [
-    "1f987.svg",
-    "こうもり",
-    "1f987.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f987.svg"
-  ],
-  "わに": [
-    "1f40a.svg",
-    "わに",
-    "1f40a.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f40a.svg"
-  ],
-  "はりねずみ": [
-    "1f994.svg",
-    "はりねずみ",
-    "1f994.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f994.svg"
-  ],
-  "へび": [
-    "1f40d.svg",
-    "へび",
-    "1f40d.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f40d.svg"
-  ],
-  "とかげ": [
-    "1f98e.svg",
-    "とかげ",
-    "1f98e.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f98e.svg"
-  ],
   "くびのながいきょうりゅう": [
     "1f995.svg",
     "くびのながいきょうりゅう",
@@ -1402,15 +232,6 @@
     "CC BY 4.0",
     "https://creativecommons.org/licenses/by/4.0/",
     "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f995.svg"
-  ],
-  "なし": [
-    "1f350.svg",
-    "なし",
-    "1f350.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f350.svg"
   ],
   "しんごう": [
     "1f6a6.svg",
@@ -1457,15 +278,6 @@
     "https://creativecommons.org/licenses/by/4.0/",
     "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f32c.svg"
   ],
-  "ゆきだるま": [
-    "26c4.svg",
-    "ゆきだるま",
-    "26c4.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/26c4.svg"
-  ],
   "うわぎ": [
     "1f9e5.svg",
     "うわぎ",
@@ -1474,42 +286,6 @@
     "CC BY 4.0",
     "https://creativecommons.org/licenses/by/4.0/",
     "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f9e5.svg"
-  ],
-  "てぶくろ": [
-    "1f9e4.svg",
-    "てぶくろ",
-    "1f9e4.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f9e4.svg"
-  ],
-  "ぼうし": [
-    "1f9e2.svg",
-    "ぼうし",
-    "1f9e2.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f9e2.svg"
-  ],
-  "まふらー": [
-    "1f9e3.svg",
-    "まふらー",
-    "1f9e3.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f9e3.svg"
-  ],
-  "ぶーつ": [
-    "1f97e.svg",
-    "ぶーつ",
-    "1f97e.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f97e.svg"
   ],
   "ぎたー": [
     "1f3b8.svg",
@@ -1565,69 +341,6 @@
     "https://creativecommons.org/licenses/by/4.0/",
     "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f6de.svg"
   ],
-  "すぽんじ": [
-    "1f9fd.svg",
-    "すぽんじ",
-    "1f9fd.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f9fd.svg"
-  ],
-  "かなづち": [
-    "1f528.svg",
-    "かなづち",
-    "1f528.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f528.svg"
-  ],
-  "のこぎり": [
-    "1fa9a.svg",
-    "のこぎり",
-    "1fa9a.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1fa9a.svg"
-  ],
-  "どらいばー": [
-    "1fa9b.svg",
-    "どらいばー",
-    "1fa9b.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1fa9b.svg"
-  ],
-  "かいちゅうでんとう": [
-    "1f526.svg",
-    "かいちゅうでんとう",
-    "1f526.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f526.svg"
-  ],
-  "じょうぎ": [
-    "1f4cf.svg",
-    "じょうぎ",
-    "1f4cf.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f4cf.svg"
-  ],
-  "くし": [
-    "1faae.svg",
-    "くし",
-    "1faae.svg",
-    "Twitter, Inc. and other contributors / Samuel Kopp",
-    "CC BY 4.0",
-    "https://creativecommons.org/licenses/by/4.0/",
-    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1faae.svg"
-  ],
   "じしゃく": [
     "1f9f2.svg",
     "じしゃく",
@@ -1663,5 +376,1292 @@
     "CC BY 4.0",
     "https://creativecommons.org/licenses/by/4.0/",
     "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f341.svg"
+  ],
+  "icon:いぬ": [
+    "1f436.svg",
+    "いぬ",
+    "1f436.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f436.svg"
+  ],
+  "icon:ねこ": [
+    "1f408.svg",
+    "ねこ",
+    "1f408.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f408.svg"
+  ],
+  "icon:にわとり": [
+    "1f413.svg",
+    "にわとり",
+    "1f413.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f413.svg"
+  ],
+  "icon:うし": [
+    "1f404.svg",
+    "うし",
+    "1f404.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f404.svg"
+  ],
+  "icon:うま": [
+    "1f40e.svg",
+    "うま",
+    "1f40e.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f40e.svg"
+  ],
+  "icon:かえる": [
+    "1f438.svg",
+    "かえる",
+    "1f438.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f438.svg"
+  ],
+  "icon:かめ": [
+    "1f422.svg",
+    "かめ",
+    "1f422.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f422.svg"
+  ],
+  "icon:いるか": [
+    "1f42c.svg",
+    "いるか",
+    "1f42c.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f42c.svg"
+  ],
+  "icon:たこ": [
+    "1f419.svg",
+    "たこ",
+    "1f419.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f419.svg"
+  ],
+  "icon:きつね": [
+    "1f98a.svg",
+    "きつね",
+    "1f98a.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f98a.svg"
+  ],
+  "icon:ねずみ": [
+    "1f42d.svg",
+    "ねずみ",
+    "1f42d.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f42d.svg"
+  ],
+  "icon:さい": [
+    "1f98f.svg",
+    "さい",
+    "1f98f.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f98f.svg"
+  ],
+  "icon:らくだ": [
+    "1f42a.svg",
+    "らくだ",
+    "1f42a.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f42a.svg"
+  ],
+  "icon:らま": [
+    "1f999.svg",
+    "らま",
+    "1f999.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f999.svg"
+  ],
+  "icon:なまけもの": [
+    "1f9a5.svg",
+    "なまけもの",
+    "1f9a5.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f9a5.svg"
+  ],
+  "icon:あなぐま": [
+    "1f9a1.svg",
+    "あなぐま",
+    "1f9a1.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f9a1.svg"
+  ],
+  "icon:かわうそ": [
+    "1f9a6.svg",
+    "かわうそ",
+    "1f9a6.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f9a6.svg"
+  ],
+  "icon:りす": [
+    "1f43f.svg",
+    "りす",
+    "1f43f.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f43f.svg"
+  ],
+  "icon:こうもり": [
+    "1f987.svg",
+    "こうもり",
+    "1f987.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f987.svg"
+  ],
+  "icon:へび": [
+    "1f40d.svg",
+    "へび",
+    "1f40d.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f40d.svg"
+  ],
+  "icon:とかげ": [
+    "1f98e.svg",
+    "とかげ",
+    "1f98e.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f98e.svg"
+  ],
+  "icon:わに": [
+    "1f40a.svg",
+    "わに",
+    "1f40a.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f40a.svg"
+  ],
+  "icon:いちご": [
+    "1f353.svg",
+    "いちご",
+    "1f353.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f353.svg"
+  ],
+  "icon:ばなな": [
+    "1f34c.svg",
+    "ばなな",
+    "1f34c.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f34c.svg"
+  ],
+  "icon:みかん": [
+    "1f34a.svg",
+    "みかん",
+    "1f34a.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f34a.svg"
+  ],
+  "icon:とまと": [
+    "1f345.svg",
+    "とまと",
+    "1f345.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f345.svg"
+  ],
+  "icon:じゃがいも": [
+    "1f954.svg",
+    "じゃがいも",
+    "1f954.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f954.svg"
+  ],
+  "icon:たまねぎ": [
+    "1f9c5.svg",
+    "たまねぎ",
+    "1f9c5.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f9c5.svg"
+  ],
+  "icon:ぱいなっぷる": [
+    "1f34d.svg",
+    "ぱいなっぷる",
+    "1f34d.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f34d.svg"
+  ],
+  "icon:さくらんぼ": [
+    "1f352.svg",
+    "さくらんぼ",
+    "1f352.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f352.svg"
+  ],
+  "icon:なし": [
+    "1f350.svg",
+    "なし",
+    "1f350.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f350.svg"
+  ],
+  "icon:れもん": [
+    "1f34b.svg",
+    "れもん",
+    "1f34b.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f34b.svg"
+  ],
+  "icon:くるま": [
+    "1f697.svg",
+    "くるま",
+    "1f697.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f697.svg"
+  ],
+  "icon:ばす": [
+    "1f68c.svg",
+    "ばす",
+    "1f68c.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f68c.svg"
+  ],
+  "icon:しょうぼうしゃ": [
+    "1f692.svg",
+    "しょうぼうしゃ",
+    "1f692.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f692.svg"
+  ],
+  "icon:ぱとかー": [
+    "1f693.svg",
+    "ぱとかー",
+    "1f693.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f693.svg"
+  ],
+  "icon:きゅうきゅうしゃ": [
+    "1f691.svg",
+    "きゅうきゅうしゃ",
+    "1f691.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f691.svg"
+  ],
+  "icon:じてんしゃ": [
+    "1f6b2.svg",
+    "じてんしゃ",
+    "1f6b2.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f6b2.svg"
+  ],
+  "icon:ばいく": [
+    "1f6f5.svg",
+    "ばいく",
+    "1f6f5.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f6f5.svg"
+  ],
+  "icon:でんしゃ": [
+    "1f683.svg",
+    "でんしゃ",
+    "1f683.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f683.svg"
+  ],
+  "icon:しんかんせん": [
+    "1f685.svg",
+    "しんかんせん",
+    "1f685.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f685.svg"
+  ],
+  "icon:ふね": [
+    "1f6a2.svg",
+    "ふね",
+    "1f6a2.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f6a2.svg"
+  ],
+  "icon:へりこぷたー": [
+    "1f681.svg",
+    "へりこぷたー",
+    "1f681.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f681.svg"
+  ],
+  "icon:ひこうき": [
+    "2708.svg",
+    "ひこうき",
+    "2708.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/2708.svg"
+  ],
+  "icon:ろけっと": [
+    "1f680.svg",
+    "ろけっと",
+    "1f680.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f680.svg"
+  ],
+  "icon:たくしー": [
+    "1f695.svg",
+    "たくしー",
+    "1f695.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f695.svg"
+  ],
+  "icon:とらっく": [
+    "1f69a.svg",
+    "とらっく",
+    "1f69a.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f69a.svg"
+  ],
+  "icon:とらくたー": [
+    "1f69c.svg",
+    "とらくたー",
+    "1f69c.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f69c.svg"
+  ],
+  "icon:きかんしゃ": [
+    "1f682.svg",
+    "きかんしゃ",
+    "1f682.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f682.svg"
+  ],
+  "icon:きっくぼーど": [
+    "1f6f4.svg",
+    "きっくぼーど",
+    "1f6f4.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f6f4.svg"
+  ],
+  "icon:かぬー": [
+    "1f6f6.svg",
+    "かぬー",
+    "1f6f6.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f6f6.svg"
+  ],
+  "icon:かに": [
+    "1f980.svg",
+    "かに",
+    "1f980.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f980.svg"
+  ],
+  "icon:くじら": [
+    "1f433.svg",
+    "くじら",
+    "1f433.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f433.svg"
+  ],
+  "icon:さめ": [
+    "1f988.svg",
+    "さめ",
+    "1f988.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f988.svg"
+  ],
+  "icon:えび": [
+    "1f990.svg",
+    "えび",
+    "1f990.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f990.svg"
+  ],
+  "icon:いか": [
+    "1f991.svg",
+    "いか",
+    "1f991.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f991.svg"
+  ],
+  "icon:ふぐ": [
+    "1f421.svg",
+    "ふぐ",
+    "1f421.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f421.svg"
+  ],
+  "icon:ねったいぎょ": [
+    "1f420.svg",
+    "ねったいぎょ",
+    "1f420.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f420.svg"
+  ],
+  "icon:あざらし": [
+    "1f9ad.svg",
+    "あざらし",
+    "1f9ad.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f9ad.svg"
+  ],
+  "icon:くらげ": [
+    "1fabc.svg",
+    "くらげ",
+    "1fabc.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1fabc.svg"
+  ],
+  "icon:ふくろう": [
+    "1f989.svg",
+    "ふくろう",
+    "1f989.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f989.svg"
+  ],
+  "icon:あひる": [
+    "1f986.svg",
+    "あひる",
+    "1f986.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f986.svg"
+  ],
+  "icon:わし": [
+    "1f985.svg",
+    "わし",
+    "1f985.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f985.svg"
+  ],
+  "icon:おうむ": [
+    "1f99c.svg",
+    "おうむ",
+    "1f99c.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f99c.svg"
+  ],
+  "icon:くじゃく": [
+    "1f99a.svg",
+    "くじゃく",
+    "1f99a.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f99a.svg"
+  ],
+  "icon:はくちょう": [
+    "1f9a2.svg",
+    "はくちょう",
+    "1f9a2.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f9a2.svg"
+  ],
+  "icon:はと": [
+    "1f54a.svg",
+    "はと",
+    "1f54a.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f54a.svg"
+  ],
+  "icon:しちめんちょう": [
+    "1f983.svg",
+    "しちめんちょう",
+    "1f983.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f983.svg"
+  ],
+  "icon:がちょう": [
+    "1fabf.svg",
+    "がちょう",
+    "1fabf.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1fabf.svg"
+  ],
+  "icon:てんとうむし": [
+    "1f41e.svg",
+    "てんとうむし",
+    "1f41e.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f41e.svg"
+  ],
+  "icon:あり": [
+    "1f41c.svg",
+    "あり",
+    "1f41c.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f41c.svg"
+  ],
+  "icon:くも": [
+    "1f577.svg",
+    "くも",
+    "1f577.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f577.svg"
+  ],
+  "icon:いもむし": [
+    "1f41b.svg",
+    "いもむし",
+    "1f41b.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f41b.svg"
+  ],
+  "icon:か": [
+    "1f99f.svg",
+    "か",
+    "1f99f.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f99f.svg"
+  ],
+  "icon:みみず": [
+    "1fab1.svg",
+    "みみず",
+    "1fab1.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1fab1.svg"
+  ],
+  "icon:かたつむり": [
+    "1f40c.svg",
+    "かたつむり",
+    "1f40c.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f40c.svg"
+  ],
+  "icon:ちょう": [
+    "1f98b.svg",
+    "ちょう",
+    "1f98b.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f98b.svg"
+  ],
+  "icon:はち": [
+    "1f41d.svg",
+    "はち",
+    "1f41d.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f41d.svg"
+  ],
+  "icon:こおろぎ": [
+    "1f997.svg",
+    "こおろぎ",
+    "1f997.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f997.svg"
+  ],
+  "icon:はくさい": [
+    "1f96c.svg",
+    "はくさい",
+    "1f96c.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f96c.svg"
+  ],
+  "icon:はぶらし": [
+    "1faa5.svg",
+    "はぶらし",
+    "1faa5.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1faa5.svg"
+  ],
+  "icon:はさみ": [
+    "2702.svg",
+    "はさみ",
+    "2702.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/2702.svg"
+  ],
+  "icon:すぷーん": [
+    "1f944.svg",
+    "すぷーん",
+    "1f944.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f944.svg"
+  ],
+  "icon:かさ": [
+    "2602.svg",
+    "かさ",
+    "2602.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/2602.svg"
+  ],
+  "icon:めざましどけい": [
+    "23f0.svg",
+    "めざましどけい",
+    "23f0.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/23f0.svg"
+  ],
+  "icon:くつ": [
+    "1f45f.svg",
+    "くつ",
+    "1f45f.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f45f.svg"
+  ],
+  "icon:めがね": [
+    "1f453.svg",
+    "めがね",
+    "1f453.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f453.svg"
+  ],
+  "icon:くつした": [
+    "1f9e6.svg",
+    "くつした",
+    "1f9e6.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f9e6.svg"
+  ],
+  "icon:えんぴつ": [
+    "270f.svg",
+    "えんぴつ",
+    "270f.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/270f.svg"
+  ],
+  "icon:ほん": [
+    "1f4d5.svg",
+    "ほん",
+    "1f4d5.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f4d5.svg"
+  ],
+  "icon:さっかーぼーる": [
+    "26bd.svg",
+    "さっかーぼーる",
+    "26bd.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/26bd.svg"
+  ],
+  "icon:かぎ": [
+    "1f511.svg",
+    "かぎ",
+    "1f511.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f511.svg"
+  ],
+  "icon:かめら": [
+    "1f4f7.svg",
+    "かめら",
+    "1f4f7.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f4f7.svg"
+  ],
+  "icon:でんわ": [
+    "1f4de.svg",
+    "でんわ",
+    "1f4de.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f4de.svg"
+  ],
+  "icon:せっけん": [
+    "1f9fc.svg",
+    "せっけん",
+    "1f9fc.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f9fc.svg"
+  ],
+  "icon:いす": [
+    "1fa91.svg",
+    "いす",
+    "1fa91.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1fa91.svg"
+  ],
+  "icon:といれ": [
+    "1f6bd.svg",
+    "といれ",
+    "1f6bd.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f6bd.svg"
+  ],
+  "icon:おふろ": [
+    "1f6c1.svg",
+    "おふろ",
+    "1f6c1.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f6c1.svg"
+  ],
+  "icon:べっど": [
+    "1f6cf.svg",
+    "べっど",
+    "1f6cf.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f6cf.svg"
+  ],
+  "icon:ぬいぐるみ": [
+    "1f9f8.svg",
+    "ぬいぐるみ",
+    "1f9f8.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f9f8.svg"
+  ],
+  "icon:らんどせる": [
+    "1f392.svg",
+    "らんどせる",
+    "1f392.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f392.svg"
+  ],
+  "icon:けーき": [
+    "1f382.svg",
+    "けーき",
+    "1f382.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f382.svg"
+  ],
+  "icon:ぱん": [
+    "1f35e.svg",
+    "ぱん",
+    "1f35e.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f35e.svg"
+  ],
+  "icon:たまご": [
+    "1f95a.svg",
+    "たまご",
+    "1f95a.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f95a.svg"
+  ],
+  "icon:おにぎり": [
+    "1f359.svg",
+    "おにぎり",
+    "1f359.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f359.svg"
+  ],
+  "icon:みるく": [
+    "1f95b.svg",
+    "みるく",
+    "1f95b.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f95b.svg"
+  ],
+  "icon:てぶくろ": [
+    "1f9e4.svg",
+    "てぶくろ",
+    "1f9e4.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f9e4.svg"
+  ],
+  "icon:まふらー": [
+    "1f9e3.svg",
+    "まふらー",
+    "1f9e3.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f9e3.svg"
+  ],
+  "icon:ぶーつ": [
+    "1f97e.svg",
+    "ぶーつ",
+    "1f97e.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f97e.svg"
+  ],
+  "icon:かなづち": [
+    "1f528.svg",
+    "かなづち",
+    "1f528.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f528.svg"
+  ],
+  "icon:のこぎり": [
+    "1fa9a.svg",
+    "のこぎり",
+    "1fa9a.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1fa9a.svg"
+  ],
+  "icon:どらいばー": [
+    "1fa9b.svg",
+    "どらいばー",
+    "1fa9b.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1fa9b.svg"
+  ],
+  "icon:かいちゅうでんとう": [
+    "1f526.svg",
+    "かいちゅうでんとう",
+    "1f526.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f526.svg"
+  ],
+  "icon:じょうぎ": [
+    "1f4cf.svg",
+    "じょうぎ",
+    "1f4cf.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f4cf.svg"
+  ],
+  "icon:くし": [
+    "1faae.svg",
+    "くし",
+    "1faae.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1faae.svg"
+  ],
+  "icon:たいこ": [
+    "1f941.svg",
+    "たいこ",
+    "1f941.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f941.svg"
+  ],
+  "icon:つき": [
+    "1f319.svg",
+    "つき",
+    "1f319.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f319.svg"
+  ],
+  "icon:はな": [
+    "1f338.svg",
+    "はな",
+    "1f338.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f338.svg"
+  ],
+  "icon:いえ": [
+    "1f3e0.svg",
+    "いえ",
+    "1f3e0.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f3e0.svg"
+  ],
+  "icon:がっこう": [
+    "1f3eb.svg",
+    "がっこう",
+    "1f3eb.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f3eb.svg"
+  ],
+  "icon:すぽんじ": [
+    "1f9fd.svg",
+    "すぽんじ",
+    "1f9fd.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f9fd.svg"
+  ],
+  "icon:め": [
+    "1f440.svg",
+    "め",
+    "1f440.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f440.svg"
+  ],
+  "icon:みみ": [
+    "1f442.svg",
+    "みみ",
+    "1f442.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f442.svg"
+  ],
+  "icon:はなのおと": [
+    "1f443.svg",
+    "はなのおと",
+    "1f443.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f443.svg"
+  ],
+  "icon:あし": [
+    "1f9b6.svg",
+    "あし",
+    "1f9b6.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f9b6.svg"
+  ],
+  "icon:くち": [
+    "1f444.svg",
+    "くち",
+    "1f444.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f444.svg"
+  ],
+  "icon:にじ": [
+    "1f308.svg",
+    "にじ",
+    "1f308.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f308.svg"
+  ],
+  "icon:ゆきだるま": [
+    "26c4.svg",
+    "ゆきだるま",
+    "26c4.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/26c4.svg"
+  ],
+  "icon:もも": [
+    "1f351.svg",
+    "もも",
+    "1f351.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f351.svg"
+  ],
+  "icon:しゃつ": [
+    "1f455.svg",
+    "しゃつ",
+    "1f455.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f455.svg"
+  ],
+  "icon:さかな": [
+    "1f41f.svg",
+    "さかな",
+    "1f41f.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f41f.svg"
+  ],
+  "icon:まきがい": [
+    "1f41a.svg",
+    "まきがい",
+    "1f41a.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f41a.svg"
+  ],
+  "icon:て": [
+    "1f590.svg",
+    "て",
+    "1f590.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f590.svg"
+  ],
+  "icon:ほうき": [
+    "1f9f9.svg",
+    "ほうき",
+    "1f9f9.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f9f9.svg"
+  ],
+  "icon:たいよう": [
+    "2600.svg",
+    "たいよう",
+    "2600.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/2600.svg"
+  ],
+  "icon:はりねずみ": [
+    "1f994.svg",
+    "はりねずみ",
+    "1f994.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f994.svg"
+  ],
+  "icon:き": [
+    "1f333.svg",
+    "き",
+    "1f333.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f333.svg"
+  ],
+  "icon:は": [
+    "1f9b7.svg",
+    "は",
+    "1f9b7.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f9b7.svg"
+  ],
+  "icon:じゅーす": [
+    "1f9c3.svg",
+    "じゅーす",
+    "1f9c3.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f9c3.svg"
+  ],
+  "icon:ひよこ": [
+    "1f425.svg",
+    "ひよこ",
+    "1f425.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f425.svg"
+  ],
+  "icon:ぶろっこりー": [
+    "1f966.svg",
+    "ぶろっこりー",
+    "1f966.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f966.svg"
+  ],
+  "icon:ぼうし": [
+    "1f9e2.svg",
+    "ぼうし",
+    "1f9e2.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f9e2.svg"
+  ],
+  "icon:した": [
+    "1f445.svg",
+    "した",
+    "1f445.svg",
+    "Twitter, Inc. and other contributors / Samuel Kopp",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/1f445.svg"
   ]
 }

@@ -52,10 +52,18 @@ function mediaImage(key,alt=''){
  if(shapes[key])return '<svg class="shape" viewBox="0 0 100 100" aria-hidden="true"><path d="'+shapes[key]+'" fill="#1b79bf"/></svg>'
  return '<img class="picture" src="'+MEDIA[key]+'" alt="'+esc(alt)+'">'
 }
+function counter(key){
+ const single={はな:'ひまわり',ぱんだのかお:'ぱんだ',みかん:'icon:みかん',たまご:'icon:たまご',ぶどう:'icon:ぶどう'}
+ return mediaImage(single[key]||key)
+}
 function diagram(q){
+ if(q.shown)return '<div class="objects shown">'+(q.n?Array(q.n).fill(counter(q.shown)).join(''):'<span>からっぽ</span>')+'</div>'
+ if(q.counts)return '<div class="pictureRows">'+q.counts.map((n,i)=>'<div>'+Array(n).fill(counter(q.pool[i])).join('')+'</div>').join('')+'</div>'
+ if(q.row)return '<div class="clueRow">'+q.row.map(k=>mediaImage(k)).join('')+'</div>'
+ if(q.sequence)return '<div class="numberLine">'+q.sequence.map(k=>'<b>'+k+'</b>').join('')+'</div>'
  if(q.tray){
   const {pic,n,filled}=q.tray
-  return '<div class="countTray">'+seq(n).map(i=>i<filled?'<span>'+mediaImage(pic)+'</span>':'<span class="empty"></span>').join('')+'</div>'
+  return '<div class="countTray">'+seq(n).map(i=>i<filled?'<span>'+counter(pic)+'</span>':'<span class="empty"></span>').join('')+'</div>'
  }
  if(q.ten)return figure(tenFrame(...q.ten))
  if(q.strip)return '<div class="pictureRows"><div>'+q.strip.map(k=>mediaImage(k)).join('')+'<b>？</b></div></div>'
@@ -74,7 +82,7 @@ function diagram(q){
    '<circle cx="'+x+'" cy="'+y+'" r="11" stroke="#ad251d" stroke-width="3" fill="none"/><circle cx="'+x+'" cy="'+y+'" r="4" fill="#d73321"/></svg>'
  }
  if(q.art==='coins')return '<div class="money">'+q.values.map(v=>'<span class="yen y'+v+(v>=1000?' noteYen':'')+'">'+v+'<small>円</small></span>').join('')+'</div>'
- if(q.art==='count')return '<div class="objects">'+Array(q.n).fill(mediaImage(q.pic)).join('')+'</div>'
+ if(q.art==='count')return '<div class="objects">'+Array(q.n).fill(counter(q.pic)).join('')+'</div>'
  return mediaImage(q.art)
 }
 function paintedShape([hue,shape]){
@@ -98,14 +106,15 @@ function start(row,random,review=null,test=exam,weak=false,previous=null,retry=f
  const bank=bankFor(lesson)
  const by=bank.by
  const selectedItems=review?[...new Set(review)].filter(id=>by.has(id)&&inProgram(lesson,by.get(id))):questionSet(row)
- let ids=random?shuffle(selectedItems):selectedItems
- if(!review&&lesson.id!=='kuku'&&settings.count)ids=ids.slice(0,settings.count)
+ const batch=!review&&little()&&lesson.min<=0?drawPreschool(selectedItems,random):null
+ let ids=batch?batch.ids:random?shuffle(selectedItems):selectedItems
+ if(!batch&&!review&&lesson.id!=='kuku'&&settings.count)ids=ids.slice(0,settings.count)
  if(!ids.length)return goBack()
  const isKuku=lesson.id==='kuku'
  const limitMs=test?(isKuku?testLimit(ids.length):settings.total*1000):settings.limit*1000
  const isReview=previous?retry||!!previous.review:!!review
  const range=previous?.range??(isKuku?(row?row+'のだん':'ぜんぶ'):settings.range)
- round={lesson:lesson.id,by,ids,row,random,test,weak,range,review:isReview,index:0,miss:[],timedOut:[],typed:'',elapsed:0,phase:'answer',mode:test&&limitMs?'total':'none',limitMs,times:[],little:stage(learner).level<=0,kuku:isKuku,level:previous?.level??(settings.difficulty||0),listen:previous?.listen??!!settings.listen}
+ round={lesson:lesson.id,batch,by,ids,row,random,test,weak,range,review:isReview,index:0,miss:[],timedOut:[],typed:'',elapsed:0,phase:'answer',mode:test&&limitMs?'total':'none',limitMs,times:[],little:stage(learner).level<=0,kuku:isKuku,level:previous?.level??(settings.difficulty||0),listen:previous?.listen??!!settings.listen}
  screen='practice'
  const keys=[...digits,0].map(n=>action('digit:'+n,n,'key'))
  if(test){

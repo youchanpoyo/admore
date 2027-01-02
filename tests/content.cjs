@@ -63,7 +63,14 @@ vm.runInContext(`{
   if(q.sound)check(MEDIA[q.sound]?.includes('.mp3?'),q.id)
   if(q.kind==='number')check(numericMatch(q,q.parts)&&!spokenAnswer(q).includes('undefined'),q.id)
   if(q.art==='clock')check(q.h>=1&&q.h<=12&&q.m>=0&&q.m<60&&q.answer===q.h+'じ '+q.m+'ふん',q.id)
-  if(q.pool)check(choiceSet(q,4).length===(q.pairs?2:4),'pool '+q.id)
+  if(q.pool)check(choiceSet(q,4).length===(q.pairs?2:q.counts?3:4),'pool '+q.id)
+  if(q.row)for(const key of q.row)check(MEDIA[key]||shapes[key]||colors[key],key)
+  if(q.counts)check(q.counts[q.pool.indexOf(q.answer)]===(q.group==='おおい'?Math.max:Math.min)(...q.counts),q.id)
+  if(q.sequence){
+   const [x,y,z]=q.sequence.map(v=>v==='？'?Number(q.answer):v)
+   check(y-x===z-y&&Math.abs(y-x)===1&&q.pool.includes(q.answer),q.id)
+  }
+  if(String(q.id).startsWith('twice:'))check(q.row.filter(x=>x===q.answer).length===2&&new Set(q.row).size===4,q.id)
   if(q.tray)check(q.tray.filled+Number(q.answer)===q.tray.n&&MEDIA[q.tray.pic],'tray')
   if(q.paint)check(q.pool.every(s=>{const [h,f]=q.paint[s];return colors[h]&&shapes[f]&&s===h+'の '+f}),'colored shape')
   if(c.id==='chain')check(q.pool.filter(k=>q.art.at(-1)===k[0]).join()===q.answer,'chain '+q.id)
@@ -74,7 +81,7 @@ vm.runInContext(`{
    check(from>=0&&to>=0&&to===from+delta&&(Math.abs(delta)===2||Math.floor(from/2)===Math.floor(to/2)),'location '+q.id)
   }
   if(q.pairs)check(q.pairs[0]!==q.pairs[1]&&((q.pairs[0]>q.pairs[1])===(q.group==='おおい'))===(q.answer==='りんご'),'count comparison')
-  if(q.strip)check(q.answer===q.strip[(q.strip.length-1)/2]&&q.strip.every(k=>colors[k]||shapes[k]),'repetition')
+  if(q.strip)check(q.answer===q.strip[(q.strip.length-1)/2]&&q.strip.every(k=>colors[k]||shapes[k]||MEDIA[k]),'repetition')
  }
  const frac=num(1,'','','',[3,4],{format:'fraction'})
  check(spokenAnswer(frac)==='よんぶんのさん'&&numericMatch(frac,['6','8'])&&!numericMatch(frac,['0','0']),'fraction')
