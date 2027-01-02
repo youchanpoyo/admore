@@ -56,7 +56,7 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     assert len(units)==1 and units[0].startswith('/subjects/math/length/guide.json?'),units[:8]
     print('Updated only', units)
     ctx.set_offline(True)
-    ev("dispatch('use:'+people[0].id);dispatch('course:length')")
+    ev("dispatch('use:'+people[0].id);dispatch('subject:数');dispatch('quizMode:0');dispatch('course:length')")
     wait("screen==='classroom'&&!!document.querySelector('svg.figure')")
     print('Offline lesson OK')
     b.close()

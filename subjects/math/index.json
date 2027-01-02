@@ -44,8 +44,7 @@
       "id": "kuku",
       "name": "くく",
       "min": 2,
-      "max": 3,
-      "quick": true
+      "max": 3
     },
     {
       "id": "div",

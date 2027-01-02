@@ -21,7 +21,17 @@ with sync_playwright() as pw:
  wait('!!db')
  ev("""grade=>{const c=person('2020-02-02','てすと');c.level=grade;c.voice=newVoice(false);people.push(c);picker();dispatch('use:'+c.id)}""",grade)
  subject=ev("id=>field(lessonOf(id))",unit)
- tap('subject:'+subject);tap('course:'+unit)
+ tap('subject:'+subject)
+ assert ev("quizSelected() && document.querySelector('[data-do=\"quizMode:1\"]').getAttribute('aria-pressed')==='true'")
+ if grade>0:
+  assert p.locator('.courseMode button').all_text_contents()==['せつめい','ドリル']
+  if os.getenv('SNAPSHOTS'):p.screenshot(path=os.environ['SNAPSHOTS']+'/list'+str(grade)+'.png')
+  tap('course:'+unit)
+  wait("screen==='lesson'")
+  assert ev("!book && trail.at(-1).screen==='subject'")
+  tap('back');wait("screen==='subject'")
+  tap('quizMode:0')
+ tap('course:'+unit)
  if grade<=0:
   wait("round?.phase==='answer'")
   assert ev("round.q && round.index===0 && !book && round.ids.length===10")
@@ -31,7 +41,7 @@ with sync_playwright() as pw:
   ev("""async()=>{await Promise.all([...document.images].map(i=>i.decode()))}""")
   if os.getenv('SNAPSHOTS'):p.screenshot(path=os.environ['SNAPSHOTS']+'/grade'+str(grade)+'.png')
   assert ev("book.pages.every(x=>x.grade<=learningGrade())")
-  tap('explore:1')
+  tap('explore:1' if ev('book.n < book.pages[book.index].max') else 'explore:-1')
   assert ev("document.documentElement.scrollWidth<=innerWidth")
   tap('drill:'+unit);wait("screen==='lesson'");tap('run')
  wait('round?.q')

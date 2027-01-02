@@ -5,8 +5,10 @@ const lessonOf=id=>unitsById.get(id)
 const allowed=id=>learner&&!learner.hidden.includes(id)
 const little=()=>stage(learner).level<=0
 const visibleLessons=()=>catalog.filter(c=>allowed(c.id)&&stage(learner).level>=c.min&&stage(learner).level<=c.max)
-// One mode per preschool subject, stored with this learner.
-const quizSelected=()=>learner.prefs.quizMode?.[subject]??true
+// Keep the full catalog independent of the last subject visited.
+const modeKey=()=>screen==='all'?'all':subject
+const quizSelected=()=>learner.prefs.quizMode?.[modeKey()]??true
+const practiceLabel=()=>little()?'くいず':'ドリル'
 const field=c=>little()?c.child||c.subject:c.subject
 Object.assign(paths,{speaker:'M3 9H7L12 5V19L7 15H3Z M16 9Q19 12 16 15 M19 5Q26 12 19 19'})
 Object.assign(grades,{
@@ -53,7 +55,7 @@ function shell(content){
  if(!learner)return panelPage('まなびちょう',content)
  if(admin)return panelPage(screen==='reading'?'文字表示':esc(learner.name)+'の記録',content,screen==='result'?'back':'manage')
  const back=screen!=='home'
- const compact=['kuku','clockSetup','subject','result','weak','lesson'].includes(screen)
+ const compact=['kuku','clockSetup','subject','all','result','weak','lesson'].includes(screen)
  const localSettings=['kuku','lesson','weak'].includes(screen)
  const gear=action(localSettings?'clockSetup':'prefs',icon('settings'),'',localSettings?'きょうざいの せってい':'せってい')
  const first=back?action('back',icon('back')+'もどる','backLink')+action('home',icon('home')+'<span>ほーむ</span>','homeLink','ほーむ'):action('picker',face(learner)+'<b>'+esc(learner.name)+'</b>','userLink','つかう ひとを かえる')
@@ -84,17 +86,21 @@ function courseLink(c,every){
  return action('course:'+c.id,(picture?mediaImage(picture):'')+name+icon('right'),'panel course')
 }
 function listLessons(every=false){
- const list=every?catalog.filter(c=>allowed(c.id)&&(canDrill(c.id)||bookAvailable(c))):visibleLessons().filter(c=>field(c)===subject)
+ const practice=quizSelected()
+ const available=every?catalog.filter(c=>allowed(c.id)):visibleLessons().filter(c=>field(c)===subject)
+ const list=available.filter(c=>practice?canDrill(c.id):bookAvailable(c))
  const groups=every?subjectKeys:[subject]
  const preschool=!every&&little()
- const mode=preschool?tabs('quizMode',['せつめい','くいず'],Number(quizSelected()),'べんきょうの しかた'):''
+ const mode='<div class="courseMode">'+tabs('quizMode',['せつめい',practiceLabel()],Number(practice),'べんきょうの しかた')+'</div>'
  const level=learningGrade()
  const rank=c=>c.id==='kuku'?-1:preschool&&c.puzzle?2:Math.abs(c.min-level)
  const body=groups.map(g=>{
   const items=list.filter(c=>!every||g===c.subject).sort((a,b)=>rank(a)-rank(b))
   return items.length?(every?'<h2>'+t(subjects[g])+'</h2>':'')+'<div class="courseList">'+items.map(c=>courseLink(c,every)).join('')+'</div>':''
  }).join('')
- shell(heading(every?'すべての べんきょう':t(subjects[subject]),mode+(body||'<p>ほごしゃに きいてね</p>')))
+ const empty=available.length?(practice?practiceLabel():'せつめい')+'は ありません':'ほごしゃに きいてね'
+ shell(heading(every?'すべての べんきょう':t(subjects[subject]),mode+(body||'<p>'+empty+'</p>')))
+ app.querySelector('.courseMode').style.top=app.querySelector('header').offsetHeight+'px'
 }
 function selector(hint=true){
  return tabs('format',[formatName(false),formatName(true)],Number(exam),'こたえかた')+(hint?'<p class="how">'+(exam?'さいごに まるつけ':'すぐに まるつけ')+'</p>':'')
@@ -433,7 +439,7 @@ function goBack(){
  scrollTo(0,prev.scroll)
 }
 function guide(){
- const text=screen==='home'?'べんきょうするものを えらんでね':screen==='subject'?subjects[subject]+(little()?(quizSelected()?'。くいずを えらんでね':'。せつめいを えらんでね'):'。べんきょうするものを えらんでね'):screen==='lesson'?lesson.name+'。はじめるを おしてね':screen==='kuku'?'くく。だんを えらんでね':''
+ const text=screen==='home'?'べんきょうするものを えらんでね':(screen==='subject'||screen==='all')?(screen==='all'?'すべての べんきょう':subjects[subject])+'。'+(quizSelected()?practiceLabel():'せつめい')+'を えらんでね':screen==='lesson'?lesson.name+'。はじめるを おしてね':screen==='kuku'?'くく。だんを えらんでね':''
  if(text)speak(text,'ja',()=>{if(el('speechNotice'))return;app.insertAdjacentHTML('beforeend','<div class="note" id="speechNotice">おとが でません。たんまつの おんせいを かくにんしてね。</div>')})
 }
 function show(name){
@@ -466,10 +472,11 @@ async function dispatch(value){
    ['course','teach','drill','weakCourse','beginQuiz'].includes(cmd)?arg:
    ['history','parentHistory'].includes(cmd)?'kuku':null
   const unit=id&&lessonOf(id)
+  const fromList=cmd==='course'&&(screen==='subject'||screen==='all')
+  const teaching=unit&&(cmd==='teach'||fromList&&!quizSelected())
+  if(teaching&&!bookAvailable(unit))return
   const quickStart=unit&&little()&&unit.min<=0&&canDrill(id)&&(
-   cmd==='course'&&screen==='subject'&&quizSelected()||
-   cmd==='beginQuiz'&&screen==='classroom'&&book.c===unit)
-  const teaching=unit&&!quickStart&&(cmd==='teach'||cmd==='course'&&!unit.quick)&&bookAvailable(unit)
+   fromList&&!teaching||cmd==='beginQuiz'&&screen==='classroom'&&book.c===unit)
   try{
    if(teaching)await loadBook(unit)
    else if(unit&&!unit.build)await loadDrill(id)
@@ -512,11 +519,15 @@ function performAction(value){
  if(!learner)return
  if(name==='back')return goBack()
  if(name==='guide')return guide()
- if(name==='quizMode'&&screen==='subject'&&little()){
+ if(name==='quizMode'&&(screen==='subject'||screen==='all')){
+  if(quizSelected()===(a==='1'))return
   const modes=learner.prefs.quizMode??={}
-  modes[subject]=a==='1'
+  modes[modeKey()]=a==='1'
   save()
-  app.querySelectorAll('[data-do^="quizMode:"]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.do===value)))
+  const y=scrollY
+  listLessons(screen==='all')
+  scrollTo(0,y)
+  app.querySelector('[data-do="'+value+'"]').focus({preventScroll:true})
   if(learner.voice.guide)guide()
   return
  }

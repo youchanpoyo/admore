@@ -24,7 +24,7 @@ with sync_playwright() as pw:
  ev("""async()=>{const child=person('2017-08-08','てすと');child.level=2;child.voice=newVoice(false);
  people.push(child);await persist([child]);picker()}""")
  tap('use:'+ev("people[0].id"))
- tap('subject:数')
+ tap('subject:数');tap('quizMode:0')
  for topic,n in [('length',6),('volume',6),('elapsed',4)]:
     tap('course:'+topic)
     wait("screen==='classroom'")

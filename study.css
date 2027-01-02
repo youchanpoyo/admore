@@ -384,8 +384,11 @@ main[data-page="home"] h1{font-size:clamp(20px,6vw,28px)}
 .pictureRows b{display:grid;place-items:center;font-size:24px;background:white}
 
 /* Keep the familiar subject cards below one shared switch on small screens. */
-.junior [data-page=subject] .switch [aria-pressed=true]{background:var(--accent)}
-.junior [data-page=subject] .switch button{min-height:44px}
+.courseMode{position:sticky;z-index:1;background:#f6f8f6;padding-block:4px}
+.courseMode .switch [aria-pressed=true]{background:var(--accent)}
+.courseMode .switch button{min-height:44px}
+.courseList .course{scroll-margin-top:132px}
+@media(max-height:460px){.courseMode{position:static}}
 .junior [data-page=subject] .panel.course{padding:clamp(6px,calc(9vh - 47px),16px) 12px}
 @media(max-height:610px){
  .junior [data-page=subject] .courseList{gap:8px}

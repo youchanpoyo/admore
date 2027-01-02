@@ -18,7 +18,9 @@ async function loadBook(c){
  bookPages.set(c.id,pages)
 }
 function openBook(c){
- const pages=bookPages.get(c.id).filter(p=>p.grade<=learningGrade())
+ // The full catalog can open a later unit. Start with its introductory year.
+ const level=Math.max(c.min,learningGrade())
+ const pages=bookPages.get(c.id).filter(p=>p.grade<=level)
  const saved=learner.log.bookmarks?.[c.id]
  const previous=pages.findIndex(p=>p.id===saved)
  const index=previous>=0?previous:Math.max(0,pages.findIndex(p=>p.grade===learningGrade()))
@@ -127,7 +129,7 @@ function bookAction(name,a){
  }
  setPage(index)
 }
-function bookAvailable(c){return c.guide&&learningGrade()>=c.min}
+function bookAvailable(c){return !!c.guide&&allowed(c.id)}
 
 // Ten counters per row. Crossed counters stay visible so subtraction is traceable.
 function tenFrame(blue,total,other='white',removed=0){
