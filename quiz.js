@@ -90,6 +90,7 @@ function paintedShape([hue,shape]){
  return '<svg class="shape" viewBox="0 0 100 100" role="img" aria-label="'+esc(hue+'の '+shape)+'"><path fill="'+colors[hue]+'" d="'+shapes[shape]+'"/></svg>'
 }
 function displayChoice(q,s){
+ if(q.poem)return esc(s).replaceAll('　','<br>')
  if(q.optionUnit==='ぷん'||q.optionUnit==='ふん')return esc(s)+' '+([0,1,3,4,6,8].includes(+s%10)?'ぷん':'ふん')
  if(q.optionUnit)return esc(s)+' '+esc(q.optionUnit)
  if(q.paint)return paintedShape(q.paint[s])
@@ -130,7 +131,7 @@ function start(row,random,review=null,test=exam,weak=false,previous=null,retry=f
  const timer=limitMs?'<div class="timer timed"><span id="clock"></span><span id="remaining"></span></div>':'<div class="timer" id="clock">00:00.00</div>'
  stopVoice()
  if(!test)prepareSound()
- app.innerHTML='<section class="quiz'+(test?' exam':'')+(isKuku?'':' general')+'"><div class="upper"><div class="row">'+action('pause',icon('back')+'もどる','')+action('speak',icon('speaker'),'replay','もういちど きく')+'<span id="progress"></span></div><div class="track"><div id="bar"></div></div>'+timer+'<small id="noVoice" hidden></small><div id="task" class="task" aria-live="polite"></div></div><div id="answers" class="'+(isKuku?'keys':'answers')+'">'+(isKuku?keys.join(''):'')+'</div></section>'
+ app.innerHTML='<section class="quiz'+(test?' exam':'')+(isKuku?'':' general')+(lesson.id==='ogura'?' poetry':'')+'"><div class="upper"><div class="row">'+action('pause',icon('back')+'もどる','')+action('speak',icon('speaker'),'replay','もういちど きく')+'<span id="progress"></span></div><div class="track"><div id="bar"></div></div>'+timer+'<small id="noVoice" hidden></small><div id="task" class="task" aria-live="polite"></div></div><div id="answers" class="'+(isKuku?'keys':'answers')+'">'+(isKuku?keys.join(''):'')+'</div></section>'
  scrollTo(0,0)
  round.began=performance.now()
  round.wall=Date.now()
@@ -197,8 +198,9 @@ function renderPrompt(r){
  r.inputs=q.parts?.map(()=>'')||[];r.field=0;r.steps=[]
  const head=r.listen?'きいて こたえよう':q.title
  const art=diagram(q)
+ const wording=q.poem&&head.includes('　')?head.split('　').map(x=>'<span class="line">'+esc(x)+'</span>').join(''):esc(head)
  el('task').innerHTML=(q.guide?'<small>'+q.guide+'</small>':'')+(art?'<div class="visual">'+art+'</div>':'')+
- '<div class="prompt '+(head.length>11?'phrase':'')+'">'+esc(head)+'</div>'+(r.listen?'<small>きこえない？ '+action('reveal','しきを みる','link')+'</small>':'')+
+ '<div class="prompt '+(head.length>11?'phrase':'')+'">'+wording+'</div>'+(r.listen?'<small>きこえない？ '+action('reveal','しきを みる','link')+'</small>':'')+
  (['number','order'].includes(q.kind)?'<div id="entry" class="entry"></div>':'')
  const controls=el('answers')
  const submit=action('submit','つぎ →','key send')
@@ -216,7 +218,12 @@ function renderPrompt(r){
   controls.innerHTML='<div class="tiles">'+r.tiles.map((x,i)=>action('tile:'+i,x,'key')).join('')+'</div><div class="row">'+action('undo','けす','secondary')+submit+'</div>'
   updateFields()
  }else{
-  r.choices=q.grid||choiceSet(q,q.optionUnit?4:r.level||(learningGrade()<0?2:4))
+  r.choices=q.grid||(q.kind==='recite'?q.pool:choiceSet(q,q.count||(q.optionUnit?4:r.level||(learningGrade()<0?2:4))))
+  if(q.kind==='recite'){
+   controls.className='answers'
+   controls.innerHTML=action('reveal','こたえを みる','primary showVerse')
+   return
+  }
   controls.className='answers '+(q.grid?'spatial ':'')+(q.kind==='image'?'pictures ':'')+'choices'+r.choices.length
   controls.innerHTML=r.choices.map((x,i)=>action('pickAnswer:'+i,displayChoice(q,x),'key choiceKey',q.kind==='image'?String(i+1):'')).join('')
  }
@@ -247,6 +254,12 @@ function respond(cmd,a){
  const elapsed=measured(r)
  if(r.limitMs&&elapsed>=r.deadline)return tick()
  const q=r.q
+ if(cmd==='reveal'&&q.kind==='recite'){
+  el('task').innerHTML='<small>さいごまで いえた？</small><div class="prompt phrase">'+q.verse.split('　').map(x=>'<span class="line">'+esc(x)+'</span>').join('')+'</div>'
+  el('answers').innerHTML=r.choices.map((x,i)=>action('pickAnswer:'+i,x,'key choiceKey')).join('')
+  speak(q.answerSay)
+  return
+ }
  if(cmd==='reveal'){el('task').querySelector('.prompt').textContent=q.title;return}
  if(cmd==='field'){r.field=+a;return updateFields()}
  if(cmd==='number'){
@@ -337,7 +350,7 @@ function grade(good,elapsed,timedOut=false){
  }else{
   const correct=q.pool?r.choices.indexOf(q.answer):-1
   if(correct>=0)app.querySelectorAll('.choiceKey')[correct].classList.add('solution')
-  const message=good?'まる！':r.little?'こたえは…':timedOut?'じかんぎれ':'✕'
+  const message=q.kind==='recite'?(good?'いえたね！':'また やろう') :good?'まる！':r.little?'こたえは…':timedOut?'じかんぎれ':'✕'
   el('task').innerHTML='<div class="feedbackMark">'+message+'</div><div class="correct">'+esc(q.displayAnswer||q.answer)+(q.unit||'')+'</div>'+(q.explain?'<small>'+esc(q.explain)+'</small>':'')
  }
  const v=learner.voice

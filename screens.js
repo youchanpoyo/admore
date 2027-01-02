@@ -12,6 +12,7 @@ const practiceLabel=()=>little()?'くいず':'ドリル'
 const field=c=>little()?c.child||c.subject:c.subject
 Object.assign(paths,{speaker:'M3 9H7L12 5V19L7 15H3Z M16 9Q19 12 16 15 M19 5Q26 12 19 19'})
 Object.assign(grades,{
+ 'ひゃくにんいっしゅ':[2,'百人一首'],
  'こくご':[2,'国語'],'りか':[2,'理科'],'しゃかい':[2,'社会'],'せいかつ':[2,'生活'],'えいご':[4,'英語'],
  'たしざん':[2,'たし算'],'ひきざん':[2,'引き算'],'あなうめ けいさん':[2,'あなうめ計算'],'わりざん':[2,'わり算',6,'割り算'],
  'あまりのある わりざん':[2,'あまりのあるわり算',6,'あまりのある割り算'],'とけいの よみかた':[2,'時計の読み方'],
@@ -117,6 +118,7 @@ function rangeName(range){
  return range==='auto'?'おまかせ':range==='*'?'ぜんぶ':esc(String(range).replace(/^@/,''))
 }
 function lessonSetup(){
+ if(lesson.setup)return lesson.setup()
  const bank=bankFor(lesson),n=questionSet().length
  const teach=bookAvailable(lesson)?action('teach:'+lesson.id,'えで まなぶ','link'):''
  const counts=[5,10,20,30,50,100].filter(k=>k<n).map(k=>[k,k+'もん'])
@@ -195,6 +197,7 @@ app.addEventListener('change',e=>{
  if(a.id==='retryChoice'&&screen==='clockSetup'){settings.retry=a.checked;save()}
  if(screen==='classroom'&&a.id==='chapter')return setPage(+a.value)
  if(screen==='lesson'){
+  lesson.selected?.(a)
   if(a.id==='scope'){
    const bank=bankFor(lesson)
    settings.range=a.value==='-2'?'auto':stepFor(bank,a.value)?.key||bank.groups[+a.value]||'*'
@@ -238,6 +241,7 @@ function finish(){
   }
  }
  clean()
+ lesson.onFinish?.(report,r)
  if(r.batch){
   const cycles=stats.cycles??={}
   cycles[r.batch.key]=r.batch.state
@@ -330,7 +334,7 @@ function result(){
   return '<section class="panel '+key+'"><h2>'+reasonLabels[key]+'　'+ids.length+t('もん')+'</h2><div class="pills">'+items+'</div></section>'
  }).join('')
  const canRepeat=!admin&&canDrill(r.lesson)&&r.ids.every(id=>{const q=bankFor(lesson).by.get(id);return q&&inProgram(lesson,q)})
- const total=canRepeat&&lesson.id!=='kuku'?(settings.count?questionSet().length:0):0
+ const total=canRepeat&&!lesson.setup&&lesson.id!=='kuku'?(settings.count?questionSet().length:0):0
  const next=Math.min(settings.count||total,total)
  const more=next&&next<total
  const upcoming=canRepeat?nextStep(r):null
@@ -428,7 +432,7 @@ function installHelp(){
 }
 function sourceScreen(){
  const links=CREDITS.map(([label,title,author,license,url,source])=>'<p><b>'+esc(label)+'</b>　<a target="_blank" rel="noopener noreferrer" href="'+esc(source)+'">'+esc(title)+'</a><br>'+esc(author)+' ・ <a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(license)+'</a></p>').join('')
- panelPage('教材と素材の出典','<div class="panel sources"><p><a href="./SOURCES.md">出典一覧・利用条件</a></p><p>学年・漢字配当は文部科学省「小学校学習指導要領（平成29年告示）」。用例の作成に UniDic と wordfreq を参照。日本地図は Natural Earth を簡略化。沖縄は別枠で、離島の一部は省略しています。</p><p>写真・鳴き声は Wikimedia Commons を縮小・変換。各作品のライセンスを継承します。イラストは Twemoji。地図記号は国土地理院「地図記号一覧」から記号部分を切り出し白黒化しました。</p>'+links+'</div>',learner?'back':'picker')
+ panelPage('教材と素材の出典','<div class="panel sources"><p><a href="./SOURCES.md">出典一覧・利用条件</a></p><p>小倉百人一首の本文・作者名は日本語版 Wikisource の投稿者による<a href="https://ja.wikisource.org/wiki/小倉百人一首?oldid=240235">第240235版</a>を整え、読み・要旨を追加。<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></p><p>学年・漢字配当は文部科学省「小学校学習指導要領（平成29年告示）」。用例の作成に UniDic と wordfreq を参照。日本地図は Natural Earth を簡略化。沖縄は別枠で、離島の一部は省略しています。</p><p>写真・鳴き声は Wikimedia Commons を縮小・変換。各作品のライセンスを継承します。イラストは Twemoji。地図記号は国土地理院「地図記号一覧」から記号部分を切り出し白黒化しました。</p>'+links+'</div>',learner?'back':'picker')
 }
 function remember(){
  trail.push({screen,book:screen==='classroom'?book:null,scroll:scrollY,selected,limit,report:screen==='result'?report:null,subject,id:lesson?.id,whenFilter,historyId})
@@ -494,7 +498,15 @@ async function dispatch(value){
   const quickStart=unit&&little()&&unit.min<=0&&canDrill(id)&&(
    fromList&&!teaching||cmd==='beginQuiz'&&screen==='classroom'&&book.c===unit)
   try{
-   if(teaching)await loadBook(unit)
+   if(cmd==='waka'&&learner){
+    await loadDrill('ogura')
+    if(token===navigation)return lessonOf('ogura').handle(arg)
+    return
+   }
+   if(teaching){
+    if(id==='ogura')await loadDrill(id)
+    await loadBook(unit)
+   }
    else if(unit&&!unit.build)await loadDrill(id)
    if(cmd==='sources'&&!CREDITS)await loadCredits()
   }catch(e){

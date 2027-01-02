@@ -1,0 +1,26 @@
+.waka{display:grid;gap:10px}
+.waka .row>*{min-width:0;flex:1}
+.waka .row .link{flex:0 0 auto}
+.waka select{width:100%;min-width:0;font-size:16px}
+.wakaToday{flex-direction:column;gap:2px}
+.wakaRow{justify-content:space-between}
+.wakaRow small{font-size:12px}
+.wakaVerse{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;text-align:center}
+.wakaArt{width:100%;height:auto;max-height:72px}
+.wakaVerse .row{display:grid;grid-template-columns:1fr 2.2fr 1fr;font-size:clamp(18px,5.6vw,28px);padding:7px 4px;gap:2px}
+.wakaVerse small{font-size:13px}
+.wakaVerse .row:last-child{background:var(--mint);color:#115b51}
+.wakaVerse .replay{display:grid;justify-items:center;font-size:12px;gap:0}
+.poetry .answers .choiceKey,.poetry .tiles .key{padding:3px;font-size:clamp(14px,4.36vw,22px);line-height:1.38;white-space:pre-line}
+.poetry .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,1fr);gap:5px}
+.poetry .tiles .key:last-child{grid-column:1/-1}
+.poetry .arrange{height:47%;gap:5px;grid-template-rows:1fr 46px}
+.poetry .entry,.poetry .task .correct,.poetry .prompt.phrase{font-size:clamp(16px,min(5vw,3.6vh),24px);line-height:1.4;overflow-wrap:anywhere;white-space:normal;word-break:normal}
+.poetry .entry{display:block;height:auto}
+.poetry .task .feedbackMark{font-size:26px}
+.poetry .answers .showVerse{grid-column:1/-1}
+@media(max-height:540px){.poetry .timer{display:none}.poetry .arrange{height:51%}.poetry .track{margin:0}.poetry .entry,.poetry .task .correct,.poetry .prompt.phrase{font-size:15px}}
+.wakaToday small{color:white}
+.waka>.row button{padding-inline:5px;font-size:clamp(14px,4vw,18px)}
+.poetry .prompt .line{display:block}
+.poetry .prompt:has(.line){line-height:1.32}

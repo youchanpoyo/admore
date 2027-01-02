@@ -18,6 +18,7 @@ async function loadBook(c){
  bookPages.set(c.id,pages)
 }
 function openBook(c){
+ if(c.reader)return c.handle("list")
  // The full catalog can open a later unit. Start with its introductory year.
  const level=Math.max(c.min,learningGrade())
  const pages=bookPages.get(c.id).filter(p=>p.grade<=level)
@@ -47,6 +48,7 @@ function preschoolBook(){
  return little()&&book.c.min<=0&&canDrill(book.c.id)
 }
 function classPage(){
+ if(book.c.reader)return book.c.reader()
  const {c,pages,index}=book,p=pages[index]
  const practice=canDrill(c.id)?c.id:c.related
  const guided=preschoolBook()

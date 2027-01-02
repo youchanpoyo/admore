@@ -25,3 +25,7 @@
 - 地図記号は国土地理院 [地図記号一覧](https://www.gsi.go.jp/kohokocho/map-sign-tizukigou-2022-itiran.html) の記号部分を切り出し、白黒化して作成。[国土地理院のコンテンツ利用条件](https://www.gsi.go.jp/kikakuchousei/kikakuchousei40182.html) に従ってください。
 - 日本地図は [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/)（Public domain、Admin 1, 1:10m）の行政界を簡略化した学習用の略図です。沖縄は別枠に配置し、小さな島の一部を省略しています。
 - 時計・硬貨の模式図、色、形はアプリ内で描画します。効果音は Web Audio、読み上げは端末の Web Speech API を使用します。
+
+### 小倉百人一首（国語の発展教材）
+
+古典本文は著作権保護期間満了。日本語版ウィキソースの投稿者による[小倉百人一首 第240235版](https://ja.wikisource.org/wiki/小倉百人一首?oldid=240235)の仮名本文・作者名を整え、読み・情景の要旨・決まり字を追加したデータ `subjects/japanese/ogura/verses.js` を [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) で提供します。子ども向けの要旨は逐語訳ではありません。決まり字は全札がある場合。第44番は「逢ふ」の読み「あう」と競技での「おお」を区別します。全首暗唱は家庭や学校の課題用の任意の発展学習です。

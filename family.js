@@ -165,6 +165,7 @@ function management(id=manageId){
  panelPage(esc(learner.name),'<div class="sub">'+gradeLabel(learner)+'　学習レベル　'+levelNames[stage(learner).level+1]+'</div>'+
  action('editProfile','プロフィール・生年月日・学習レベル')+action('visibility','教材の表示・非表示')+
  action('readSettings','文字表示')+action('voiceSettings','音声・効果音')+action('parentHistory','学習履歴を確認','primary')+
+ action('waka:parent','百人一首の習得状況')+
  action('confirm:reset','学習履歴をリセット','danger secondary')+action('confirm:delete','プロフィールを削除','danger secondary'),'parent')
 }
 function optionList(id,items,current,label){
