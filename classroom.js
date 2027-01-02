@@ -9,7 +9,7 @@ function canDrill(id){
  return allowed(id)&&learningGrade()>=(unitsById.get(id).drillMin||-1)
 }
 function inProgram(unit,q){
- return (!q.grade||learningGrade()>=q.grade)&&!unit.idRules?.some(rule=>String(q.id).includes(rule.contains)&&learningGrade()<rule.minGrade)
+ return (!q.grade||learningGrade()<unit.min||learningGrade()>=q.grade)&&!unit.idRules?.some(rule=>String(q.id).includes(rule.contains)&&learningGrade()<rule.minGrade)
 }
 async function loadBook(c){
  const [pages]=await Promise.all([loadJSON(c.guide),c.figures&&loadScript(c.figures),...(c.lessonScripts||[]).map(loadScript)])

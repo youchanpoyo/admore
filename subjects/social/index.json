@@ -36,6 +36,13 @@
       "min": 4,
       "max": 5,
       "mixed": true
+    },
+    {
+      "id": "production",
+      "name": "日本の産業",
+      "min": 5,
+      "max": 6,
+      "mixed": true
     }
   ]
 }

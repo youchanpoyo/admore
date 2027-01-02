@@ -23,6 +23,13 @@
       "min": 4,
       "max": 5,
       "mixed": true
+    },
+    {
+      "id": "weather",
+      "name": "天気の変化",
+      "min": 5,
+      "max": 6,
+      "mixed": true
     }
   ]
 }

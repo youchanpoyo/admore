@@ -1,0 +1,126 @@
+[
+  {
+    "id": "月の名前",
+    "grade": 5,
+    "title": "月の名前",
+    "intro": "カレンダーを開いて、音と月を結びつけよう。",
+    "less": "まえ",
+    "more": "つぎ",
+    "min": 0,
+    "max": 11,
+    "start": 0,
+    "note": "自分の誕生月を英語で言ってみよう。",
+    "frames": [
+      [
+        "January",
+        "1月",
+        "January",
+        "en"
+      ],
+      [
+        "February",
+        "2月",
+        "February",
+        "en"
+      ],
+      [
+        "March",
+        "3月",
+        "March",
+        "en"
+      ],
+      [
+        "April",
+        "4月",
+        "April",
+        "en"
+      ],
+      [
+        "May",
+        "5月",
+        "May",
+        "en"
+      ],
+      [
+        "June",
+        "6月",
+        "June",
+        "en"
+      ],
+      [
+        "July",
+        "7月",
+        "July",
+        "en"
+      ],
+      [
+        "August",
+        "8月",
+        "August",
+        "en"
+      ],
+      [
+        "September",
+        "9月",
+        "September",
+        "en"
+      ],
+      [
+        "October",
+        "10月",
+        "October",
+        "en"
+      ],
+      [
+        "November",
+        "11月",
+        "November",
+        "en"
+      ],
+      [
+        "December",
+        "12月",
+        "December",
+        "en"
+      ]
+    ]
+  },
+  {
+    "id": "季節",
+    "grade": 5,
+    "title": "季節",
+    "intro": "一年を四つに分けて覚えよう。",
+    "less": "まえ",
+    "more": "つぎ",
+    "min": 0,
+    "max": 3,
+    "start": 0,
+    "note": "秋は fall とも言うよ。",
+    "frames": [
+      [
+        "spring",
+        "春",
+        "spring",
+        "en"
+      ],
+      [
+        "summer",
+        "夏",
+        "summer",
+        "en"
+      ],
+      [
+        "autumn",
+        "秋",
+        "autumn",
+        "en"
+      ],
+      [
+        "winter",
+        "冬",
+        "winter",
+        "en"
+      ]
+    ]
+  }
+]

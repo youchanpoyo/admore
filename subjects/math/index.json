@@ -254,6 +254,47 @@
       "min": 4,
       "max": 6,
       "mixed": true
+    },
+    {
+      "id": "unlike",
+      "name": "分母のちがう分数",
+      "min": 5,
+      "max": 6,
+      "mixed": true,
+      "shared": [
+        "fraction"
+      ]
+    },
+    {
+      "id": "factors",
+      "name": "倍数・約数・偶数と奇数",
+      "min": 5,
+      "max": 6,
+      "shared": [
+        "fraction"
+      ],
+      "mixed": true
+    },
+    {
+      "id": "percent",
+      "name": "割合と百分率",
+      "min": 5,
+      "max": 6,
+      "mixed": true
+    },
+    {
+      "id": "speed",
+      "name": "速さ・道のり・時間",
+      "min": 5,
+      "max": 6,
+      "mixed": true
+    },
+    {
+      "id": "boxVolume",
+      "name": "直方体・立方体の体積",
+      "min": 5,
+      "max": 6,
+      "mixed": true
     }
   ]
 }

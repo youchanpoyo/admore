@@ -36,6 +36,13 @@
       "min": 4,
       "max": 6,
       "mixed": true
+    },
+    {
+      "id": "months",
+      "name": "英語の月と季節",
+      "min": 5,
+      "max": 6,
+      "mixed": true
     }
   ]
 }

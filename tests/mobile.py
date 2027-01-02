@@ -140,9 +140,12 @@ with sync_playwright() as pw:
   return count===2&&!overlap&&!speaking
  }''')
  print('retry and speech cancellation OK')
+ # The largest banknotes are only part of the upper-grade range.
+ saved_level=ev('learner.level')
+ ev('learner.level=6')
  for w,h in [(320,480),(390,730),(640,360)]:
   p.set_viewport_size(dict(width=w,height=h))
-  for k in ['clock','money','prefecture','count','english','hira','rem','marks','nature','readKanji','kuku']:
+  for k in ['clock','money','prefecture','count','english','hira','rem','marks','nature','readKanji','tenths','parts','area','measure','angle','proverbs','kuku']:
    dims=p.evaluate("""(id)=>{
     changeLesson(id)
     let q=bankFor(lesson).items.at(-1)
@@ -156,6 +159,7 @@ with sync_playwright() as pw:
    if w==320:snap('sample'+k)
    if dims[0]>w or dims[1]>h+1 or dims[-1]!=None and dims[-1]<65:print('layout',w,h,k,dims)
    ev("clean()")
+ p.evaluate("level=>learner.level=level",saved_level)
  p.set_viewport_size(dict(width=360,height=640))
  ev("navigate('home')")
  tap('history');tap('past:0');p.locator('#answersLog summary').tap();p.wait_for_selector('#answersLog .history');tap('back');wait("screen==='history'");tap('back');wait("screen==='home'")
