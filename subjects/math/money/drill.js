@@ -5,10 +5,10 @@ defineDrill('money',()=>{
    if(g!=='こうか'&&coins[i]<1000)continue
    for(let n=1;n<=3;n++){
     const values=[...Array(n).fill(coins[i]),coins[j],coins[k]]
-    out.push(num(values.join('_'),g,'ぜんぶで いくら？','ぜんぶで なんえん かな？',values.reduce((a,b)=>a+b),{art:'coins',values,unit:'えん'}))
+    out.push(num(values.join('_'),g,'ぜんぶで いくら？','ぜんぶで なんえん かな？',values.reduce((a,b)=>a+b),{art:'coins',values,unit:'えん',grade:values.reduce((a,b)=>a+b)>10000?3:values.reduce((a,b)=>a+b)>100?2:1}))
    }
   }
  }
- for(const pay of [100,500,1000,5000])for(let cost=10;cost<pay;cost+=pay<1000?5:25)out.push(num(pay+'c'+cost,'おつり',cost+'えんの ものに '+pay+'えん。おつりは？',numberVoice(cost)+'えんのものに'+numberVoice(pay)+'えん。おつりは？',pay-cost,{unit:'えん',calc:['−',pay,cost]}))
+ for(const pay of [100,500,1000,5000])for(let cost=10;cost<pay;cost+=pay<1000?5:25)out.push(num(pay+'c'+cost,'おつり',cost+'えんの ものに '+pay+'えん。おつりは？',numberVoice(cost)+'えんのものに'+numberVoice(pay)+'えん。おつりは？',pay-cost,{unit:'えん',grade:pay===100?1:2,calc:['−',pay,cost]}))
  return out
 })

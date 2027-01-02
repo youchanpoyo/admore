@@ -45,11 +45,11 @@ function preschoolBatch(ids,count,random,prior){
  }
  return {ids:selected,state:{seen:[...seen],last:selected}}
 }
-function drawPreschool(ids,random){
+function drawBatch(ids,random){
  const key=learningGrade()+'|'+settings.range
  let prior=stats.cycles?.[key]
  if(!prior){
-  const last=learner.log.history.find(r=>r.lesson===lesson.id&&r.little&&!r.review&&!r.weak)
+  const last=learner.log.history.find(r=>r.lesson===lesson.id&&r.little===little()&&(r.range===settings.range||settings.range==='auto')&&!r.review&&!r.weak)
   if(last)prior={seen:last.ids,last:last.ids}
  }
  const batch=preschoolBatch(ids,settings.count,random,prior)

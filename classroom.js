@@ -9,7 +9,7 @@ function canDrill(id){
  return allowed(id)&&learningGrade()>=(unitsById.get(id).drillMin||-1)
 }
 function inProgram(unit,q){
- return !unit.idRules?.some(rule=>String(q.id).includes(rule.contains)&&learningGrade()<rule.minGrade)
+ return (!q.grade||learningGrade()>=q.grade)&&!unit.idRules?.some(rule=>String(q.id).includes(rule.contains)&&learningGrade()<rule.minGrade)
 }
 async function loadBook(c){
  const [pages]=await Promise.all([loadJSON(c.guide),c.figures&&loadScript(c.figures)])
@@ -56,7 +56,8 @@ function classPage(){
  '<div class="lessonCard"><p>'+esc(p.intro)+'</p><div id="illustration"></div><output id="finding" aria-live="polite"></output>'+
  (guided?'':'<div class="adjust">'+action('explore:-1',esc(p.less),'secondary')+action('explore:1',esc(p.more),'secondary')+'</div>')+'</div>'+
  '<p class="takeaway">'+esc(p.note)+'</p><div class="turn">'+(guided?'':action('turn:-1','まえへ','secondary')+
- action('turn:1',index+1===pages.length?'おわる':'つぎへ '+icon('right'),'primary'))+'</div>'+
+ action('turn:1',index+1===pages.length?'おわる':'つぎへ '+icon('right'),index+1===pages.length&&practice?'secondary':'primary'))+'</div>'+
+ (!guided&&practice&&canDrill(practice)&&index+1===pages.length?action('drill:'+practice,(practice===c.id?'ドリルへ':'とけいの れんしゅうへ')+icon('right'),'primary'):'')+
  '<small id="voiceHint"></small></section>')
  if(!guided)app.querySelector('[data-do="turn:-1"]').disabled=!index
  updateFigure()

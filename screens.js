@@ -34,7 +34,7 @@ function changeLesson(id){
   const groups=bankFor(lesson).groups
   const level=stage(p).level
   const index=lesson.graded?Math.max(level-1,0):id==='english'&&level<=0?groups.indexOf('えいごを きこう'):['add','sub'].includes(id)&&level>=2?groups.indexOf(level===2?'2けた':'3けた'):0
-  const initial=little()&&lesson.min<=0?'auto':null
+  const initial=little()&&lesson.min<=0?'auto':lesson.mixed?'*':null
   set[id]={range:initial||groups[index],test:false,random:1,limit:0,total:0,count:10,difficulty:0,circle:7,cross:18}
  }
  settings=set[id]
@@ -310,7 +310,7 @@ function result(){
   return '<section class="panel '+key+'"><h2>'+reasonLabels[key]+'　'+ids.length+t('もん')+'</h2><div class="pills">'+items+'</div></section>'
  }).join('')
  const canRepeat=!admin&&canDrill(r.lesson)&&r.ids.every(id=>{const q=bankFor(lesson).by.get(id);return q&&inProgram(lesson,q)})
- const total=canRepeat&&hideDetails&&little()&&lesson.min<=0?questionSet().length:0
+ const total=canRepeat&&lesson.id!=='kuku'?(settings.count?questionSet().length:0):0
  const next=Math.min(settings.count||total,total)
  const more=next&&next<total
  const buttons=!canRepeat?'':(more?action('nextBatch','つぎの '+next+'もん'+icon('right'),'primary'):'')+

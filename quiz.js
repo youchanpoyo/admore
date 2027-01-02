@@ -57,6 +57,7 @@ function counter(key){
  return mediaImage(single[key]||key)
 }
 function diagram(q){
+ if(q.draw)return figure(q.draw())
  if(q.shown)return '<div class="objects shown">'+(q.n?Array(q.n).fill(counter(q.shown)).join(''):'<span>からっぽ</span>')+'</div>'
  if(q.counts)return '<div class="pictureRows">'+q.counts.map((n,i)=>'<div>'+Array(n).fill(counter(q.pool[i])).join('')+'</div>').join('')+'</div>'
  if(q.row)return '<div class="clueRow">'+q.row.map(k=>mediaImage(k)).join('')+'</div>'
@@ -106,7 +107,7 @@ function start(row,random,review=null,test=exam,weak=false,previous=null,retry=f
  const bank=bankFor(lesson)
  const by=bank.by
  const selectedItems=review?[...new Set(review)].filter(id=>by.has(id)&&inProgram(lesson,by.get(id))):questionSet(row)
- const batch=!review&&little()&&lesson.min<=0?drawPreschool(selectedItems,random):null
+ const batch=!review&&lesson.id!=='kuku'&&settings.count&&settings.count<selectedItems.length?drawBatch(selectedItems,random):null
  let ids=batch?batch.ids:random?shuffle(selectedItems):selectedItems
  if(!batch&&!review&&lesson.id!=='kuku'&&settings.count)ids=ids.slice(0,settings.count)
  if(!ids.length)return goBack()

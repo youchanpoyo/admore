@@ -2,7 +2,7 @@ function drill(op){
  const data=[]
  function add(a,b,g){
   const v=arithmetic(op,a,b)
-  data.push(num(a+'_'+b,g,a+' '+op+' '+b,expression(op,a,b),v,{calc:[op,a,b]}))
+  data.push(num(a+'_'+b,g,a+' '+op+' '+b,expression(op,a,b),v,{calc:[op,a,b],grade:g==='2けた'?2:g==='3けた'?3:0}))
  }
  for(let a=0;a<=20;a++)for(let b=0;b<=10;b++){
   const v=arithmetic(op,a,b)

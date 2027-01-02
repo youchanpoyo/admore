@@ -94,6 +94,13 @@
       "child": "字",
       "picture": "りんご",
       "puzzle": true
+    },
+    {
+      "id": "dateWords",
+      "name": "ひづけの よみかた",
+      "min": 1,
+      "max": 2,
+      "mixed": true
     }
   ]
 }

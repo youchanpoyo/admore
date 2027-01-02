@@ -28,7 +28,17 @@
       "id": "hole",
       "name": "あなうめ けいさん",
       "min": 1,
-      "max": 3
+      "max": 3,
+      "idRules": [
+        {
+          "contains": "×",
+          "minGrade": 2
+        },
+        {
+          "contains": "÷",
+          "minGrade": 3
+        }
+      ]
     },
     {
       "id": "kuku",
@@ -157,6 +167,19 @@
       "child": "量",
       "picture": "りんご",
       "puzzle": true
+    },
+    {
+      "id": "hundred",
+      "name": "100までの かず",
+      "min": 1,
+      "max": 1,
+      "mixed": true
+    },
+    {
+      "id": "position",
+      "name": "なんばんめ",
+      "min": 1,
+      "max": 1
     }
   ]
 }

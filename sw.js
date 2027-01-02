@@ -1,5 +1,5 @@
 // The worker stages a complete offline release. Unchanged resources stay local.
-const build=16
+const build=17
 importScripts('./release.js?v='+build)
 const prefix='manabi:'+self.registration.scope+'-'
 const cacheName=prefix+build
