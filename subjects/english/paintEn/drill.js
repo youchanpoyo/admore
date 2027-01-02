@@ -1,0 +1,1 @@
+defineDrill('paintEn',()=>paintedQuiz(true))

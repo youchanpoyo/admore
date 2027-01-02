@@ -5,6 +5,8 @@ const lessonOf=id=>unitsById.get(id)
 const allowed=id=>learner&&!learner.hidden.includes(id)
 const little=()=>stage(learner).level<=0
 const visibleLessons=()=>catalog.filter(c=>allowed(c.id)&&stage(learner).level>=c.min&&stage(learner).level<=c.max)
+// One mode per preschool subject, stored with this learner.
+const quizSelected=()=>learner.prefs.quizMode?.[subject]??true
 const field=c=>little()?c.child||c.subject:c.subject
 Object.assign(paths,{speaker:'M3 9H7L12 5V19L7 15H3Z M16 9Q19 12 16 15 M19 5Q26 12 19 19'})
 Object.assign(grades,{
@@ -24,6 +26,10 @@ function bankFor(c){
  }
  return bankCache
 }
+function preschoolRange(id,groups){
+ if(['patterns','moreLess','helpers','uses','count'].includes(id))return '*'
+ if(id==='bodyParts'||id==='digits')return groups[1]
+}
 function changeLesson(id){
  lesson=lessonOf(id)
  const p=learner,set=p.settings
@@ -32,7 +38,8 @@ function changeLesson(id){
   const groups=bankFor(lesson).groups
   const level=stage(p).level
   const index=lesson.graded?Math.max(level-1,0):id==='english'&&level<=0?groups.indexOf('えいごを きこう'):['add','sub'].includes(id)&&level>=2?groups.indexOf(level===2?'2けた':'3けた'):0
-  set[id]={range:groups[index],test:false,random:1,limit:0,total:0,count:little()?5:10,difficulty:0,circle:7,cross:18}
+  const initial=level===0?preschoolRange(id,groups):null
+  set[id]={range:initial||groups[index],test:false,random:1,limit:0,total:0,count:little()?5:10,difficulty:0,circle:7,cross:18}
  }
  settings=set[id]
  if(id!=='kuku'&&settings.range!=='*'&&!bankFor(lesson).groups.includes(settings.range))settings.range=bankFor(lesson).groups[0]
@@ -72,15 +79,24 @@ function home(){
  '<section class="block"><div class="row"><h2>'+t('きょう')+'の '+t('きろく')+'</h2>'+action('history','くわしく'+icon('right'),'link')+'</div>'+summary+'</section>'+
  '<div class="foot">'+action('picker','つかう ひとを かえる','link')+action('parent','保護者','link')+'</div>'+addHome())
 }
+function courseLink(c,every){
+ const picture=c.picture||lessonPics[c.id]
+ const subtitle=every?(c.min<1?'ようじから':c.min+'ねんせいから'):''
+ const name='<span>'+label(c)+(subtitle?'<small>'+subtitle+'</small>':'')+'</span>'
+ return action('course:'+c.id,(picture?mediaImage(picture):'')+name+icon('right'),'panel course')
+}
 function listLessons(every=false){
  const list=every?catalog.filter(c=>allowed(c.id)&&(canDrill(c.id)||bookAvailable(c))):visibleLessons().filter(c=>field(c)===subject)
  const groups=every?subjectKeys:[subject]
+ const preschool=!every&&little()
+ const mode=preschool?tabs('quizMode',['せつめい','くいず'],Number(quizSelected()),'べんきょうの しかた'):''
+ const level=learningGrade()
+ const rank=c=>c.id==='kuku'?-1:preschool&&c.puzzle?2:Math.abs(c.min-level)
  const body=groups.map(g=>{
-  const items=list.filter(c=>!every||g===c.subject).sort((a,b)=>Number(b.id==='kuku')-Number(a.id==='kuku')||Math.abs(a.min-stage(learner).level)-Math.abs(b.min-stage(learner).level))
-  return items.length?(every?'<h2>'+t(subjects[g])+'</h2>':'')+'<div class="courseList">'+items.map(c=>
-   action('course:'+c.id,((c.picture||lessonPics[c.id])?mediaImage(c.picture||lessonPics[c.id]):'')+'<span>'+label(c)+(every?'<small>'+(c.min<1?'ようじから':c.min+'ねんせいから')+'</small>':'')+'</span>'+icon('right'),'panel course')).join('')+'</div>':''
+  const items=list.filter(c=>!every||g===c.subject).sort((a,b)=>rank(a)-rank(b))
+  return items.length?(every?'<h2>'+t(subjects[g])+'</h2>':'')+'<div class="courseList">'+items.map(c=>courseLink(c,every)).join('')+'</div>':''
  }).join('')
- shell(heading(every?'すべての べんきょう':t(subjects[subject]),body||'<p>ほごしゃに きいてね</p>'))
+ shell(heading(every?'すべての べんきょう':t(subjects[subject]),mode+(body||'<p>ほごしゃに きいてね</p>')))
 }
 function selector(hint=true){
  return tabs('format',[formatName(false),formatName(true)],Number(exam),'こたえかた')+(hint?'<p class="how">'+(exam?'さいごに まるつけ':'すぐに まるつけ')+'</p>':'')
@@ -97,7 +113,7 @@ function lessonSetup(){
  const range=bank.groups.length>1?'<label>はんい'+optionList('scope',[...groups,[-1,'ぜんぶ']],bank.groups.indexOf(settings.range),'はんい')+'</label>':''
  const size=optionList('count',[...counts,[0,'ぜんぶ '+n+'もん']],settings.count>=n?0:settings.count,'もんだいすう')
  const first=bank.items.find(q=>q.group===settings.range)||bank.items[0]
- const choice=['image','text'].includes(first.kind)
+ const choice=!first.grid&&['image','text'].includes(first.kind)
  const difficulty=choice?'<label>えらぶ かず'+optionList('difficulty',[[0,'おまかせ'],[2,'2つ'],[3,'3つ'],[4,'4つ']],settings.difficulty,'えらぶかず')+'</label>':''
  const hearing=lesson.listen?'<label class="checkRow"><input type="checkbox" id="listen" '+(settings.listen?'checked':'')+'>きいて とく</label>':''
  const hint=exam?settings.total?time(settings.total*1000,false):'せいげんなし':settings.limit?'1もん '+settings.limit+'びょう':'せいげんなし'
@@ -241,6 +257,7 @@ function weakLink(count){
 function itemLabel(id){
  const q=bankFor(lesson).by.get(id)
  if(!q)return esc(id)
+ if(q.record)return esc(q.record)
  if(q.strip)return q.strip.join('・')+'…'
  if(q.pairs)return q.title+' りんご'+q.pairs[0]+' いちご'+q.pairs[1]
  if(q.displayAnswer)return esc(q.title)
@@ -405,7 +422,7 @@ function goBack(){
  scrollTo(0,prev.scroll)
 }
 function guide(){
- const text=screen==='home'?'べんきょうするものを えらんでね':screen==='subject'?subjects[subject]+'。べんきょうするものを えらんでね':screen==='lesson'?lesson.name+'。はじめるを おしてね':screen==='kuku'?'くく。だんを えらんでね':''
+ const text=screen==='home'?'べんきょうするものを えらんでね':screen==='subject'?subjects[subject]+(little()?(quizSelected()?'。くいずを えらんでね':'。せつめいを えらんでね'):'。べんきょうするものを えらんでね'):screen==='lesson'?lesson.name+'。はじめるを おしてね':screen==='kuku'?'くく。だんを えらんでね':''
  if(text)speak(text,'ja',()=>{if(el('speechNotice'))return;app.insertAdjacentHTML('beforeend','<div class="note" id="speechNotice">おとが でません。たんまつの おんせいを かくにんしてね。</div>')})
 }
 function show(name){
@@ -435,10 +452,13 @@ async function dispatch(value){
  const [cmd,arg]=value.split(':')
  if(!round){
   const id=cmd==='past'?learner?.log.history[+arg]?.lesson:
-   ['course','teach','drill','weakCourse'].includes(cmd)?arg:
+   ['course','teach','drill','weakCourse','beginQuiz'].includes(cmd)?arg:
    ['history','parentHistory'].includes(cmd)?'kuku':null
   const unit=id&&lessonOf(id)
-  const teaching=unit&&(cmd==='teach'||cmd==='course'&&!unit.quick)&&bookAvailable(unit)
+  const quickStart=unit&&little()&&unit.min<=0&&canDrill(id)&&(
+   cmd==='course'&&screen==='subject'&&quizSelected()||
+   cmd==='beginQuiz'&&screen==='classroom'&&book.c===unit)
+  const teaching=unit&&!quickStart&&(cmd==='teach'||cmd==='course'&&!unit.quick)&&bookAvailable(unit)
   try{
    if(teaching)await loadBook(unit)
    else if(unit&&!unit.build)await loadDrill(id)
@@ -448,6 +468,11 @@ async function dispatch(value){
    return
   }
   if(token!==navigation)return
+  if(quickStart&&!admin){
+   remember()
+   changeLesson(id)
+   return start(0,order)
+  }
   if(teaching&&allowed(id)&&!admin)return openBook(unit)
   if(cmd==='drill'||cmd==='course'){
    if(!canDrill(id))return
@@ -476,6 +501,14 @@ function performAction(value){
  if(!learner)return
  if(name==='back')return goBack()
  if(name==='guide')return guide()
+ if(name==='quizMode'&&screen==='subject'&&little()){
+  const modes=learner.prefs.quizMode??={}
+  modes[subject]=a==='1'
+  save()
+  app.querySelectorAll('[data-do^="quizMode:"]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.do===value)))
+  if(learner.voice.guide)guide()
+  return
+ }
  if(name==='course'&&canDrill(a)){
   if(a==='kuku'){remember();changeLesson(a);return show('kuku')}
   return navigate('lesson',a)

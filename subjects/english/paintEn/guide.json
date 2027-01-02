@@ -1,0 +1,80 @@
+[
+  {
+    "id": "both",
+    "grade": 0,
+    "title": "いろと かたち",
+    "intro": "えいごで いろと かたちを きいてみよう。",
+    "less": "まえ",
+    "more": "つぎ",
+    "min": 0,
+    "max": 6,
+    "start": 0,
+    "note": "さいしょは いろ、つぎは かたち。ふたつ あう えを えらぼう。",
+    "frames": [
+      [
+        [
+          "あか",
+          "まる"
+        ],
+        "あかの まる ・ red circle",
+        "red circle",
+        "en"
+      ],
+      [
+        [
+          "あお",
+          "まる"
+        ],
+        "あおの まる ・ blue circle",
+        "blue circle",
+        "en"
+      ],
+      [
+        [
+          "あお",
+          "しかく"
+        ],
+        "あおの しかく ・ blue square",
+        "blue square",
+        "en"
+      ],
+      [
+        [
+          "きいろ",
+          "ほし"
+        ],
+        "きいろの ほし ・ yellow star",
+        "yellow star",
+        "en"
+      ],
+      [
+        [
+          "みどり",
+          "さんかく"
+        ],
+        "みどりの さんかく ・ green triangle",
+        "green triangle",
+        "en"
+      ],
+      [
+        [
+          "むらさき",
+          "はーと"
+        ],
+        "むらさきの はーと ・ purple heart",
+        "purple heart",
+        "en"
+      ],
+      [
+        [
+          "ぴんく",
+          "ほし"
+        ],
+        "ぴんくの ほし ・ pink star",
+        "pink star",
+        "en"
+      ]
+    ],
+    "painted": true
+  }
+]

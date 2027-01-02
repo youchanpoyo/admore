@@ -64,6 +64,15 @@ vm.runInContext(`{
   if(q.kind==='number')check(numericMatch(q,q.parts)&&!spokenAnswer(q).includes('undefined'),q.id)
   if(q.art==='clock')check(q.h>=1&&q.h<=12&&q.m>=0&&q.m<60&&q.answer===q.h+'じ '+q.m+'ふん',q.id)
   if(q.pool)check(choiceSet(q,4).length===(q.pairs?2:4),'pool '+q.id)
+  if(q.tray)check(q.tray.filled+Number(q.answer)===q.tray.n&&MEDIA[q.tray.pic],'tray')
+  if(q.paint)check(q.pool.every(s=>{const [h,f]=q.paint[s];return colors[h]&&shapes[f]&&s===h+'の '+f}),'colored shape')
+  if(c.id==='chain')check(q.pool.filter(k=>q.art.at(-1)===k[0]).join()===q.answer,'chain '+q.id)
+  if(q.grid){
+   const [reference,dir]=q.title.split('の ')
+   const from=q.grid.indexOf(reference),to=q.grid.indexOf(q.answer)
+   const delta={'うえ？':-2,'した？':2,'みぎ？':1,'ひだり？':-1}[dir.replace('は？','？')]
+   check(from>=0&&to>=0&&to===from+delta&&(Math.abs(delta)===2||Math.floor(from/2)===Math.floor(to/2)),'location '+q.id)
+  }
   if(q.pairs)check(q.pairs[0]!==q.pairs[1]&&((q.pairs[0]>q.pairs[1])===(q.group==='おおい'))===(q.answer==='りんご'),'count comparison')
   if(q.strip)check(q.answer===q.strip[(q.strip.length-1)/2]&&q.strip.every(k=>colors[k]||shapes[k]),'repetition')
  }

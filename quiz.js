@@ -53,6 +53,10 @@ function mediaImage(key,alt=''){
  return '<img class="picture" src="'+MEDIA[key]+'" alt="'+esc(alt)+'">'
 }
 function diagram(q){
+ if(q.tray){
+  const {pic,n,filled}=q.tray
+  return '<div class="countTray">'+seq(n).map(i=>i<filled?'<span>'+mediaImage(pic)+'</span>':'<span class="empty"></span>').join('')+'</div>'
+ }
  if(q.ten)return figure(tenFrame(...q.ten))
  if(q.strip)return '<div class="pictureRows"><div>'+q.strip.map(k=>mediaImage(k)).join('')+'<b>？</b></div></div>'
  if(q.pairs)return '<div class="pictureRows">'+q.pairs.map((n,i)=>'<div>'+Array(n).fill(mediaImage(i?'いちご':'りんご')).join('')+'</div>').join('')+'</div>'
@@ -73,7 +77,11 @@ function diagram(q){
  if(q.art==='count')return '<div class="objects">'+Array(q.n).fill(mediaImage(q.pic)).join('')+'</div>'
  return mediaImage(q.art)
 }
+function paintedShape([hue,shape]){
+ return '<svg class="shape" viewBox="0 0 100 100" role="img" aria-label="'+esc(hue+'の '+shape)+'"><path fill="'+colors[hue]+'" d="'+shapes[shape]+'"/></svg>'
+}
 function displayChoice(q,s){
+ if(q.paint)return paintedShape(q.paint[s])
  if(q.kind==='image')return mediaImage(s)
  if(q.art==='map'){
   const reading=prefReadings[JP.findIndex(p=>p[0]===s)]
@@ -193,8 +201,8 @@ function renderPrompt(r){
   controls.innerHTML='<div class="tiles">'+r.tiles.map((x,i)=>action('tile:'+i,x,'key')).join('')+'</div><div class="row">'+action('undo','けす','secondary')+submit+'</div>'
   updateFields()
  }else{
-  r.choices=choiceSet(q,r.level|| (r.little?stage(learner).level<0?2:3:4))
-  controls.className='answers '+(q.kind==='image'?'pictures ':'')+'choices'+r.choices.length
+  r.choices=q.grid||choiceSet(q,r.level||(learningGrade()<0?2:4))
+  controls.className='answers '+(q.grid?'spatial ':'')+(q.kind==='image'?'pictures ':'')+'choices'+r.choices.length
   controls.innerHTML=r.choices.map((x,i)=>action('pickAnswer:'+i,displayChoice(q,x),'key choiceKey',q.kind==='image'?String(i+1):'')).join('')
  }
 }

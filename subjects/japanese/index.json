@@ -85,6 +85,15 @@
       "name": "は・を・へ の かきかた",
       "min": 1,
       "max": 2
+    },
+    {
+      "id": "chain",
+      "name": "えで しりとり",
+      "min": 0,
+      "max": 1,
+      "child": "字",
+      "picture": "りんご",
+      "puzzle": true
     }
   ]
 }

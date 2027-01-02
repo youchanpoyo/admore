@@ -382,3 +382,18 @@ main[data-page="home"] h1{font-size:clamp(20px,6vw,28px)}
 .pictureRows>div{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:center;gap:4px}
 .pictureRows>div>*{height:min(13vw,8vh);width:100%;object-fit:contain;border-radius:9px}
 .pictureRows b{display:grid;place-items:center;font-size:24px;background:white}
+
+/* Keep the familiar subject cards below one shared switch on small screens. */
+.junior [data-page=subject] .switch [aria-pressed=true]{background:var(--accent)}
+.junior [data-page=subject] .switch button{min-height:44px}
+.junior [data-page=subject] .panel.course{padding:clamp(6px,calc(9vh - 47px),16px) 12px}
+@media(max-height:610px){
+ .junior [data-page=subject] .courseList{gap:8px}
+ .junior [data-page=subject] .panel.course{min-height:54px;padding:6px 10px}
+ .junior [data-page=subject] .course .picture,.junior [data-page=subject] .course .shape{width:39px;height:39px}
+}
+.countTray{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;width:min(100%,55vh)}
+.countTray span{position:relative;aspect-ratio:1;border:2px solid var(--line);border-radius:12px;min-width:0}
+.countTray .picture{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:3px;border-radius:10px}
+.countTray .empty{border:2px dashed var(--accent);background:var(--mint)}
+@media(orientation:portrait){.general .answers.spatial{height:54%}}

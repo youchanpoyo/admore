@@ -10,6 +10,18 @@
       "min": -1,
       "max": 6,
       "child": "英"
+    },
+    {
+      "id": "paintEn",
+      "name": "えいごで いろと かたち",
+      "min": 0,
+      "max": 1,
+      "child": "英",
+      "picture": "ほし",
+      "puzzle": true,
+      "shared": [
+        "paint"
+      ]
     }
   ]
 }

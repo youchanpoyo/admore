@@ -26,11 +26,11 @@ function openBook(c){
  book={c,pages,index}
  setPage(index)
 }
-function setPage(index){
+function setPage(index,fromEnd=false){
  stopVoice()
  const page=book.pages[index]
  if(!page)return
- book={...book,index,n:page.start}
+ book={...book,index,n:fromEnd?page.max:page.start}
  const bookmarks=learner.log.bookmarks??={}
  if(bookmarks[book.c.id]!==page.id){bookmarks[book.c.id]=page.id;save()}
  show('classroom')
@@ -41,19 +41,24 @@ function figure(body){
 function caption(x,y,text,fill='#1d3541',size=15){
  return '<text x="'+x+'" y="'+y+'" fill="'+fill+'" text-anchor="middle" font-size="'+size+'" font-weight="700">'+esc(text)+'</text>'
 }
+function preschoolBook(){
+ return little()&&book.c.min<=0&&canDrill(book.c.id)
+}
 function classPage(){
  const {c,pages,index}=book,p=pages[index]
  const practice=canDrill(c.id)?c.id:c.related
- const link=practice&&canDrill(practice)?action('drill:'+practice,(practice===c.id?'ドリル':'とけい')+icon('right'),'link'):''
+ const guided=preschoolBook()
+ const link=guided?action('drill:'+c.id,icon('settings'),'replay','くいずの せってい'):
+  practice&&canDrill(practice)?action('drill:'+practice,(practice===c.id?'ドリル':'とけい')+icon('right'),'link'):''
  const select=optionList('chapter',pages.map((x,i)=>[i,(i+1)+'　'+x.title]),index,'じゅぎょうを えらぶ')
  shell('<section class="reader"><div class="row"><h1>'+label(c)+'</h1>'+link+action('narrate',icon('speaker'),'replay','せつめいを きく')+'</div>'+
  '<div class="chapter">'+select+'<small>'+ (index+1)+' / '+pages.length+'</small></div>'+
  '<div class="lessonCard"><p>'+esc(p.intro)+'</p><div id="illustration"></div><output id="finding" aria-live="polite"></output>'+
- '<div class="adjust">'+action('explore:-1',esc(p.less),'secondary')+action('explore:1',esc(p.more),'secondary')+'</div></div>'+
- '<p class="takeaway">'+esc(p.note)+'</p><div class="turn">'+action('turn:-1','まえへ','secondary')+
- action('turn:1',index+1===pages.length?'おわる':'つぎへ '+icon('right'),'primary')+'</div>'+
+ (guided?'':'<div class="adjust">'+action('explore:-1',esc(p.less),'secondary')+action('explore:1',esc(p.more),'secondary')+'</div>')+'</div>'+
+ '<p class="takeaway">'+esc(p.note)+'</p><div class="turn">'+(guided?'':action('turn:-1','まえへ','secondary')+
+ action('turn:1',index+1===pages.length?'おわる':'つぎへ '+icon('right'),'primary'))+'</div>'+
  '<small id="voiceHint"></small></section>')
- app.querySelector('[data-do="turn:-1"]').disabled=!index
+ if(!guided)app.querySelector('[data-do="turn:-1"]').disabled=!index
  updateFigure()
  if(learner.voice.auto)readBook()
 }
@@ -61,10 +66,11 @@ function classPage(){
 function defineCards(id,pages){
  defineFigures(id,Object.fromEntries(pages.map(p=>[p.id,n=>{
   const [art,finding]=p.frames[n]
-  return [{cards:Array.isArray(art)?art:[art]},finding]
+  return [{cards:Array.isArray(art)?art:[art],painted:p.painted},finding]
  }])))
 }
-function renderCards(cards){
+function renderCards(cards,painted){
+ if(painted)return '<div class="demoCards"><div class="demoCell">'+paintedShape(cards)+'</div></div>'
  return '<div class="demoCards" data-size="'+cards.length+'">'+cards.map(item=>{
   const visual=MEDIA[item]||colors[item]||shapes[item]
   return '<div class="demoCell">'+(visual?mediaImage(item):'<span class="'+(String(item).length>7?'long':'')+'">'+esc(item)+'</span>')+'</div>'
@@ -73,8 +79,16 @@ function renderCards(cards){
 function updateFigure(){
  const {c,pages,index,n}=book,p=pages[index]
  const [body,finding]=diagrams.get(c.id)[p.id](n)
- el('illustration').innerHTML=body.cards?renderCards(body.cards):figure(body)
+ el('illustration').innerHTML=body.cards?renderCards(body.cards,body.painted):figure(body)
  el('finding').textContent=finding
+ if(preschoolBook()){
+  const end=n===p.max&&index===pages.length-1
+  const turn=app.querySelector('.turn')
+  turn.innerHTML=action('explore:-1','まえへ','secondary')+
+   action(end?'beginQuiz:'+c.id:'explore:1',(end?'くいずへ':'つぎへ')+icon('right'),'primary')
+  turn.firstElementChild.disabled=!index&&n===p.min
+  return
+ }
  app.querySelector('[data-do="explore:-1"]').disabled=n<=p.min
  app.querySelector('[data-do="explore:1"]').disabled=n>=p.max
 }
@@ -91,8 +105,13 @@ function bookAction(name,a){
  const p=book.pages[book.index]
  if(name==='explore'){
   stopVoice()
+  if(preschoolBook()){
+   if(a==='1'&&book.n===p.max)return setPage(book.index+1)
+   if(a==='-1'&&book.n===p.min)return setPage(book.index-1,true)
+  }
   book.n=Math.max(p.min,Math.min(p.max,book.n+Number(a)))
   updateFigure()
+  if(learner.voice.auto&&preschoolBook()&&!p.frames)readBook()
   if(learner.voice.auto&&p.frames){
    const f=p.frames[book.n]
    speak(f[2]||f[1],f[3]||'ja')
