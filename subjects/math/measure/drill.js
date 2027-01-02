@@ -3,9 +3,9 @@ defineDrill('measure',()=>{
  for(const cm of [true,false])for(let n=1;n<=(cm?10:100);n++){
   const unit=cm?'cm':'mm',unitName=unitNames[unit]
   const origin=cm?0:Math.floor((n-1)/10)*10
-  const q=num((cm?'cm':'r')+n,'ものさし','あおい せんは なん '+unit+'？','あおい せんは なん'+unitName+'？',n,{
+  const q=num((cm?'cm':'r')+n,'ものさし',origin?'せんの みぎはしは なん mm？':'あおい せんは なん '+unit+'？',origin?'みぎはしの めもりは なんみりめーとる？':'あおい せんは なん'+unitName+'？',n,{
    unit,draw:()=>measureRuler(n,unit),record:'ものさし '+n+' '+unit,
-   explain:origin+' から '+(n-origin)+' めもりで '+n+' '+unit,step:cm?0:origin?4:2})
+   explain:origin+' '+unit+' から '+(n-origin)+' めもりで '+n+' '+unit,step:cm?0:origin?4:2})
   out.push(asChoices(q,seq(10,origin+1)))
  }
  for(let n=1;n<=10;n++)for(const type of ['dL','mL','change']){

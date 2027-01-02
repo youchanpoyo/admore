@@ -21,14 +21,14 @@
   kuku:items=>[2,5,3,4,6,7,8,9,1].map(row=>step(row+'のだん',items.filter(q=>q.calc[1]===row))),
   div:division,rem:division,
   clock:bySkill(['ちょうど','はん','5ふんずつ','1ぷんずつ'],q=>q.m===0?0:q.m===30?1:q.m%5===0?2:3),
-  elapsed:bySkill(['同じ時の中で','次の時まで','時をまたぐ','前の時刻','1時間より長い計算'],q=>{
+  elapsed:bySkill(['5ふんずつ かぞえる','あとの じこく','つぎの 時まで','時を またぐ','まえの じこく','1時間より ながい 計算'],q=>{
    const d=q.delta??(q.to-q.from)
-   return Math.abs(d)>60?4:d<0?3:q.from%60+d<60?0:q.from%60+d===60?1:2
+   return Math.abs(d)>60?5:d<0?4:q.from%60+d<60?(q.to?0:1):q.from%60+d===60?2:3
   }),
   money:bySkill(['おなじ こうか','いろいろな こうか','おさつと こうか','おつり'],q=>!q.values?3:q.values[0]>=1000?2:new Set(q.values).size===1?0:1),
   length:units,volume:units,weight:units,
   measure:bySkill(['ものさし ・ cm','ます ・ dL','1 cm を 10こに','ます ・ mL','つづきの mm','dL から mL']),
-  timeUnits:bySkill(['にち・じかん・ふん','1にちと 1じかん','はりと じかん','じかんの よみかえ']),
+  timeUnits:bySkill(['にち・じかん・ふん','1にちと 1じかん','はりと じかん','じかんの よみかえ','ふんと びょう']),
   digits:bySkill(['0〜5','6〜10','11〜20','ふえる ならび','へる ならび','ならべかえ'],q=>q.tokens?5:q.sequence?q.id.startsWith('line:1:')?3:4:q.group==='0〜5'?0:q.group==='6〜10'?1:2,[2,3,4]),
   count:bySkill(['1〜3','4と 5','6〜10','えらんで かぞえる'],q=>q.row?3:q.n<=3?0:q.n<=5?1:2,[2,3,4,4]),
   patterns:byTopic,

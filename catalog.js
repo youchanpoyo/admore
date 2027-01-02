@@ -22,14 +22,20 @@ function clockVoice(h,m){
  const hr=({4:'よ',7:'しち',9:'く'})[h]||numberVoice(h)
  const prefix=hr+'じ'
  if(!m)return prefix+'ちょうど'
+ return prefix+minuteVoice(m)
+}
+function minuteSuffix(m){return [0,1,3,4,6,8].includes(m%10)?'ぷん':'ふん'}
+function minuteVoice(m){
  const end=['じゅっぷん','いっぷん','にふん','さんぷん','よんぷん','ごふん','ろっぷん','ななふん','はっぷん','きゅうふん']
- return prefix+(m>10?(m%10?numberVoice(m-m%10):numberVoice(Math.floor(m/10))):'')+end[m%10]
+ if(!m)return 'れいふん'
+ if(m%10)return (m>10?numberVoice(m-m%10):'')+end[m%10]
+ return numberVoice(m).replace(/じゅう$/,'じゅっ').replace(/ひゃく$/,'ひゃっ')+'ぷん'
 }
 function spokenAnswer(q){
  if(q.answerSay)return q.answerSay
  if(q.kind!=='number')return q.answer
  if(q.format==='fraction')return numberVoice(q.parts[1])+'ぶんの'+numberVoice(q.parts[0])
- if(q.unit==='ふん')return clockVoice(1,+q.answer).slice(3)
+ if(q.unit==='ふん'||q.unit==='ぷん')return minuteVoice(+q.answer)
  if(q.fields?.[0]==='じ')return clockVoice(...q.parts.map(Number))
  if(q.fields)return numberVoice(q.parts[0])+'あまり'+numberVoice(q.parts[1])
  return numberVoice(q.answer)+(unitNames[q.unit]||q.unit||'')

@@ -67,6 +67,6 @@ function wakaPlan(songs,today=dayKey()){
  const count=Math.max(0,3-wakaSequence.filter(p=>seen(p)?.first===today).length)
  const fresh=wakaSequence.filter(p=>!seen(p)).slice(0,count)
  const repeat=due.map(p=>(seen(p).retry||['four','gap','hear','sort','recite','recite'][seen(p).level])+p.n)
- const ids=[...fresh.map(p=>'pair'+p.n),...repeat,...fresh.map(p=>'four'+p.n),...fresh.map(p=>'sort'+p.n)]
+ const ids=[...fresh.map(p=>'pair'+p.n),...repeat,...fresh.map(p=>'four'+p.n),...fresh.map(p=>'sort'+p.n),...fresh.map(p=>'recite'+p.n)]
  return {fresh,due,ids}
 }

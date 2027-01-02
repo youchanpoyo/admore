@@ -56,6 +56,11 @@ defineDrill('particles',()=>{
 ]
  return topics.flatMap(([group,rows])=>[0].flatMap(i=>rows.map(pair=>{
   const title=pair[i],answer=pair[1-i]
-  return pick(group+'-'+i+'-'+pair[0],group,title,title+'。あうのは どれ？',answer,rows.map(row=>row[1-i]),{guide:'あうのは どれ？'})
+  const pairLetters=['はわ','をお','へえ'].find(x=>x.includes(answer))
+  const word=title.match(/（(.+)）/)[1]
+  const clue=({わに:'おおきな くちの どうぶつ',おに:'せつぶんに まめを まく あいて',わたし:'じぶんの こと',おかし:'くっきーや あめ',えんぴつ:'もじを かく どうぐ',えき:'でんしゃに のる ところ'})[word]
+  const sentence=word.length>1?word:title.split('（')[0].replace('□',word)
+  return pick(group+'-'+i+'-'+pair[0],group,word.length>1?title.split('（')[0]:title,
+   sentence+'。どちらを かくかな？',answer,[...pairLetters],{guide:clue||'どちらを かくかな？',count:2,explain:title.split('（')[0].replace('□',answer)})
  })))
 })

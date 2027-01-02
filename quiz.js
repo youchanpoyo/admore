@@ -90,8 +90,9 @@ function paintedShape([hue,shape]){
  return '<svg class="shape" viewBox="0 0 100 100" role="img" aria-label="'+esc(hue+'の '+shape)+'"><path fill="'+colors[hue]+'" d="'+shapes[shape]+'"/></svg>'
 }
 function displayChoice(q,s){
+ if(q.fields?.[0]==='じ')return esc(s).replace(/(\d+)ふん$/,(_,m)=>+m?m+minuteSuffix(+m):'ちょうど')
  if(q.poem)return esc(s).replaceAll('　','<br>')
- if(q.optionUnit==='ぷん'||q.optionUnit==='ふん')return esc(s)+' '+([0,1,3,4,6,8].includes(+s%10)?'ぷん':'ふん')
+ if(q.optionUnit==='ぷん'||q.optionUnit==='ふん')return esc(s)+' '+minuteSuffix(+s)
  if(q.optionUnit)return esc(s)+' '+esc(q.optionUnit)
  if(q.paint)return paintedShape(q.paint[s])
  if(q.kind==='image')return mediaImage(s)
@@ -235,7 +236,7 @@ function updateFields(){
   app.querySelectorAll('.tiles button').forEach((b,i)=>b.disabled=r.steps.includes(i))
   app.querySelector('.send').disabled=r.steps.length!==r.tiles.length
  }else{
-  entry.innerHTML=r.inputs.map((v,i)=>action('field:'+i,v||'?',i===r.field?'active':'')+(q.format==='fraction'&&i===0?' / ':q.fields?.[i]||'')).join('')+(q.unit||'')
+  entry.innerHTML=r.inputs.map((v,i)=>action('field:'+i,v||'?',i===r.field?'active':'')+(q.format==='fraction'&&i===0?' / ':q.fields?.[i]==='ふん'&&v?minuteSuffix(+v):q.fields?.[i]||'')).join('')+(q.unit||'')
   if(q.calc?.[0]==='÷'&&q.fields)entry.innerHTML=action('field:0',r.inputs[0]||'?',!r.field?'active':'')+' あまり '+action('field:1',r.inputs[1]||'?',r.field?'active':'')
   const next=r.inputs.findIndex(x=>!x||x.endsWith('.'))
   const send=app.querySelector('.send')
@@ -348,17 +349,17 @@ function grade(good,elapsed,timedOut=false){
   if(good)mark.innerHTML='<svg viewBox="0 0 300 300" role="img" aria-label="まる"><circle cx="150" cy="150" r="131" stroke="#ef302c" stroke-width="28" fill="none"/><text x="150" y="164" text-anchor="middle" fill="#1d3541" font-family="Arial,sans-serif" font-size="40" font-weight="700">'+expr(r.id)+' = '+r.expected+'</text></svg>'
   else mark.textContent=r.little?'こたえだよ':'✕'
  }else{
-  const correct=q.pool?r.choices.indexOf(q.answer):-1
+  const correct=q.pool&&q.kind!=='recite'?r.choices.indexOf(q.answer):-1
   if(correct>=0)app.querySelectorAll('.choiceKey')[correct].classList.add('solution')
-  const message=q.kind==='recite'?(good?'いえたね！':'また やろう') :good?'まる！':r.little?'こたえは…':timedOut?'じかんぎれ':'✕'
-  el('task').innerHTML='<div class="feedbackMark">'+message+'</div><div class="correct">'+esc(q.displayAnswer||q.answer)+(q.unit||'')+'</div>'+(q.explain?'<small>'+esc(q.explain)+'</small>':'')
+  const message=timedOut?'じかんぎれ':q.kind==='recite'?(good?'いえたね！':'また やろう') :good?'まる！':r.little?'こたえは…':'✕'
+  el('task').innerHTML='<div class="feedbackMark">'+message+'</div><div class="correct">'+(q.fields?.[0]==='じ'?displayChoice(q,q.answer):esc(q.displayAnswer||q.answer))+(q.unit||'')+'</div>'+(q.explain?'<small>'+esc(q.explain)+'</small>':'')
  }
  const v=learner.voice
  const words=v.judge?(good?'せいかい！':r.little?'こたえは':'ざんねん。'):''
  const phrase=v.answer&&!good?spokenAnswer(q)+(q.explain?'。'+explainVoice(q):''):''
  if(phrase||words)speak(q.answerLang==='en'&&phrase?phrase:words+phrase,q.answerLang&&phrase?q.answerLang:'ja')
  el('bar').style.width=(100*(r.index+1)/r.ids.length)+'%'
- r.retryNext=!good&&!timedOut&&settings.retry&&!!q.pool
+ r.retryNext=!good&&!timedOut&&settings.retry&&!!q.pool&&q.kind!=='recite'
  const wait=(good?settings.circle:settings.cross)*100
  feedback(Math.max(wait,phrase?Math.min(6500,900+160*phrase.length/v.speed):words?1000:0))
 }

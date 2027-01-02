@@ -59,8 +59,14 @@ defineDrill('government',()=>{
   ]
  ]
 ]
+ const alternatives=[
+  ["国会", "内閣", "裁判所", "市役所"],
+  ["国民主権", "基本的人権の尊重", "平和主義", "三権分立"],
+  ["参議院", "都議会", "市議会", "県議会"]
+ ]
  return topics.flatMap(([group,rows])=>[0].flatMap(i=>rows.map(pair=>{
   const title=pair[i],answer=pair[1-i]
-  return pick(group+'-'+i+'-'+pair[0],group,title,title+'。あうのは どれ？',answer,rows.map(row=>row[1-i]),{guide:'あうのは どれ？'})
+  const options=alternatives.find(set=>set.includes(answer))
+  return pick(group+'-'+i+'-'+pair[0],group,title,title+'。あうのは どれ？',answer,options||rows.map(row=>row[1-i]),{count:options?.length===2?2:undefined,guide:'あうのは どれ？'})
  })))
 })

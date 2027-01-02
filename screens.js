@@ -314,6 +314,7 @@ function weakness(){
 }
 function resultName(r){
  const clock=!r.test?(r.limitMs?' ・ 1もん '+r.limitMs/1000+'びょう':''):r.mode==='total'?' ・ ぜんぶで '+budgetText(r.limitMs):r.mode==='each'?' ・ 1もん '+r.limitMs/1000+'びょう':' ・ せいげんなし'
+ if(r.lesson==='ogura')return (r.review?'ふくしゅう ・ ':'')+rangeName(r.range)+clock
  const range=r.weak?weakName(r.random):(r.review?t('ふくしゅう')+' ・ ':'')+(r.row?r.row+'の'+t('だん')+' ・ ':r.lesson==='kuku'&&!r.review?'ぜんぶ ・ ':r.range&&r.lesson!=='kuku'?rangeName(r.range)+' ・ ':'')+modes()[r.random]
  return formatName(r.test)+' ・ '+range+clock
 }

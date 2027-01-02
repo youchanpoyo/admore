@@ -55,8 +55,16 @@ defineDrill('water',()=>{
   ]
  ]
 ]
+ const alternatives=[
+  ["0度", "100度", "50度", "10度"],
+  ["水", "空気"],
+  ["氷","水じょう気","ゆげ","水"],
+  ["大きくなる", "小さくなる"],
+  ["温度計", "方位じしん", "はかり", "ものさし"]
+ ]
  return topics.flatMap(([group,rows])=>[0].flatMap(i=>rows.map(pair=>{
-  const title=pair[i],answer=pair[1-i]
-  return pick(group+'-'+i+'-'+pair[0],group,title,title+'。あうのは どれ？',answer,rows.map(row=>row[1-i]),{guide:'あうのは どれ？'})
+  const answer=pair[1-i],title={"水": "とじこめて おしても体積がほぼ変わらないのは、水と空気のどちら？", "100度": "海面に近い所で、水がふっとうする温度は約何度？"}[answer]||pair[i]
+  const options=alternatives.find(set=>set.includes(answer))
+  return pick(group+'-'+i+'-'+pair[0],group,title,title+'。あうのは どれ？',answer,options||rows.map(row=>row[1-i]),{count:options?.length===2?2:undefined,guide:'あうのは どれ？'})
  })))
 })

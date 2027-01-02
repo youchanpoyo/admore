@@ -28,7 +28,7 @@ function check(){
  for(let i=0;i<130;i++){
   const ms=+new Date(2026,0,1+i)
   const {ids,fresh}=wakaPlan(songs,dayKey(ms))
-  assert.ok(ids.length<=18&&fresh.length<=3)
+  assert.ok(ids.length<=21&&fresh.length<=3)
   assert.equal(new Set(ids).size,ids.length)
   const r={by,ids,times:[],miss:[]}
   wakaUpdate(songs,r,ms)

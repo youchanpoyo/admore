@@ -55,8 +55,16 @@ defineDrill('weather',()=>{
   ]
  ]
 ]
+ const alternatives=[
+  ["快晴", "晴れ", "くもり", "雨"],
+  ["気温", "湿度", "雲量", "風速"],
+  ["西から東", "東から西", "南から北", "北から南"],
+  ["気象衛星", "雨量計", "温度計", "風向計"],
+  ["高潮", "こう水", "じしん", "つなみ"]
+ ]
  return topics.flatMap(([group,rows])=>[0].flatMap(i=>rows.map(pair=>{
-  const title=pair[i],answer=pair[1-i]
-  return pick(group+'-'+i+'-'+pair[0],group,title,title+'。あうのは どれ？',answer,rows.map(row=>row[1-i]),{guide:'あうのは どれ？'})
+  const answer=pair[1-i],title={"快晴": "快晴と晴れを分けるとき、雲量1で雨も雪もない天気は？"}[answer]||pair[i]
+  const options=alternatives.find(set=>set.includes(answer))
+  return pick(group+'-'+i+'-'+pair[0],group,title,title+'。あうのは どれ？',answer,options||rows.map(row=>row[1-i]),{count:options?.length===2?2:undefined,guide:'あうのは どれ？'})
  })))
 })

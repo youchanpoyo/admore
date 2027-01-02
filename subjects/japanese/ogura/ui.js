@@ -12,14 +12,17 @@
   const a=Object.values(songs())
   return '<p class="sub">れんしゅう '+a.length+' / 100　いえた '+a.filter(s=>s.recited).length+' / 100</p>'
  }
- c.onFinish=(report,r)=>wakaUpdate(stats.songs??={},r,report.when)
+ c.onFinish=(report,r)=>{
+  wakaUpdate(stats.songs??={},r,report.when)
+  if(r.wakaBatch)settings.wakaCursor[r.wakaBatch.key]=r.wakaBatch.remaining
+ }
  c.setup=()=>{
   const plan=wakaPlan(songs()),n=Object.values(songs()).filter(s=>s.retry).length
   const text=plan.ids.length?'あたらしい '+plan.fresh.length+'しゅ　ふくしゅう '+plan.due.length+'しゅ':'きょうの ぶんは おわり！'
   const mode=settings.wakaMode||'pair'
   shell('<div class="waka"><h1>'+label(c)+'</h1>'+summary()+
    (plan.ids.length?btn('today','きょうの べんきょう<small>'+text+'</small>','primary wakaToday'):'<p class="note">'+text+'</p>')+
-   '<div class="row">'+btn('list','100しゅ いちらん')+(n?btn('weak','にがて '+n+'しゅ'):btn('read','よむ・いみ'))+'</div>'+
+   '<div class="row">'+btn('list','100しゅ いちらん')+(n?btn('weak','にがて '+n+'しゅ'):btn('how','おぼえかた'))+'</div>'+
    '<div class="panel waka"><h2>えらんで れんしゅう</h2>'+
    optionList('wakaRange',ranges,settings.wakaRange,'はんい')+optionList('wakaMode',Object.entries(oguraModes),mode,'れんしゅうの しかた')+
    '<div class="row">'+optionList('wakaCount',[[3,'3しゅ'],[5,'5しゅ'],[10,'10しゅ'],[0,'ぜんぶ']],settings.wakaCount??5,'うたの かず')+optionList('wakaRandom',[[0,'じゅんばん'],[1,'らんだむ']],settings.wakaRandom||0,'じゅんばん')+'</div>'+
@@ -33,8 +36,8 @@
   book={c,...data}
   show('classroom')
  }
- function card(rows,index=0,plan=null,push=true){
-  view({rows,index,plan},push)
+ function card(rows,index=0,plan=null,push=true,old=false){
+  view({rows,index,plan,old},push)
   if(plan||learner.voice.auto)listen('poem')
  }
  function listen(which){
@@ -57,8 +60,21 @@
   (/花|春|紅|秋|雪/.test(tags)?'<path stroke="#654b3f" stroke-width="2" d="M0 30L43 11L82 7M32 16L64 20"/><g fill="'+(tags.includes('雪')?'white':/紅|秋/.test(tags)?'#db7546':'#ffaab9')+'">'+[18,32,44,53,62,73,82].map((x,i)=>'<circle cx="'+x+'" cy="'+[22,13,12,18,21,9,6][i]+'" r="5"/>').join('')+'</g>':'')+'</svg>'
  }
  c.reader=()=>{
+  if(book.how)return shell('<div class="waka"><h1>おぼえかた</h1>'+[
+   'きょうの べんきょうを おそう。1にちに あたらしい うたは 3しゅまで。',
+   'まず きいて、まねして こえに だそう。はじめの 3つが かみのく。あとの 2つが しものく。',
+   'どんな けしきかな？ いみを よんで、おもいうかべて みよう。',
+   'くいずで つづきを えらぼう。ならべたら、こんどは みないで いえるかな？',
+   'あんしょうは こたえを みて、じぶんで たしかめよう。まちがえた うたは また でるよ。'
+  ].map((s,i)=>'<p class="panel">'+(i+1)+'　'+s+'</p>').join('')+action('back','もどる','primary')+'</div>')
   if(!book.rows)return shell('<div class="waka"><h1>100しゅ いちらん</h1>'+list(false)+'</div>')
-  const {rows,index,plan,old}=book,p=rows[index],lines=old?p.old.split(' '):p.lines
+  const {rows,index,plan,old}=book,p=rows[index],lines=old?p.old.split(' '):p.lines.slice()
+  let left=p.key.length
+  if(!old&&p.n!==44)for(let i=0;left>0;i++){
+   const word=lines[i]
+   lines[i]='<mark>'+word.slice(0,left)+'</mark>'+word.slice(left)
+   left-=word.length
+  }
   const next=index+1<rows.length
   const header='<div class="row"><b>'+p.n+'ばん　'+(index+1)+' / '+rows.length+'</b>'+btn('old',old?'よみかた':'むかしの かな','link')+'</div>'
   const body='<div class="wakaVerse">'+scene(p.scene)+'<div class="row"><small>かみのく</small><b>'+lines.slice(0,3).join('<br>')+'</b>'+btn('poem',icon('speaker')+'きく','replay')+'</div><div class="row"><small>しものく</small><b>'+lines.slice(3).join('<br>')+'</b><span></span></div></div>'
@@ -78,6 +94,7 @@
    return
   }
   if(!allowed(c.id))return
+  if(a==='how')return view({how:true})
   if(a==='list')return view({})
   if(/^p\d+$/.test(a))return card(oguraPoems,+a.slice(1)-1)
   if(a==='read')return card(selected())
@@ -95,14 +112,15 @@
    const rows=selected(),mode=settings.wakaMode||'pair',count=settings.wakaCount??5
    const random=settings.wakaRandom
    const cursor=settings.wakaCursor??={},key=(settings.wakaRange||'all')+mode+random
-   const remaining=cursor[key]?.length?cursor[key]:random?shuffle(rows.map(p=>p.n)):rows.map(p=>p.n)
+   const remaining=count&&cursor[key]?.length?cursor[key].slice():random?shuffle(rows.map(p=>p.n)):rows.map(p=>p.n)
    const ids=remaining.splice(0,count||rows.length).map(n=>mode+n)
-   cursor[key]=remaining
-   return run(ids,oguraModes[mode]+' ・ '+ranges.find(([k])=>k===(settings.wakaRange||'all'))[1])
+   run(ids,oguraModes[mode]+' ・ '+ranges.find(([k])=>k===(settings.wakaRange||'all'))[1]+(random?' ・ らんだむ':''))
+   round.wakaBatch={key,remaining}
+   return
   }
   if(screen!=='classroom'||book.c!==c||!book.rows)return
   const {rows,index,plan}=book
-  if(a==='next'||a==='prev')return card(rows,index+(a==='next'?1:-1),plan,false)
+  if(a==='next'||a==='prev')return card(rows,index+(a==='next'?1:-1),plan,false,book.old)
   if(a==='poem'||a==='gloss')return listen(a)
   if(a==='old')return view({...book,old:!book.old},false)
   if(a==='check')return run(plan.ids,'きょうの べんきょう',true)

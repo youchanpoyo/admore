@@ -6,7 +6,13 @@ defineDrill('timeUnits',()=>{
   ['1しゅうかんの ながさ',7,'にち'],['はを みがく じかん',3,'ふん'],
   ['まよなかから おひるまで',12,'じかん'],['あさ 7じから あさ 8じまで',1,'じかん']
  ]){
-  items.push(pick('sense:'+label,'たんいを えらぶ',label+' '+n+' □',label+'、'+n+'。どの たんいかな？',u,['にち','じかん','ふん'],{step:0,guide:'□ に あうのは？',explain:n+u+' だね'}))
+  const minutes=minuteSuffix(n)
+  const answer=u==='ふん'?minutes:u
+  items.push(pick('sense:'+label,'たんいを えらぶ',label+' '+n+' □',label+'、'+n+'。どの たんいかな？',answer,['にち','じかん',minutes],{step:0,guide:'□ に あうのは？',explain:n+answer+' だね'}))
+ }
+ for(const [period,times] of [['ごぜん',['あさ 6じ','あさ 8じ','あさ 10じ']],['ごご',['ひる 1じ','ゆうがた 5じ','よる 9じ']],['しょうご',['ひるの 12じ']]]){
+  for(const time of times)items.push(pick('period-'+time,'ごぜんと ごご',time+' は？',time+'。いつかな？',period,['ごぜん','しょうご','ごご'],
+   {step:1,grade:2,explain:'ひるの 12じが しょうご。ごぜんと ごごの さかいだよ。'}))
  }
  for(const n of [12,30,24,60]){
   const u=n>=30?'ぷん':'じかん'
@@ -25,6 +31,12 @@ defineDrill('timeUnits',()=>{
   const title=h+'じから '+h+'じ'+m+(m%10?'ふん':'ぷん')+'まで、なんぷん？'
   items.push(asChoices(num('hand'+h+'-'+m,'はりで はかる',title,clockVoice(h,0)+'から '+clockVoice(h,m)+'まで、なんぷん？',m,
    {unit:m%10?'ふん':'ぷん',answerSay:clockVoice(1,m).slice(3),step:m<=30?2:3,grade:2,explain:'5ふんが '+m/5+'こで '+m+(m%10?'ふん':'ぷん'),draw:()=>minuteArc(m)}),[5,10,15,20,25,30,35,40,45,50,55,60]))
+ }
+ for(let n=1;n<=5;n++)for(const rev of [false,true]){
+  const amount=rev?60*n:n,unit=rev?'びょう':minuteSuffix(n),goal=rev?minuteSuffix(n):'びょう'
+  const question=amount+unit+' は なん'+(rev?'ぷん':'びょう')+'？'
+  items.push(asChoices(num('seconds-'+n+'-'+Number(rev),'ふんと びょう',question,question,rev?n:n*60,
+   {step:4,grade:3,unit:goal,explain:'1ぷん ＝ 60びょう',answerSay:rev?minuteVoice(n):numberVoice(n*60)+'びょう'}),rev?[1,2,3,4,5]:[10,30,60,120,180,240,300]))
  }
  return items
 })

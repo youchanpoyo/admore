@@ -55,8 +55,13 @@ defineDrill('utilities',()=>{
   ]
  ]
 ]
+ const alternatives=[
+  ["じょう水場", "下水しょり場", "ダム", "ごみしょり場"],
+  ["リユース", "リサイクル", "リデュース", "分別"]
+ ]
  return topics.flatMap(([group,rows])=>[0].flatMap(i=>rows.map(pair=>{
   const title=pair[i],answer=pair[1-i]
-  return pick(group+'-'+i+'-'+pair[0],group,title,title+'。あうのは どれ？',answer,rows.map(row=>row[1-i]),{guide:'あうのは どれ？'})
+  const options=alternatives.find(set=>set.includes(answer))
+  return pick(group+'-'+i+'-'+pair[0],group,title,title+'。あうのは どれ？',answer,options||rows.map(row=>row[1-i]),{count:options?.length===2?2:undefined,guide:'あうのは どれ？'})
  })))
 })

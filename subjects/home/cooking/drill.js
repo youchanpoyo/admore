@@ -55,8 +55,14 @@ defineDrill('cooking',()=>{
   ]
  ]
 ]
+ const alternatives=[
+  ['200 mL','15 mL','5 mL','100 mL'],
+  ["主食", "主菜", "副菜", "汁物"],
+  ["炭水化物", "たんぱく質", "カルシウム", "ビタミンC"]
+ ]
  return topics.flatMap(([group,rows])=>[0].flatMap(i=>rows.map(pair=>{
   const title=pair[i],answer=pair[1-i]
-  return pick(group+'-'+i+'-'+pair[0],group,title,title+'。あうのは どれ？',answer,rows.map(row=>row[1-i]),{guide:'あうのは どれ？'})
+  const options=alternatives.find(set=>set.includes(answer))
+  return pick(group+'-'+i+'-'+pair[0],group,title,title+'。あうのは どれ？',answer,options||rows.map(row=>row[1-i]),{count:options?.length===2?2:undefined,guide:'あうのは どれ？'})
  })))
 })

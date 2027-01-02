@@ -59,8 +59,14 @@ defineDrill('production',()=>{
   ]
  ]
 ]
+ const alternatives=[
+  ["輸入", "輸出"],
+  ["鉄鋼業", "機械工業", "食料品工業", "せんい工業"],
+  ["酪農", "養しょく", "稲作", "林業"]
+ ]
  return topics.flatMap(([group,rows])=>[0].flatMap(i=>rows.map(pair=>{
   const title=pair[i],answer=pair[1-i]
-  return pick(group+'-'+i+'-'+pair[0],group,title,title+'。あうのは どれ？',answer,rows.map(row=>row[1-i]),{guide:'あうのは どれ？'})
+  const options=alternatives.find(set=>set.includes(answer))
+  return pick(group+'-'+i+'-'+pair[0],group,title,title+'。あうのは どれ？',answer,options||rows.map(row=>row[1-i]),{count:options?.length===2?2:undefined,guide:'あうのは どれ？'})
  })))
 })

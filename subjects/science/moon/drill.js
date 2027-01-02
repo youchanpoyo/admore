@@ -54,9 +54,16 @@ defineDrill('moon',()=>{
   ]
  ]
 ]
+ const alternatives=[
+  ["太陽", "地球", "火星", "金星"],
+  ["29.5日", "7日", "14日", "365日"],
+  ["新月", "満月", "上弦の月", "下弦の月"],
+  ["東", "西", "南", "北"]
+ ]
  return topics.flatMap(([group,rows])=>[0].flatMap(i=>rows.map(pair=>{
   const title=pair[i],answer=pair[1-i]
   if(answer==='明るい側')return pick('side',group,title,title,answer,['明るい側','暗い側'])
-  return pick(group+'-'+i+'-'+pair[0],group,title,title,answer,rows.map(row=>row[1-i]).filter(x=>x!=='明るい側'),{guide:'あうのは どれ？'})
+  const options=alternatives.find(set=>set.includes(answer))
+  return pick(group+'-'+i+'-'+pair[0],group,title,title,answer,options||rows.map(row=>row[1-i]).filter(x=>x!=='明るい側'),{count:options?.length===2?2:undefined,guide:'あうのは どれ？'})
  })))
 })

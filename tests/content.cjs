@@ -64,9 +64,9 @@ vm.runInContext(`{
   if(q.kind==='number')check(numericMatch(q,q.parts)&&!spokenAnswer(q).includes('undefined'),q.id)
   if(q.art==='clock')check(q.h>=1&&q.h<=12&&q.m>=0&&q.m<60&&q.answer===q.h+'じ '+q.m+'ふん',q.id)
   if(q.pool){
-   const two=q.kind==='recite'||q.pairs||c.id==='moon'&&q.id==='side'||q.group==='偶数と奇数'
-   const three=q.counts||/^(symbol|back)-/.test(q.id)||['たんいの なまえ','たんいを えらぶ'].includes(q.group)
-   check(choiceSet(q,4).length===(two?2:three?3:4),'pool '+q.id)
+   const two=q.count===2||q.kind==='recite'||q.pairs||c.id==='moon'&&q.id==='side'||q.group==='偶数と奇数'
+   const three=q.group==='ごぜんと ごご'||q.counts||/^(symbol|back)-/.test(q.id)||['たんいの なまえ','たんいを えらぶ'].includes(q.group)
+   check(choiceSet(q,q.count||4).length===(two?2:three?3:4),'pool '+q.id)
   }
   if(q.row)for(const key of q.row)check(MEDIA[key]||shapes[key]||colors[key],key)
   if(q.counts)check(q.counts[q.pool.indexOf(q.answer)]===(q.group==='おおい'?Math.max:Math.min)(...q.counts),q.id)

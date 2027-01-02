@@ -24,3 +24,4 @@
 .waka>.row button{padding-inline:5px;font-size:clamp(14px,4vw,18px)}
 .poetry .prompt .line{display:block}
 .poetry .prompt:has(.line){line-height:1.32}
+.wakaVerse mark{background:#ffedb0;color:#65410a;border-radius:4px}

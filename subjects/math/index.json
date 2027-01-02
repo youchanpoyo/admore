@@ -202,9 +202,9 @@
     },
     {
       "id": "timeUnits",
-      "name": "にち・じ・ふん",
+      "name": "じかんの たんい",
       "min": 2,
-      "max": 3,
+      "max": 4,
       "mixed": true
     },
     {

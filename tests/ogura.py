@@ -28,12 +28,13 @@ with sync_playwright() as pw:
  snap('wakaBook')
  tap('waka:old');tap('waka:next');tap('waka:next');tap('waka:check')
  snap('wakaQ')
- assert ev("round.ids.length===9&&round.choices.length===2")
+ assert ev("round.ids.length===12&&round.choices.length===2")
  ev("""async()=>{
   settings.circle=0;settings.cross=0
   while(round){
    if(round.phase!=='answer'){await new Promise(ok=>setTimeout(ok,15));continue}
    const q=round.q
+   if(q.kind==='recite')respond('reveal')
    if(q.kind==='order'){
     for(const ch of q.tokens)respond('tile',round.tiles.findIndex((x,i)=>x===ch&&!round.steps.includes(i)))
     respond('submit')
@@ -55,6 +56,6 @@ with sync_playwright() as pw:
  p.reload();wait("people.length===1")
  assert ev("Object.keys(people[0].log.subjects.ogura.songs).length===3")
  assert not errors,errors
- print('daily cards → 9 answers → results, recitation, list, parent, reload OK')
+ print('daily cards → 12 answers → results, recitation, list, parent, reload OK')
  b.close()
 server.shutdown()
