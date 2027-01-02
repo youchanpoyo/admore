@@ -16,6 +16,13 @@
       "min": 3,
       "max": 4,
       "mixed": true
+    },
+    {
+      "id": "water",
+      "name": "水と空気のすがた",
+      "min": 4,
+      "max": 5,
+      "mixed": true
     }
   ]
 }

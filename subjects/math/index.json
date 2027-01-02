@@ -221,6 +221,39 @@
       "min": 3,
       "max": 5,
       "mixed": true
+    },
+    {
+      "id": "area",
+      "name": "長方形と正方形の面積",
+      "min": 4,
+      "max": 6,
+      "mixed": true,
+      "local": [
+        "art"
+      ],
+      "lessonScripts": [
+        "subjects/math/area/art.js"
+      ]
+    },
+    {
+      "id": "angle",
+      "name": "角の大きさ",
+      "min": 4,
+      "max": 6,
+      "mixed": true,
+      "local": [
+        "art"
+      ],
+      "lessonScripts": [
+        "subjects/math/angle/art.js"
+      ]
+    },
+    {
+      "id": "rounding",
+      "name": "がい数と四捨五入",
+      "min": 4,
+      "max": 6,
+      "mixed": true
     }
   ]
 }

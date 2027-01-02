@@ -108,6 +108,13 @@
       "min": 2,
       "max": 4,
       "mixed": true
+    },
+    {
+      "id": "proverbs",
+      "name": "ことわざと慣用句",
+      "min": 4,
+      "max": 6,
+      "mixed": true
     }
   ]
 }

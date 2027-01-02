@@ -29,6 +29,13 @@
       "min": 3,
       "max": 4,
       "mixed": true
+    },
+    {
+      "id": "schoolEnglish",
+      "name": "英語の曜日と教室",
+      "min": 4,
+      "max": 6,
+      "mixed": true
     }
   ]
 }

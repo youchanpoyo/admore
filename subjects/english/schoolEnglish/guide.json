@@ -1,0 +1,126 @@
+[
+  {
+    "id": "曜日",
+    "grade": 4,
+    "title": "曜日",
+    "intro": "週のくり返しを英語でたどろう。",
+    "less": "まえ",
+    "more": "つぎ",
+    "min": 0,
+    "max": 6,
+    "start": 0,
+    "note": "今日の曜日を英語で言ってみよう。",
+    "frames": [
+      [
+        "Sunday",
+        "日曜日",
+        "Sunday",
+        "en"
+      ],
+      [
+        "Monday",
+        "月曜日",
+        "Monday",
+        "en"
+      ],
+      [
+        "Tuesday",
+        "火曜日",
+        "Tuesday",
+        "en"
+      ],
+      [
+        "Wednesday",
+        "水曜日",
+        "Wednesday",
+        "en"
+      ],
+      [
+        "Thursday",
+        "木曜日",
+        "Thursday",
+        "en"
+      ],
+      [
+        "Friday",
+        "金曜日",
+        "Friday",
+        "en"
+      ],
+      [
+        "Saturday",
+        "土曜日",
+        "Saturday",
+        "en"
+      ]
+    ]
+  },
+  {
+    "id": "学校",
+    "grade": 4,
+    "title": "学校",
+    "intro": "教室の中でさがしてみよう。",
+    "less": "まえ",
+    "more": "つぎ",
+    "min": 0,
+    "max": 8,
+    "start": 0,
+    "note": "聞いた言葉とものを結びつけよう。",
+    "frames": [
+      [
+        "desk",
+        "つくえ",
+        "desk",
+        "en"
+      ],
+      [
+        "chair",
+        "いす",
+        "chair",
+        "en"
+      ],
+      [
+        "door",
+        "ドア",
+        "door",
+        "en"
+      ],
+      [
+        "window",
+        "まど",
+        "window",
+        "en"
+      ],
+      [
+        "notebook",
+        "ノート",
+        "notebook",
+        "en"
+      ],
+      [
+        "ruler",
+        "ものさし",
+        "ruler",
+        "en"
+      ],
+      [
+        "eraser",
+        "消しゴム",
+        "eraser",
+        "en"
+      ],
+      [
+        "school bag",
+        "通学かばん",
+        "school bag",
+        "en"
+      ],
+      [
+        "blackboard",
+        "黒板",
+        "blackboard",
+        "en"
+      ]
+    ]
+  }
+]

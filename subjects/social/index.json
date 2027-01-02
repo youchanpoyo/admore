@@ -11,7 +11,11 @@
       "max": 6,
       "local": [
         "map"
-      ]
+      ],
+      "lessonScripts": [
+        "subjects/social/prefecture/map.js"
+      ],
+      "mixed": true
     },
     {
       "id": "marks",
@@ -24,6 +28,13 @@
       "name": "まちの 仕事と 安全",
       "min": 3,
       "max": 4,
+      "mixed": true
+    },
+    {
+      "id": "utilities",
+      "name": "水とごみのゆくえ",
+      "min": 4,
+      "max": 5,
       "mixed": true
     }
   ]
